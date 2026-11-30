@@ -57,7 +57,7 @@
     add('trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+start+'\n%%EOF');
     return new Blob(parts,{type:'application/pdf'});
   }
-  async function create({blocks,logo,title,fullText}) {
+  async function create({blocks,logo,title,fullText,learning=[],discipline='GESTION OPÉRATIONNELLE'}) {
     const img=new Image();img.src=logo;await img.decode();
     const measure=document.createElement('canvas').getContext('2d');
     const detailIndex=blocks.findIndex(b=>b.text==='Détail des contrôles');
@@ -82,7 +82,9 @@
       }else{y=text('RECOMMANDATION ET RELECTURE  →  PAGE 2',M,y,8,'#1261a0',true)+14;}
       text('LES RÉSULTATS PAR MISSION',M,y,10,'#273146',true);y+=20;
       const legend=detail[0].text;y=text(legend,M,y,7,'#647084')+10;
-      const top=y,bottom=775,width=250,gap=23;let column=0,mission=0;
+      const learningHeight=learning.reduce((h,item)=>h+textLines('- '+item,8,523).length*8*1.26+4,0);
+      const learningTop=Math.max(671,776-learningHeight-17);
+      const top=y,bottom=learning.length?learningTop-15:775,width=250,gap=23;let column=0,mission=0;
       const split=Math.ceil(detail.filter(b=>b.heading).length/2);
       for(let i=1;i<detail.length;i++){
         const b=detail[i],font=b.heading?size+0.8:size;
@@ -90,11 +92,16 @@
         const ls=textLines(b.text,font,width-16,b.heading),h=ls.length*font*1.26+(b.heading?17:7);
         const next=detail[i+1];let reserve=0;
         if(b.heading&&next)reserve=textLines(next.text,size,width-16).length*size*1.26+7;
-        if(y+h+reserve>bottom){column++;y=top;}
+        if(y+h+reserve>bottom)return null;
         if(column>1)return null;
         const x=M+column*(width+gap);
         if(b.heading){rect(x,y,width,h-4,'#eaf2f9');text(b.text,x+8,y+6,font,'#175689',true,width-16);}else{text(b.text,x+8,y,font,'#354056',false,width-16);rect(x+8,y+h-4,width-16,0.4,'#e7e7ee');}
         y+=h;
+      }
+      if(learning.length){
+        text('MON PLAN DE TRAVAIL',M,learningTop,9,'#1261a0',true);let ly=learningTop+17;
+        for(const item of learning){ly=text('- '+item,M,ly,8,'#354056',false,523)+4;}
+        if(ly>778)return null;
       }
       text(notice,M,785,6.8,'#768094',false,523);
       return ops;
@@ -130,7 +137,7 @@
       ctx.fillStyle='#172d43';ctx.fillRect(0,0,W,7);
       const ratio=Math.min(105/img.naturalWidth,45/img.naturalHeight);ctx.drawImage(img,M,23,img.naturalWidth*ratio,img.naturalHeight*ratio);
       ctx.font='bold 9px Arial';ctx.fillStyle='#175689';ctx.textAlign='right';ctx.fillText('NCR / FORMATION',W-M,30);
-      ctx.font='8px Arial';ctx.fillStyle='#8890a0';ctx.fillText('BTS MCO · GESTION OPÉRATIONNELLE',W-M,46);ctx.textAlign='left';
+      ctx.font='8px Arial';ctx.fillStyle='#8890a0';ctx.fillText('BTS MCO · '+discipline,W-M,46);ctx.textAlign='left';
       lines.forEach(l=>{if(l.rect){ctx.fillStyle=l.color;ctx.fillRect(l.x,l.y,l.w,l.h);}else{ctx.font=(l.bold?'bold ':'')+l.font+'px Arial';ctx.fillStyle=l.color;ctx.fillText(l.text,l.x,l.y);}});
       ctx.fillStyle='#e6e4ec';ctx.fillRect(M,813,523,0.6);
       ctx.fillStyle='#768094';ctx.font='7px Arial';ctx.fillText('NCR Solutions   /   Bilan individuel d’entraînement',M,823);ctx.textAlign='right';ctx.fillText(String(index+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0'),W-M,823);

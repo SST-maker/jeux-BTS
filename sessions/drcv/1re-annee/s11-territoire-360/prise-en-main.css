@@ -1,0 +1,86 @@
+.tt-first-sheet {
+  container:tt-first / inline-size;
+  font-variant-numeric:tabular-nums;
+}
+.tt-first-heading,.tt-first-count {
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;
+}
+.tt-console .tt-first-heading h2 {margin:0;color:#153746}
+.tt-first-duration {
+  flex:none;padding:.23rem .55rem;
+  border:1px solid #b8cfdb;border-radius:6px;
+  background:#ecf5f9;color:#16425a;font-size:1.36rem;font-weight:750;line-height:1.2;
+}
+.tt-first-duration small {font-size:.8rem;letter-spacing:0;font-weight:600}
+.tt-first-instruction {margin:.4rem 0 .75rem}
+.tt-first-palette {
+  padding:.6rem .56rem .45rem;border:1px solid #c2d0cd;border-radius:9px;
+  background:linear-gradient(135deg,#f3f6f2,#fafbf8);
+}
+.tt-first-scale {display:block;width:100%;height:38px;margin-bottom:.32rem;overflow:visible}
+.tt-first-scale text {fill:#405964;font:600 9px system-ui,sans-serif}
+.tt-first-drop {--zone:#63af9e;margin:.24rem 0;border-radius:5px}
+.tt-first-drop[data-drop-zone="1"] {--zone:#83abd9}
+.tt-first-drop[data-drop-zone="2"] {--zone:#c5a4d8}
+.tt-first-zone {
+  display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.45rem;
+  width:100%;min-height:44px;padding:.32rem .52rem;text-align:left;
+  border:1px solid #c9d6d3;border-radius:5px;background:white;color:#183945;
+  font:inherit;line-height:1.25;cursor:pointer;
+}
+.tt-first-zone strong {font-size:.92rem;font-weight:720}
+.tt-first-swatch {
+  display:inline-grid;place-items:center;width:.98rem;height:.98rem;
+  border-radius:3px;background:var(--zone);color:#112d36;font-size:.83rem;font-weight:850;
+}
+.tt-first-interval {color:#405963;text-align:right;font-size:.8rem}
+.tt-first-zone[aria-pressed="true"] {
+  background:#e8f3f5;border-color:#174b5b;box-shadow:inset 0 0 0 1px #174b5b;
+}
+.tt-first-zone:disabled {opacity:1;cursor:default;pointer-events:none}
+.tt-first-sheet[data-active="false"]:not(.is-dragging) .tt-first-zone {
+  border-color:transparent;background:transparent;
+}
+.tt-first-zone:hover:enabled,.tt-first-drop.is-over .tt-first-zone {
+  border-color:#175c74;background:#e1f2f8;
+}
+.tt-first-sheet.is-dragging .tt-first-zone {border-style:dashed}
+.tt-first-drop.is-over .tt-first-zone {box-shadow:inset 0 0 0 2px #175c74}
+.tt-console .tt-first-feedback {
+  margin:.55rem 0;padding:.48rem .65rem;border-inline-start:3px solid #6b9c8a;
+  background:#f0f6ef;color:#234c41;font-size:.9rem;
+}
+.tt-console .tt-first-feedback[data-review="true"] {border-color:#b98136;background:#fff5e4;color:#694919}
+.tt-first-count {
+  align-items:baseline;margin:1rem 0 .38rem;color:#3c585c;font-size:.84rem;font-weight:640;
+}
+.tt-first-count strong {font-size:.9rem;color:#193d4b}
+.tt-console .tt-first-ledger {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.31rem;margin:0;padding:0;list-style:none;
+}
+.tt-first-ledger li {display:block;border:0;padding:0}
+.tt-first-ledger button {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.07rem;
+  width:100%;min-height:46px;padding:.26rem .15rem;border:1px solid #bccdcb;border-radius:5px;
+  background:#fff;color:#193a47;cursor:pointer;font:inherit;
+}
+.tt-first-ledger button[aria-pressed="true"] {background:#163741;border-color:#163741;color:white}
+.tt-first-ledger b {font-size:.95rem}
+.tt-first-ledger span {font-size:.76rem;line-height:1.25;overflow-wrap:anywhere}
+.tt-first-drag-tip {display:none}
+@media(min-width:721px) and (any-pointer:fine) {
+  .tt-workspace:has(.tt-first-sheet) .tt-map-pin,.tt-first-ledger button[data-locked="false"] {cursor:grab}
+  .tt-workspace:has(.tt-first-sheet.is-dragging) .tt-map-pin {cursor:grabbing}
+  .tt-console .tt-first-drag-tip {display:block;margin:.6rem 0 0;color:#4a646c;font-size:.79rem}
+}
+@container tt-first (max-width:310px) {
+  .tt-first-zone {grid-template-columns:auto 1fr;gap:.03rem .45rem}
+  .tt-first-swatch {grid-row:span 2}
+  .tt-first-interval {grid-column:2;text-align:left}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .tt-first-zone,.tt-first-ledger button {transition:background-color 140ms,border-color 140ms}
+}
+
+.tt-workspace:has(.tt-first-sheet) [data-territory="pin"] {user-select:none;-webkit-user-select:none}
+.tt-first-ghost {position:fixed;z-index:90;left:0;top:0;pointer-events:none;padding:.4rem .7rem;border-radius:.4rem;border:1px solid #94c5da;background:#153746;color:white;box-shadow:0 4px 10px #132e3940;font:600 .85rem system-ui}

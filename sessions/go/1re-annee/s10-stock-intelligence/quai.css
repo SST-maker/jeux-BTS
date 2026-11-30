@@ -1,0 +1,189 @@
+/* A dark cutaway of the loading bay, a paper register and a live measuring instrument. */
+.quai-inspection,.quai-register,.quai-calculs,.quai-test{
+  --quai-ink:#182e40;--quai-muted:#526577;--quai-rule:#cbd5dc;--quai-accent:#2997ff;
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(245px,.78fr);
+  gap:clamp(.85rem,2vw,1.65rem);align-items:start
+}
+.quai-floor{overflow:hidden;min-width:0;color:#f3f8ff;background:#122431;border-radius:12px;border:1px solid #263e4d;box-shadow:0 5px 15px #10233114}
+.quai-floor header{display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.78rem 1rem;border-bottom:1px solid #4a647038}
+.quai-floor header h3{margin:0;font-size:1rem;font-weight:680;letter-spacing:-.025em;color:#f8fbff}
+.quai-scan-count{display:flex;align-items:center;gap:.55rem;font-size:.8rem;font-variant-numeric:tabular-nums;color:#c9dbe7}
+.quai-scan-count>span{display:flex;gap:3px}
+.quai-scan-count i{height:.48rem;width:.24rem;border-radius:3px;background:#4b6171}
+.quai-scan-count i.is-read{background:#6bc9ff}
+.quai-map{
+  position:relative;isolation:isolate;
+  background:radial-gradient(ellipse at 48% 55%,#284555 0,#182f3f 45%,#101f2c 86%);
+}
+.quai-map::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;pointer-events:none;
+  background-image:radial-gradient(#b2d8ec .65px,transparent .85px);background-size:11px 11px}
+.quai-map>svg{display:block;width:100%;height:auto}
+.quai-site{stroke:#a1b9c3;stroke-width:1.3;stroke-dasharray:6 4;opacity:.8}
+.quai-bay.is-current .quai-site{fill:#2997ff;fill-opacity:.22;stroke:#94d8ff;stroke-width:2;stroke-dasharray:none;opacity:1}
+.quai-scan-ring{display:none}
+.quai-pins{position:absolute;inset:0}
+.quai-pin{
+  position:absolute;transform:translate(-50%,-50%);display:flex;align-items:flex-end;justify-content:center;
+  width:13%;height:23%;min-width:44px;min-height:44px;padding:0;
+  background:transparent;color:white;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation
+}
+.quai-pin:focus,.quai-pin:focus-visible{outline:none;box-shadow:none}
+.quai-tag{
+  min-width:2.35rem;min-height:1.75rem;padding:.22rem .4rem;border:1px solid #b1cad9;border-radius:5px;display:inline-flex;gap:.18rem;align-items:center;justify-content:center;
+  color:#f6fbff;background:#203746;box-shadow:0 2px 5px #07152580;font:730 .95rem/1 ui-monospace,SFMono-Regular,Consolas,monospace
+}
+.quai-pin sup{font:700 .72rem/1 system-ui,sans-serif;color:#93d6ff}
+.quai-pin[data-seen=true] .quai-tag{border-color:#6eaccc;background:#254c63}
+.quai-pin[aria-pressed=true] .quai-tag{background:#d5edff;border-color:#fff;color:#14374f;box-shadow:0 0 0 2px #2997ff,0 3px 9px #111c25a1}
+.quai-pin[aria-pressed=true] sup{color:#155885}
+.quai-pin:focus-visible .quai-tag{outline:3px solid #ffd082;outline-offset:3px}
+@media(hover:hover){.quai-pin:hover .quai-tag{background:#e5f5ff;color:#10304a;border-color:#8ed3ff}.quai-pin:hover sup{color:#155885}}
+.quai-pin-D{left:44.3%;top:32.3%}.quai-pin-B{left:62.3%;top:42%}
+.quai-pin-E{left:79.1%;top:53.7%}.quai-pin-A{left:24.5%;top:53.7%}.quai-pin-C{left:47.2%;top:67.5%}
+.quai-floor .quai-map-note{margin:0;border-top:1px solid #385363;background:#132735;padding:.6rem 1rem;font-size:.82rem;line-height:1.4;color:#dceaf1}
+.quai-station{min-width:0}
+.quai-ticket{overflow:hidden;position:relative;border:1px solid #d8d4c7;border-radius:9px;background:#fffcf4;padding:1rem 1.05rem;box-shadow:inset 4px 0 #d8a14a}
+.quai-ticket-head{padding:0 0 .55rem}
+.quai-ticket-label{font-size:.72rem;font-weight:680;letter-spacing:.06em;color:#71542e;text-transform:uppercase}
+.quai-ticket h3{color:#192e3e;margin:.14rem 0 0;font-size:clamp(1.15rem,2.25vw,1.65rem);font-weight:690;letter-spacing:-.045em;line-height:1.13}
+.quai-ticket p{font-size:.93rem;color:#43586a;margin:.15rem 0 0}
+.quai-ticket dl{margin:0}
+.quai-ticket dl div{padding:.55rem 0 0;margin:.5rem 0 0;display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;border-top:1px solid #dedbcf}
+.quai-ticket dt{color:#4f5d66;font-size:.87rem}
+.quai-ticket dd{margin:0;white-space:nowrap;color:#152d40;font-weight:730;letter-spacing:-.04em;font-size:1.16rem;font-variant-numeric:tabular-nums}
+.quai-ticket dd small{font-size:.85rem;letter-spacing:0;font-weight:550}
+.quai-scanned,.quai-readings,.quai-figures{width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.quai-scanned{margin:.85rem 0}
+.quai-scanned caption,.quai-readings caption,.quai-figures caption{text-align:left;color:#263e4f;font-size:1rem;font-weight:700;letter-spacing:-.025em;padding:.25rem .1rem .45rem}
+.quai-scanned th,.quai-scanned td,.quai-readings th,.quai-readings td,.quai-figures td,.quai-figures th{
+  min-width:0;padding:.48rem .55rem;border:0;border-bottom:1px solid #dae1e5;text-align:right;vertical-align:middle
+}
+.quai-scanned th:first-child,.quai-readings th:first-child,.quai-figures th:first-child{text-align:left}
+.quai-scanned thead,.quai-readings thead,.quai-figures thead{color:#3a5266;background:#ebf1f5}
+.quai-scanned thead th,.quai-readings thead th,.quai-figures thead th{font-size:.78rem;font-weight:690}
+.quai-scanned tbody th,.quai-readings tbody th,.quai-figures tbody th{font:700 .95rem ui-monospace,SFMono-Regular,Consolas,monospace}
+.quai-scanned tbody tr,.quai-readings tbody tr,.quai-figures tbody tr{background:white}
+.quai-current-line th{box-shadow:inset 3px 0 #2997ff}
+.quai-current-line td,.quai-current-line th{background:#f0f7fd}
+.quai-head{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.quai-head h3,.quai-composer h3{margin:0 0 .35rem;font-size:1.22rem;font-weight:690;letter-spacing:-.034em}
+.quai-register{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;margin-top:.9rem}
+.quai-register>section,.quai-ledger,.quai-composer,.quai-results{min-width:0}
+.quai-register>section,.quai-composer,.quai-results{background:white;border:1px solid var(--quai-rule);border-radius:10px;padding:clamp(.65rem,1.4vw,1rem)}
+.quai-register h4{font-size:.97rem;font-weight:680;color:#274355;margin:0 0 .65rem}
+.quai-control,.quai-picks button,.quai-link,.quai-record,.quai-row-actions button{font:inherit;touch-action:manipulation}
+.quai-control{min-height:44px;padding:.55rem .95rem;border-radius:6px;border:1px solid #14527c;color:white;background:#164e71;font-weight:660}
+.quai-control span{margin-left:.5rem}
+.quai-control:disabled{color:#465e71;background:#e0e9ee;border-color:#cfdae0}
+.quai-control:hover:not(:disabled){background:#0b3e61}
+.quai-link,.quai-graph-nav{padding:.35rem .4rem;min-height:44px;border:0;text-decoration:underline;text-underline-offset:.22em;color:#245f87;background:transparent}
+.quai-records,.quai-rank{display:grid;gap:.36rem;list-style:none;margin:0;padding:0}
+.quai-record,.quai-rank li{display:flex;align-items:center;gap:.65rem;min-height:51px;padding:.38rem .6rem;border-radius:6px;
+  color:#1b3344;background:#fff;border:1px solid #c0d0da;font-variant-numeric:tabular-nums}
+.quai-record b,.quai-rank strong{display:inline-grid;place-items:center;min-width:1.85rem;height:1.85rem;border-radius:4px;
+  background:#e9f2f8;color:#26485e;font:700 1rem ui-monospace,SFMono-Regular,Consolas,monospace}
+.quai-record strong{margin-left:auto}.quai-record span{font-size:.83rem}
+.quai-record{width:100%;text-align:left}.quai-record:disabled{color:#576976;border-color:#d4dee4;background:#f2f5f6}
+.quai-record span:last-child{font-size:1.04rem;font-weight:700}
+.quai-record:hover:not(:disabled),.quai-picks button:hover:not(:disabled),.quai-row-actions button:hover:not(:disabled){background:#e9f5ff;border-color:#80aad0}
+.quai-rank li{border-style:dashed;background:#f5f8f9}.quai-rank li:has(strong){border-style:solid;color:#18354d;background:#f7fbff;border-color:#bad3e3}
+.quai-rank-index{min-width:1.1rem;text-align:center;font:650 .82rem ui-monospace,SFMono-Regular,Consolas,monospace;color:#657c88}
+.quai-free{color:#586d79;font-size:.86rem}
+.quai-row-actions{display:flex;gap:.14rem;margin-left:auto}
+.quai-row-actions button{display:inline-grid;place-items:center;min-height:42px;min-width:33px;background:white;color:#224965;border:1px solid #b5c7d3;border-radius:4px;
+  font:650 1.04rem/1 system-ui,sans-serif; padding:0}.quai-row-actions button:disabled{color:#8a9ca7;background:#f1f5f7;border-color:#d9e0e3}
+.quai-totals,.quai-conclusion{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin-top:.85rem}
+.quai-conclusion{grid-template-columns:repeat(2,minmax(0,1fr))}.quai-fractions:not([hidden]){display:contents}
+.quai-totals .session-field,.quai-conclusion .session-field{margin:0;padding:.75rem;border-radius:7px;background:#edf3f7;border:1px solid #cedbe4}
+.quai-calculs{grid-template-columns:minmax(315px,1fr) minmax(265px,.95fr)}
+.quai-base-total{display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:#e7f1f9;color:#26465c;border-left:4px solid #2997ff;
+  border-radius:5px;padding:.62rem .9rem;font-size:.91rem;margin:0 0 .7rem}
+.quai-base-total strong{color:#142e45;font-size:clamp(1.22rem,2vw,1.65rem);line-height:1.2;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.quai-figures{font-size:.9rem}
+.quai-figures th:first-child{width:10%}.quai-figures th:nth-child(2){width:21%}
+.quai-figures th,.quai-figures td{text-align:left}.quai-figures tr:focus-within>*{background:#eff7fe}
+.quai-figures .session-field.compact{padding:0;margin:0;border:none;background:transparent}
+.quai-figures .number-field input{width:100%;min-width:0;max-width:6rem;min-height:40px;border-radius:5px;text-align:right;padding:.35rem .45rem;font-variant-numeric:tabular-nums}
+.quai-figures .field-actions{font-size:.76rem;gap:.15rem;flex-wrap:wrap}
+.quai-figures .field-actions button{min-height:30px;padding:.05rem .16rem}
+.quai-figures .answer-feedback,.quai-figures .hint-list{font-size:.78rem;line-height:1.35;overflow-wrap:anywhere}
+.quai-chart{margin:0;min-width:0;color:#e9f4fe;border:1px solid #233e52;border-radius:11px;background:linear-gradient(155deg,#183445,#101f30);padding:clamp(.8rem,1.6vw,1.25rem);box-shadow:0 4px 15px #16324911}
+.quai-chart figcaption{font-size:1.15rem;font-weight:660;letter-spacing:-.03em;color:#f0f9ff}
+.quai-chart .quai-legend{margin:.3rem 0 .5rem;color:#d5e2ec;font-size:.79rem;display:flex;gap:1.1rem;flex-wrap:wrap}
+.quai-legend span{display:inline-flex;align-items:center;gap:.36rem}.quai-legend span::before{content:'';width:1rem;height:.48rem;background:#578fba;border-radius:2px}
+.quai-legend span+span::before{height:2px;background:#ffc36d}
+.quai-plot{display:block;width:100%;height:auto}
+.quai-plot text{font:11.3px system-ui,sans-serif;fill:#c6d6e1}
+.quai-plot .quai-axis-title{font-size:11.7px;fill:#e8f1f6}
+.quai-plot .quai-axis-ref{font:650 10.8px ui-monospace,monospace;fill:#9cb4c4}
+.quai-guide{fill:none;stroke:#3c5260;stroke-width:.8;stroke-dasharray:3 3}
+.quai-axis{fill:none;stroke:#8a9fae;stroke-width:1}
+.quai-bar{fill:#578fba}.quai-line{fill:none;stroke:#ffc36d;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.quai-plot circle[data-ref]{fill:#ffc36d;stroke:#152d3a;stroke-width:1}
+.quai-point-ring{stroke:#ffe3ae;fill:none;stroke-width:1.4}
+.quai-chart .quai-graph-note{margin:.55rem 0 0;padding-top:.55rem;border-top:1px solid #405866;font-size:.85rem;color:#d2e4f1;line-height:1.43}
+.quai-graph-nav{display:none}
+.quai-test{grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);align-items:stretch}
+.quai-composer>p{margin:.28rem 0;color:#475e70;font-size:.95rem;line-height:1.43}
+.quai-picks{display:flex;gap:.32rem;flex-wrap:wrap;margin:.75rem 0}
+.quai-picks button{display:inline-flex;align-items:center;justify-content:center;gap:.18rem;min-width:44px;min-height:44px;padding:.32rem .55rem;border-radius:5px;border:1px solid #91a8b5;background:white;color:#24475e;font-weight:680}
+.quai-picks button span{font-size:.78rem;font-weight:550}
+.quai-picks button[aria-pressed=true]{border-color:#247bb5;background:#e2f2ff;color:#164c73;box-shadow:inset 0 -2px #288bc8}
+.quai-composer .quai-picked{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem;padding-block:.5rem;border-top:1px solid #d5dfe5;font-size:.79rem}
+.quai-picked strong{color:#1a425d;font-size:.92rem}
+.quai-compose-actions{display:flex;gap:.2rem .65rem;align-items:center;flex-wrap:wrap}
+.quai-compose-actions .quai-link{font-size:.86rem}
+.quai-results{display:grid;align-content:start}
+.quai-empty{align-self:center;color:#536c7a}.quai-empty h4{color:#294255;font-size:1rem;margin:0 0 .3rem}.quai-empty p{margin:0}
+.quai-readings th,.quai-readings td{font-size:.89rem;line-height:1.4;overflow-wrap:anywhere}
+.quai-readings th:first-child{width:17%}.quai-readings th:nth-child(2){width:14%}.quai-readings th:nth-child(3){width:23%}
+.quai-readings td strong{color:#174668}
+.quai-share{display:block;float:right;clear:both;width:100%;max-width:4rem;height:5px;margin:.25rem 0 0}.quai-share rect:first-child{fill:#dae6ef}.quai-share rect+rect{fill:#347eac}
+.quai-recall{margin:.7rem 0 0}.quai-recall summary{min-height:44px;align-content:center;color:#205778;cursor:pointer;font-size:.9rem;font-weight:650}
+.quai-recall .quai-chart{max-width:36rem}
+@media(min-width:761px) and (min-height:620px){.quai-calculs>.quai-chart{position:sticky;top:5.5rem}}
+@media(max-width:760px){
+  .quai-inspection,.quai-calculs,.quai-test{grid-template-columns:minmax(0,1fr)}
+  .quai-inspection{gap:.7rem}.quai-floor header{padding:.63rem .8rem}
+  .quai-chart{max-width:42rem}.quai-graph-nav{display:inline-flex;align-items:center;font-size:.9rem;font-weight:650}
+  .quai-chart .quai-graph-nav{color:#c2e4fc}
+  .quai-register{gap:.6rem}.quai-record,.quai-rank li{gap:.35rem;padding:.3rem .35rem}
+  .quai-map-note{padding:.5rem .7rem}
+}
+@media(max-width:620px){
+  .quai-register,.quai-conclusion{grid-template-columns:minmax(0,1fr)}
+  .quai-records{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .quai-record{display:grid;grid-template-columns:auto 1fr auto;gap:.15rem .4rem;text-align:left}
+  .quai-record b{grid-column:1;grid-row:1 / 3}
+  .quai-record span:first-of-type{grid-column:2;grid-row:2}
+  .quai-record strong{grid-row:1;grid-column:2;margin:0}
+  .quai-record span:last-child{grid-row:1 / 3;grid-column:3}
+  .quai-head{flex-wrap:wrap}.quai-totals{grid-template-columns:1fr}
+  .quai-row-actions button{min-width:42px;min-height:44px}
+}
+@media(max-width:440px){
+  .quai-scan-count>span{display:none}
+  .quai-ticket{padding:.8rem .85rem}.quai-ticket dl{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .quai-ticket dl div{display:block;margin-top:0}.quai-ticket dd{margin-top:.1rem}
+  .quai-figures td,.quai-figures th{padding:.28rem .18rem}
+  .quai-readings th,.quai-readings td{padding:.4rem .17rem;font-size:.79rem}
+  .quai-tag{font-size:.82rem;min-width:1.72rem;min-height:1.43rem;padding:.16rem .22rem}
+}
+@media(prefers-reduced-motion:no-preference){
+  .quai-tag{transition:background-color .16s,box-shadow .16s,transform .16s}
+  .quai-pin:hover .quai-tag{transform:translateY(-2px)}
+  .quai-scan-ring{display:block;fill:none;stroke:#a2e7ff;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:quaiScan .52s ease-out both}
+  .quai-ticket.is-new .quai-ticket-head,.quai-rang-change>strong{animation:quaiRead .24s ease-out both}
+  .quai-new-bar{transform-box:fill-box;transform-origin:center bottom;animation:quaiBar .2s ease-out}
+  .quai-point-ring{transform-box:fill-box;transform-origin:center;animation:quaiScan .4s ease-out both}
+  .quai-mesure-change .quai-share rect+rect{transform-box:fill-box;transform-origin:left center;animation:quaiShare .32s ease-out}
+}
+@keyframes quaiScan{from{opacity:.9;transform:scale(.88)}to{opacity:0;transform:scale(1.3)}}
+@keyframes quaiRead{from{opacity:.58;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@keyframes quaiBar{from{transform:scaleY(.78)}to{transform:scaleY(1)}}
+@keyframes quaiShare{from{transform:scaleX(.45)}to{transform:scaleX(1)}}
+
+.quai-proof:empty{display:none}
+.quai-proof:not(:empty){padding:.7rem .9rem;border-inline-start:3px solid #2997ff;background:#edf4f7;color:#213d4b}
+.quai-proof p{margin:.2rem 0}
+.quai-proof button{margin-top:.5rem}

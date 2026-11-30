@@ -1,0 +1,365 @@
+/* Illustrated edition. Session content and validation live in the shared runner. */
+body[data-theme] {
+  --ncr-blue: #2997ff;
+  --ink: #142335;
+  --muted: #46576b;
+  --action: #07589f;
+  --paper: #eff4f9;
+  --line: #d8e3ee;
+  --cover-position: center 50%;
+  --glow: #6dbfff;
+  background: radial-gradient(ellipse at 85% 0, #d9ebfa 0, transparent 42rem), var(--paper);
+}
+body[data-theme="studio"] {
+  --cover: url("art/studio.webp");
+  --glow: #a5e3c0;
+  --cover-position: center 56%;
+}
+body[data-theme="commerce"] {
+  --cover: url("art/commerce.webp");
+  --glow: #b3c0ff;
+  --cover-position: center 48%;
+}
+body[data-theme="map"] {
+  --cover: url("art/map.webp");
+  --glow: #9fe4dd;
+  --cover-position: center 56%;
+}
+body[data-theme="investigation"] {
+  --cover: url("art/investigation.webp");
+  --glow: #ffd1a1;
+  --cover-position: center 45%;
+}
+body[data-theme="warehouse"] {
+  --cover: url("art/warehouse.webp");
+  --glow: #88dbff;
+  --cover-position: center 57%;
+}
+body[data-theme="finance"] {
+  --cover: url("art/finance.webp");
+  --glow: #80d5ff;
+  --cover-position: center 54%;
+}
+
+.session-header {
+  border-bottom-color: #d0dce8;
+  box-shadow: 0 4px 22px #172d4310;
+}
+.session-bar {min-height: 60px}
+.brand img {width: 67px;height: 43px}
+.brand:hover span {color: var(--action)}
+#session-profile {
+  max-width: 55%;
+  border: 1px solid #d7e4ef;
+  border-radius: 100px;
+  padding: .38rem .7rem;
+  background: #f0f6fc;
+  font-size: .8rem;
+}
+#session-profile:empty {display:none}
+
+.illustrated {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #0c2035;
+  color: #f6fbff;
+  box-shadow: 0 14px 32px #102e4b26;
+  border: 1px solid #213e55;
+}
+.illustrated::before {
+  position:absolute;
+  z-index:-2;
+  inset:0;
+  content:"";
+  background: var(--cover) var(--cover-position) / cover no-repeat;
+}
+.illustrated::after {
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  content:"";
+  background: linear-gradient(90deg, #071729 2%, #071729f4 27%, #061628c2 53%, #06162822 100%);
+}
+.illustrated .session-meta {color: var(--glow);font-weight: 800}
+.illustrated h1 {text-wrap:balance;color:#fff}
+.illustrated p,.mission-head.illustrated p {color: #e1edf7}
+
+.session-entry.illustrated {
+  max-width: none;
+  min-height: clamp(390px,68vh,710px);
+  padding: clamp(1.5rem,6vw,4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0,1.35fr) minmax(210px,.65fr);
+  align-items: end;
+  gap: clamp(1.25rem,4vw,3rem);
+}
+.entry-copy {min-width:0;align-self:center;padding-block:1.2rem}
+.entry-copy h1 {
+  margin: .2rem 0 .32em;
+  font-size: clamp(2.75rem,7vw,5.85rem);
+  font-weight: 850;
+  line-height: .97;
+  letter-spacing: -.075em;
+  max-width: 15ch;
+}
+.entry-copy .session-lead{max-width:44ch;line-height:1.5;margin-bottom:1.2rem}
+.entry-copy .session-brief-tags span {
+  margin: 0;
+  padding: .35rem .62rem;
+  border:1px solid #f0f7ff41;
+  border-radius:40px;
+  background:#07182be8;
+  color:#edf7ff;
+  font-size:.81rem;
+}
+.session-entry .entry-form {
+  padding: 1rem;
+  margin: 0;
+  border: 1px solid #d3e4f356;
+  border-radius: 14px;
+  background: #091e32f2;
+  box-shadow: 0 12px 32px #05101b42;
+}
+.entry-form label {font-weight:700}
+.entry-form input {min-height:44px}
+.entry-form p {font-size:.82rem;margin:.2rem 0 0;color:#c3d6eb}
+.entry-form p:empty {display:none}
+.entry-form #code-error {color:#ffdbb2}
+
+.session-toolbar {
+  margin: 0 0 .8rem;
+  padding: .43rem .72rem;
+  border-radius: 7px;
+  background: #fff;
+  border: 1px solid var(--line);
+  font-weight: 650;
+}
+.session-toolbar progress {height:.5rem;min-width: 68px}
+.session-toolbar b {
+  color: #07589f;
+  font-variant-numeric: tabular-nums;
+}
+.session-nav {gap:.55rem;margin-bottom:1rem}
+.mission-link {
+  min-height: 58px;
+  display:flex;
+  gap:.48rem;
+  align-items:center;
+  line-height:1.22;
+  padding:.52rem .65rem;
+  border-radius:11px;
+  background:#f9fbfe;
+}
+.mission-link .step-symbol {
+  display:grid;
+  place-items:center;
+  width:26px;
+  height:26px;
+  flex:none;
+  border-radius:7px;
+  background:#dfebf7;
+  color:#235782;
+  font-size:.7rem;
+  font-weight:800;
+}
+.mission-link .step-name {color: inherit;font-size:inherit}
+.mission-link[data-complete] .step-symbol {background:#e0f1e8;color:#21604c}
+.mission-link[aria-current] {border-color:#1f7ed0;background:#daefff;box-shadow:0 2px 9px #1278cf19}
+.mission-link[aria-current] .step-symbol {background:#07589f;color:white}
+.mission-link:disabled {background:#e9eef5}
+.mission-link:disabled .step-symbol {color:#52667c;background:#dce5ee}
+.mission-link:not(:disabled):hover {border-color:#2997ff}
+
+.mission-head.illustrated {
+  max-width: none;
+  margin: 0 0 1rem;
+  min-height: 202px;
+  padding: clamp(1.05rem,3vw,2.25rem);
+}
+.mission-head.illustrated::after {
+  background: linear-gradient(90deg, #071729 0%,#081c31f8 28%,#081c31cd 55%,#081c312b 100%);
+}
+.mission-intro {max-width: min(730px,100%)}
+.mission-head h1 {
+  font-size: clamp(1.95rem,4.4vw,3.65rem);
+  max-width: 22ch;
+  margin-bottom:.27em;
+}
+.mission-intro > p:nth-of-type(2) {font-size:1rem;max-width:60ch}
+.mission-trail {display:flex;flex-wrap:wrap;gap:.42rem;margin-top:1rem}
+.mission-trail a {
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+  min-height:32px;
+  padding:.28rem .62rem;
+  background:#0a2137e8;
+  color:#e9f4ff;
+  border:1px solid #9bbdd36b;
+  border-radius:6px;
+  font-size:.77rem;
+  font-weight:700;
+  text-decoration:none;
+}
+.mission-trail a:hover {border-color:var(--glow)}
+.mission-trail b {color:var(--glow);font-variant-numeric:tabular-nums}
+.mission-trail :focus-visible {outline-color:var(--glow)}
+#mission-evidence,#working-scene,#mission-form {scroll-margin-top:1rem}
+
+.session-stage {border-radius: 16px;border:1px solid #24435f;margin:0 0 1.15rem}
+.stage-label {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:.45rem;
+  padding:.62rem 1rem;
+  border-bottom:1px solid #33526f;
+  background:linear-gradient(95deg,#0a1d34,#132c43);
+}
+.stage-label span {
+  color:#c5daed;
+  font-size:.72rem;
+  text-align:right;
+  font-weight:600;
+  text-transform:none;
+  letter-spacing:.01em;
+}
+.session-stage[data-complete] .stage-label span {color:#b5efcf}
+.scene-controls button,.racks button {font-size:.91rem}
+.session-docs,.session-sheet,.session-feedback {
+  border-radius:15px;
+  box-shadow:0 7px 20px #1231520a;
+}
+.session-docs {border-top:3px solid var(--ncr-blue)}
+.session-sheet h2 {margin-bottom:.9rem}
+.doc-tab {border-radius:8px}
+.doc-tab:hover {border-color:#2997ff}
+#document-text.opened {border-left:2px solid #8cbced;padding:.48rem .6rem;background:#f2f7fc}
+.session-field:focus-within:not(.compact) {border-color:#6eaae3}
+.form-message:not(:empty) {border-radius:7px;background:#fff4e1;padding:.42rem .65rem}
+.session-stage[data-complete] + .session-layout .form-message:not(:empty) {color:#1d5948;background:#e9f5ee}
+.session-feedback {border-top-color: var(--ncr-blue)}
+.session-feedback summary::marker {color:var(--action)}
+.session-feedback .session-actions {margin-top:.9rem}
+.btn {padding:.68rem 1rem;border-radius:9px;min-height:44px}
+.btn:not(:disabled):active,.scene-controls button:active {transform:translateY(1px)}
+
+.studio-desk,.split-image,.press,.vault {
+  background: radial-gradient(ellipse at 78% 8%,#406e69,transparent 64%),#142b34;
+}
+.studio-note {transform:rotate(-6deg)}
+.tea-label {box-shadow:0 13px 22px #07121985}
+.shop-window {background:#e9eff8}
+.shop-bar {background:linear-gradient(110deg,#142c50,#234577)}
+.map-room {background:#132d42}
+.map-room svg {border-radius:10px;margin:.45rem auto;border:1px solid #40657d}
+.investigation-board {background:radial-gradient(at 86% 4%,#354d60,#172638)}
+.evidence-sheet {border-radius:3px 10px 8px 3px}
+.warehouse-room {background:radial-gradient(at 72% 0,#2c5076,#122741)}
+.finance-room {background:linear-gradient(145deg,#12334e,#0a263b 62%,#08253b)}
+.finance-ledger>div {background:#0b2237;border-color:#3d6485}
+
+@media(max-width: 850px) {
+  .session-nav {margin-bottom:.8rem}
+  .mission-link {min-height:47px}
+  .session-layout {gap:.8rem}
+}
+@media(max-width: 660px) {
+  .session-entry.illustrated {
+    grid-template-columns:minmax(0,1fr);
+    min-height:0;
+    gap:1.25rem;
+    padding:1.35rem;
+  }
+  .session-entry.illustrated::before {background-position:65% top}
+  .session-entry.illustrated::after {background:linear-gradient(175deg,#061426cf 10%,#061426e8 48%,#061426 100%)}
+  .entry-copy {padding:0}
+  .session-entry .entry-form {width:100%}
+}
+@media(max-width: 510px) {
+  .session-bar {min-height:52px}
+  .session-bar img {width:54px;height:38px}
+  .session-toolbar {font-size:.76rem;gap:.45rem}
+  .session-toolbar span {flex-basis:60%}
+  .session-toolbar progress {min-width:42px;max-width:19%}
+  .session-nav {grid-template-columns:repeat(6,minmax(0,1fr));gap:.3rem}
+  .mission-link {min-height:37px;justify-content:center;padding:.3rem}
+  .mission-link .step-name {
+    position:absolute;
+    width:1px;height:1px;
+    overflow:hidden;clip-path:inset(50%);
+    white-space:nowrap;
+  }
+  .mission-link .step-symbol {width:23px;height:23px}
+  .mission-head.illustrated {min-height:0;border-radius:14px}
+  .mission-head.illustrated::after {background:linear-gradient(100deg,#071729f6 8%,#071729db 56%,#071729a1 100%)}
+  .mission-head h1 {font-size:clamp(1.78rem,7vw,2.45rem);line-height:1.02}
+  .mission-intro > p:nth-of-type(2) {font-size:.92rem}
+  .mission-trail {margin-top:.7rem}
+  .mission-trail a {min-height:33px;font-size:.73rem}
+  .stage-label {padding:.55rem .7rem}
+  .stage-label span {font-size:.66rem}
+  .map-room {padding:.55rem}
+  .scene-controls button {font-size:.82rem}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn,.mission-link,.doc-tab,.mission-trail a {transition:background-color 150ms,border-color 150ms,box-shadow 150ms}
+  .entry-copy {animation: surface-in 360ms both}
+  #document-text.opened {animation: surface-in 210ms both}
+  [data-effect="layer"] .map-room svg {animation: layer-in 250ms both}
+  [data-effect="pin"] .map-room p,
+  [data-effect="shelf"] .warehouse-room .scene-result,
+  [data-effect="month"] .finance-ledger > div,
+  [data-effect="preview"] .shop-product,
+  [data-effect="preview"] .shop-message,
+  [data-effect="checkout"] .shop-message,
+  [data-effect="accessory"] .shop-product {animation: surface-in 235ms both}
+  [data-effect="validated"] .pareto-line {
+    stroke-dasharray:1;
+    animation: plot-in 520ms ease-out both;
+  }
+  [data-effect="validated"] .finance-ledger strong,
+  [data-effect="validated"] .case-verdict,
+  [data-effect="validated"] .press strong {animation:surface-in 260ms both}
+  @keyframes surface-in {from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes layer-in {from{opacity:.5}to{opacity:1}}
+  @keyframes plot-in {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+}
+
+.pin-document {
+  color:#07589f;
+  background:#fff;
+  border:1px solid #9fc1de;
+  border-radius:7px;
+  min-height:40px;
+  padding:.45rem .6rem;
+  font-size:.85rem;
+  font-weight:700;
+  margin-top:.66rem;
+}
+.pin-document[aria-pressed=true] {color:#235544;background:#e8f5ee;border-color:#9fc6b2}
+.casebook {border:1px solid #b9d1e7;border-radius:10px;background:#f1f7ff;padding:.75rem;margin:1rem 0}
+.casebook summary {color:#194c76;cursor:pointer;font-weight:750}
+.casebook ul {padding-left:1.2rem;margin:.6rem 0 0}
+.casebook p {font-size:.91rem}
+.compare-controls {align-items:center}
+.compare-controls > span {font-size:.86rem;margin-right:.3rem}
+.stock-view {margin-bottom:.6rem}
+.racks > div {min-width:0}
+.racks button {width:100%}
+.racks meter {width:100%}
+.evidence-chart .scene-controls {margin-bottom:.45rem}
+.finance-lab {border:1px solid #466f91;border-radius:11px;padding:.8rem;margin-top:.8rem}
+.finance-lab h3 {margin:.1rem 0 .25rem}
+.finance-lab p {color:#dbeafb;font-size:.91rem}
+.finance-lab .scene-result {margin-bottom:0}
+@media(prefers-reduced-motion:no-preference) {
+  [data-effect="compare"] .map-room .scene-result,
+  [data-effect="lens"] .evidence-chart meter,
+  [data-effect="pressStep"] .press .scene-result,
+  [data-effect="delay"] .finance-lab .scene-result,
+  [data-effect="stockView"] .racks meter {animation:surface-in 235ms both}
+}

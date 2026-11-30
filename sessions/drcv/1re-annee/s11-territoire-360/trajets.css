@@ -1,0 +1,61 @@
+.tt-race-card {border-top:1px solid #c3d1ce;margin-top:1rem;padding-top:.95rem}
+.tt-race-card h3 {font-size:1.12rem;line-height:1.2;margin:0 0 .55rem;color:#142f38}
+.tt-race-card fieldset {min-width:0;border:0;padding:0;margin:0}
+.tt-race-card legend {font-size:.94rem;line-height:1.4;margin:0 0 .55rem;padding:0;color:#385058}
+.tt-race-bets,.tt-race-start,.tt-race-stops [role=group] {display:flex;flex-wrap:wrap;gap:.4rem}
+.tt-race-bets button,.tt-race-start button,.tt-race-stops button {min-height:44px;padding:.45rem .68rem;font:inherit;font-size:.88rem;font-weight:660;border-radius:7px}
+.tt-race-bets button,.tt-race-skip {border:1px solid #9eb6bd;color:#163941;background:white}
+.tt-race-bets [aria-pressed=true] {background:#d9eff9;border-color:#267cac;box-shadow:inset 0 0 0 1px #267cac}
+.tt-race-start {align-items:center;margin:.66rem 0 .3rem}
+.tt-race-start .tt-race-play {border:1px solid #164958;background:#164958;color:white}
+.tt-race-play::before {content:'▶';margin-right:.4rem;font-size:.77em}
+.tt-race-skip {text-decoration:underline;text-underline-offset:.17em}
+.tt-race-result {border-left:3px solid #6db8bf;padding:.15rem 0 .15rem .7rem;margin-top:.7rem}
+.tt-race-result h4 {font-size:1.03em;color:#12434f;margin:.18rem 0}
+.tt-race-result p {font-size:.9em;line-height:1.45;margin:.35rem 0}
+.tt-race-reader {display:flex;flex-wrap:wrap;align-items:center;gap:.45rem 1rem;padding:.8rem clamp(.8rem,1.6vw,1.4rem);background:#15343f;color:#f1f8fa;border-top:1px solid #5d7f89}
+.tt-race-watch,.tt-race-stops {display:grid;gap:.26rem}
+.tt-race-watch {margin-right:auto;align-content:center}
+.tt-race-watch>span,.tt-race-stops>span {font-size:.75rem;font-weight:700}
+.tt-race-watch b {font-size:1.4rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.tt-race-stops button {background:#193d49;color:#f4fafb;border:1px solid #75969f}
+.tt-race-stops [aria-pressed=true] {background:#c4e9ef;color:#13343e;border-color:#d8f1f5}
+.tt-race-reader .tt-race-readout,.tt-race-reader small {width:100%;margin:0;line-height:1.4}
+.tt-race-reader .tt-race-readout {color:#fff;font-weight:650;font-size:.88rem}
+.tt-race-reader small {color:#c7dce2;font-size:.78rem}
+.tt-race-vehicle {pointer-events:none}
+
+@container tt-map-area (max-width:560px) {
+  .tt-race-scale {transform:scale(1.65);transform-origin:0 0}
+}
+
+/* Map tools stay outside the scrollable drawing so zoom never moves the controls. */
+.tt-atlas .tt-map-tools {gap:.35rem .8rem}
+.tt-atlas .tt-map-title {display:inline-flex;align-items:center;gap:.44rem;margin-right:auto}
+.tt-map-title small {color:#bdd4df;border-left:1px solid #5a737e;padding-left:.44rem;font-size:.79rem;font-weight:560}
+.tt-map-zoom {display:inline-flex;align-items:center;justify-content:center;gap:.34rem;min-height:44px;padding:.38rem .6rem;color:#f0f6fa;background:transparent;border:1px solid #647e88;border-radius:5px;font:inherit;font-size:.83rem;font-weight:640}
+.tt-map-zoom:hover,.tt-map-zoom:focus-visible,.tt-map-zoom[aria-pressed=true] {background:#294952;color:white}
+.tt-map-zoom[aria-pressed=true] .tt-zoom-plus {display:none}
+.tt-map-viewport {width:100%;aspect-ratio:760/480;overflow:clip;position:relative;background:#172632}
+.tt-atlas[data-zoom="2"] .tt-map-viewport {overflow:auto;overscroll-behavior:contain;touch-action:pan-x pan-y;cursor:grab;scrollbar-color:#769198 #142c38}
+.tt-atlas[data-zoom="2"] .tt-map-viewport:focus-visible {outline:3px solid #8dceff;outline-offset:-3px}
+.tt-atlas[data-zoom="2"] .tt-map-viewport.tt-panning {cursor:grabbing}
+.tt-atlas[data-zoom="2"] .tt-map-frame {width:200%;user-select:none}
+.tt-map-viewport .tt-map-pin {cursor:pointer}
+.tt-atlas .tt-zoom-help {display:none;margin:0}
+.tt-atlas[data-zoom="2"] .tt-zoom-help {display:block;font-size:.8rem;padding:.42rem .9rem;background:#253e48;color:#e5f0f4}
+.tt-atlas .tt-map-key {display:grid;gap:.36rem;padding:.55rem clamp(.72rem,1.4vw,1.15rem);background:#132d39}
+.tt-map-symbols,.tt-map-zones {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem .95rem}
+.tt-map-symbols>span,.tt-map-zones>span {display:inline-flex;align-items:center;gap:.36rem}
+.tt-map-zones {border-top:1px solid #34505c;padding-top:.4rem}
+.tt-map-zones b {font-size:.78rem;color:#bfced5}
+.tt-map-key .tt-route-key::before {content:'→';height:auto;line-height:.8;background:transparent;color:#f0ddab;font-size:1.13rem;font-weight:800}
+.tt-map-key .tt-plan-instruction {color:#c6d7dc;font-size:.8rem}
+.tt-map-caption {font-size:.8rem}
+@container tt-map-area (max-width:560px) {
+  .tt-atlas .tt-map-tools {gap:.24rem .55rem}
+  .tt-map-zoom {font-size:.8rem}
+  .tt-map-tools:has(.tt-layers) .tt-map-title {flex:1 1 55%}
+  .tt-map-tools:has(.tt-layers) .tt-layers {order:1;flex-basis:100%}
+  .tt-map-zones,.tt-map-symbols {gap:.3rem .7rem}
+}

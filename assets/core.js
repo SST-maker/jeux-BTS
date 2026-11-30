@@ -26,7 +26,7 @@
   function fresh(game) {
     const answers = {};
     game.missions.forEach(m => m.questions.forEach(q => {answers[q.id] = questionState();}));
-    return {version:VERSION,game:game.id,started:false,pseudo:'',mission:0,seconds:0,answers,report:'',criteria:[],createdAt:null,completedAt:null,reportReady:false,reportExampleUsed:false};
+    return {version:VERSION,game:game.id,started:false,pseudo:'',mission:0,seconds:0,answers,report:'',reportDraft:['','','',''],criteria:[],createdAt:null,completedAt:null,reportReady:false,reportExampleUsed:false};
   }
   function restore(game, raw) {
     const base=fresh(game);
@@ -36,6 +36,7 @@
     base.mission=Number.isInteger(raw.mission) ? Math.max(0,Math.min(raw.mission,game.missions.length-1)) : 0;
     base.seconds=Number.isFinite(raw.seconds) ? Math.max(0,raw.seconds) : 0;
     base.report=typeof raw.report==='string' ? raw.report.slice(0,6000) : '';
+    base.reportDraft=Array.from({length:4},(_,i)=>typeof raw.reportDraft?.[i]==='string'?raw.reportDraft[i].slice(0,1400):'');
     base.criteria=Array.isArray(raw.criteria) ? raw.criteria.filter(x=>Number.isInteger(x)&&x>=0&&x<game.report.checklist.length) : [];
     base.createdAt=typeof raw.createdAt==='string' ? raw.createdAt : null;
     base.completedAt=typeof raw.completedAt==='string' ? raw.completedAt : null;

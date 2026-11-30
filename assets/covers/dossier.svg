@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="titre description">
+  <title id="titre">Les pièces du rapport</title>
+  <desc id="description">Un dossier à rabats, une grille de tri, des fiches et une loupe reposent sur le bureau d’enquête.</desc>
+  <defs>
+    <linearGradient id="porcelaine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="52%" stop-color="#EDF6FD" />
+      <stop offset="100%" stop-color="#CDE3F5" />
+    </linearGradient>
+    <linearGradient id="acier" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6FBFF" />
+      <stop offset="52%" stop-color="#C6DDF1" />
+      <stop offset="100%" stop-color="#8CB2D3" />
+    </linearGradient>
+    <linearGradient id="ardoise" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4B6985" />
+      <stop offset="52%" stop-color="#28455D" />
+      <stop offset="100%" stop-color="#172D43" />
+    </linearGradient>
+    <linearGradient id="azur" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8CCCFF" />
+      <stop offset="52%" stop-color="#399CF8" />
+      <stop offset="100%" stop-color="#1679C9" />
+    </linearGradient>
+    <linearGradient id="cobalt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#508EC1" />
+      <stop offset="52%" stop-color="#226899" />
+      <stop offset="100%" stop-color="#163E60" />
+    </linearGradient>
+    <linearGradient id="pastel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FBFDFF" />
+      <stop offset="52%" stop-color="#EFF7FF" />
+      <stop offset="100%" stop-color="#D7EAF8" />
+    </linearGradient>
+    <linearGradient id="papier" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFEFA" />
+      <stop offset="52%" stop-color="#F6F7F5" />
+      <stop offset="100%" stop-color="#DCE7EF" />
+    </linearGradient>
+    <linearGradient id="verre" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F6FDFF" />
+      <stop offset="52%" stop-color="#C5E8FC" />
+      <stop offset="100%" stop-color="#8CC8F9" />
+    </linearGradient>
+    <linearGradient id="email" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#DCF1FF" />
+      <stop offset="52%" stop-color="#77BAF4" />
+      <stop offset="100%" stop-color="#3994DA" />
+    </linearGradient>
+    <linearGradient id="encre" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#527997" />
+      <stop offset="52%" stop-color="#263E54" />
+      <stop offset="100%" stop-color="#192E40" />
+    </linearGradient>
+    <linearGradient id="metal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#A8C2D5" />
+      <stop offset="52%" stop-color="#EAF4FC" />
+      <stop offset="100%" stop-color="#88A5C0" />
+    </linearGradient>
+    <filter id="ombre" x="-35%" y="-125%" width="170%" height="350%">
+      <feGaussianBlur stdDeviation="9" />
+    </filter>
+  </defs>
+  <g id="socle">
+    <ellipse cx="486" cy="365" rx="297" ry="41" fill="#294f70" opacity=".16" filter="url(#ombre)" />
+    <polygon points="397.3,110.0 849.8,273.2 567.7,395.6 115.2,232.5" fill="url(#pastel)" stroke="#ADCBE1" stroke-width="1.5" stroke-linejoin="round" />
+    <polygon points="115.2,232.5 567.7,395.6 567.7,405.6 115.2,242.5" fill="#AACCE6" />
+    <polygon points="849.8,273.2 567.7,395.6 567.7,405.6 849.8,283.2" fill="#77A9CD" />
+    <line x1="181.66" y1="229.99" x2="155.27" y2="241.44" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="223.24" y1="244.98" x2="196.85" y2="256.44" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="264.82" y1="259.98" x2="238.43" y2="271.43" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="306.4" y1="274.97" x2="280.01" y2="286.43" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="347.98" y1="289.97" x2="321.59" y2="301.42" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="389.56" y1="304.96" x2="363.17" y2="316.42" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="431.14" y1="319.95" x2="404.75" y2="331.41" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="472.72" y1="334.95" x2="446.33" y2="346.4" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="514.3" y1="349.94" x2="487.91" y2="361.4" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="555.88" y1="364.94" x2="529.49" y2="376.39" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="166.81" y1="224.63" x2="580.63" y2="373.86" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="147.7" y1="232.93" x2="561.52" y2="382.16" stroke="#DBE9F3" stroke-width="0.75" stroke-linecap="round" />
+    <line x1="420.59" y1="122.75" x2="411.49" y2="126.7" stroke="#A4C2D8" stroke-width="1" stroke-linecap="round" />
+    <line x1="460.19" y1="137.02" x2="451.09" y2="140.97" stroke="#A4C2D8" stroke-width="1" stroke-linecap="round" />
+    <line x1="499.79" y1="151.31" x2="490.69" y2="155.25" stroke="#A4C2D8" stroke-width="1" stroke-linecap="round" />
+    <line x1="539.39" y1="165.58" x2="530.29" y2="169.53" stroke="#A4C2D8" stroke-width="1" stroke-linecap="round" />
+    <line x1="578.99" y1="179.87" x2="569.89" y2="183.81" stroke="#A4C2D8" stroke-width="1" stroke-linecap="round" />
+    <line x1="618.59" y1="194.14" x2="609.49" y2="198.09" stroke="#A4C2D8" stroke-width="1" stroke-linecap="round" />
+    <line x1="658.19" y1="208.42" x2="649.09" y2="212.37" stroke="#A4C2D8" stroke-width="1" stroke-linecap="round" />
+    <line x1="697.79" y1="222.7" x2="688.69" y2="226.66" stroke="#A4C2D8" stroke-width="1" stroke-linecap="round" />
+    <line x1="737.39" y1="236.98" x2="728.29" y2="240.93" stroke="#A4C2D8" stroke-width="1" stroke-linecap="round" />
+    <line x1="776.99" y1="251.26" x2="767.89" y2="255.22" stroke="#A4C2D8" stroke-width="1" stroke-linecap="round" />
+    <line x1="816.59" y1="265.54" x2="807.49" y2="269.5" stroke="#A4C2D8" stroke-width="1" stroke-linecap="round" />
+    <line x1="389.63" y1="118.09" x2="396.56" y2="120.59" stroke="#B5CFE2" stroke-width="1" stroke-linecap="round" />
+    <line x1="353.23" y1="133.89" x2="360.16" y2="136.39" stroke="#B5CFE2" stroke-width="1" stroke-linecap="round" />
+    <line x1="316.83" y1="149.69" x2="323.76" y2="152.19" stroke="#B5CFE2" stroke-width="1" stroke-linecap="round" />
+    <line x1="280.43" y1="165.49" x2="287.36" y2="167.99" stroke="#B5CFE2" stroke-width="1" stroke-linecap="round" />
+    <line x1="244.03" y1="181.29" x2="250.96" y2="183.79" stroke="#B5CFE2" stroke-width="1" stroke-linecap="round" />
+    <line x1="207.63" y1="197.09" x2="214.56" y2="199.59" stroke="#B5CFE2" stroke-width="1" stroke-linecap="round" />
+    <line x1="171.23" y1="212.89" x2="178.16" y2="215.39" stroke="#B5CFE2" stroke-width="1" stroke-linecap="round" />
+    <line x1="134.83" y1="228.69" x2="141.76" y2="231.19" stroke="#B5CFE2" stroke-width="1" stroke-linecap="round" />
+  </g>
+  <g id="chemise-a-rabats">
+    <g transform="matrix(.99 .357 -.91 .395 335.90 170.81)">
+      <path d="M0 7Q0 2 5 2H55L63 -6H109L115 2H218V148H0Z" fill="#719BBA" stroke="#789CB5" stroke-width="1.2" />
+      <path d="M0 7Q0 3 5 3H55L63 -5H109L115 3H218V145H0Z" fill="url(#email)" />
+      <rect x="4" y="8" width="206" height="131" rx="4" fill="none" stroke="#BDDDF1" stroke-width="1" />
+    </g>
+    <g transform="matrix(.99 .357 -.15 .91 332 51)">
+      <path d="M0 13Q0 8 5 8H29L34 1H83L90 8H173Q178 8 178 13V151H0Z" fill="#83A5BB" stroke="#95B6CC" stroke-width="1.1" />
+    </g>
+    <g transform="matrix(.99 .357 -.15 .91 329 48)">
+      <path d="M0 13Q0 8 5 8H29L34 1H83L90 8H173Q178 8 178 13V151H0Z" fill="#C1DAE9" stroke="#95B6CC" stroke-width="1.1" />
+    </g>
+    <g transform="matrix(.99 .357 -.15 .91 325 44)">
+      <path d="M0 13Q0 8 5 8H29L34 1H83L90 8H173Q178 8 178 13V151H0Z" fill="#CBDFE9" stroke="#95B6CC" stroke-width="1.1" />
+    </g>
+    <g transform="matrix(.99 .357 -.15 .91 325 44)">
+      <rect x="13" y="18" width="151" height="121" rx="2" fill="url(#papier)" stroke="#A2B8C9" stroke-width="1.25" />
+      <rect x="25" y="31" width="14" height="13" rx="2" fill="#255E88" />
+      <line x1="44" y1="34" x2="105" y2="34" stroke="#52728A" stroke-width="2.8" stroke-linecap="round" />
+      <line x1="44" y1="40" x2="90" y2="40" stroke="#A4B7C5" stroke-width="1.5" stroke-linecap="round" />
+      <line x1="25" y1="53" x2="144" y2="53" stroke="#BCD0DD" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="25" y1="58" x2="107" y2="58" stroke="#BCD0DD" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="25" y1="63" x2="125" y2="63" stroke="#BCD0DD" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="25" y1="70" x2="135" y2="70" stroke="#BCD0DD" stroke-width="1.4" stroke-linecap="round" />
+      <rect x="25" y="80" width="121" height="43" rx="1" fill="#EEF3F5" stroke="#91ADC2" />
+      <line x1="60" y1="80" x2="60" y2="123" stroke="#8DAAC0" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="103" y1="80" x2="103" y2="123" stroke="#8DAAC0" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="25" y1="91" x2="146" y2="91" stroke="#8DAAC0" stroke-width="1.4" stroke-linecap="round" />
+      <line x1="25" y1="106" x2="146" y2="106" stroke="#8DAAC0" stroke-width="1.4" stroke-linecap="round" />
+      <rect x="117" y="4" width="12" height="8" rx="1.5" fill="#6FA7CD" stroke="#83A4BA" stroke-width=".7" />
+      <rect x="133" y="4" width="12" height="8" rx="1.5" fill="#B7D6E9" stroke="#83A4BA" stroke-width=".7" />
+      <rect x="149" y="4" width="12" height="8" rx="1.5" fill="#85AFC7" stroke="#83A4BA" stroke-width=".7" />
+      <rect x="48" y="0" width="31" height="7" rx="1.5" fill="url(#encre)" />
+      <path d="M55 1 v-5 q0 -8 8 -8 h1 q8 0 8 8 v5" fill="none" stroke="#7C9EB5" stroke-width="2.8" />
+      <path d="M0 97L64 109 178 106V150H0Z" fill="url(#acier)" stroke="#8AAFC6" stroke-width="1.2" />
+      <path d="M2 100L64 112 175 109" fill="none" stroke="#F5FAFD" stroke-width="1.3" />
+    </g>
+  </g>
+  <g transform="matrix(.99 .357 -.91 .395 231.25 213.24)">
+    <rect x="2" y="2" width="114" height="55" rx="2" fill="#A1BED3" />
+    <rect x="0" y="0" width="114" height="55" rx="2" fill="url(#papier)" stroke="#98B6CB" />
+    <rect x="9" y="9" width="4" height="14" rx="1" fill="#275A7C" />
+    <rect x="15" y="9" width="4" height="14" rx="1" fill="#7DA8C5" />
+    <rect x="21" y="9" width="4" height="14" rx="1" fill="#B7D0DE" />
+    <line x1="35" y1="13" x2="90" y2="13" stroke="#64859D" stroke-width="2.2" stroke-linecap="round" />
+    <line x1="35" y1="20" x2="68" y2="20" stroke="#A4BCCB" stroke-width="1.4" stroke-linecap="round" />
+    <line x1="9" y1="30" x2="90" y2="30" stroke="#BACDD8" stroke-width="1.4" stroke-linecap="round" />
+    <line x1="9" y1="36" x2="101" y2="36" stroke="#BACDD8" stroke-width="1.4" stroke-linecap="round" />
+    <line x1="9" y1="42" x2="78" y2="42" stroke="#BACDD8" stroke-width="1.4" stroke-linecap="round" />
+  </g>
+  <g id="feuille-de-croisement">
+    <polygon points="538.2,210.2 706.5,270.9 573.7,328.6 405.4,267.9" fill="url(#papier)" stroke="#ADCBE1" stroke-width="1.5" stroke-linejoin="round" />
+    <polygon points="405.4,267.9 573.7,328.6 573.7,330.6 405.4,269.9" fill="#B4C7D3" />
+    <polygon points="706.5,270.9 573.7,328.6 573.7,330.6 706.5,272.9" fill="#8FA9BF" />
+    <g transform="matrix(.99 .357 -.91 .395 538.22 209.23)">
+      <rect x="14" y="14" width="80" height="5" rx="1" fill="#7B9FB7" />
+      <rect x="15" y="25" width="52" height="2" rx="0" fill="#B0C2CF" />
+      <rect x="15" y="38" width="138" height="86" rx="2" fill="#F9FBFC" stroke="#648CAB" stroke-width="2" />
+      <rect x="16" y="39" width="136" height="21" rx="1" fill="#C9DEEC" />
+      <rect x="16" y="60" width="29" height="62" rx="0" fill="#E9F0F5" />
+      <line x1="47" y1="39" x2="47" y2="123" stroke="#7A99AF" stroke-width="1.9" stroke-linecap="round" />
+      <line x1="99" y1="39" x2="99" y2="123" stroke="#7A99AF" stroke-width="1.9" stroke-linecap="round" />
+      <line x1="16" y1="60" x2="152" y2="60" stroke="#7A99AF" stroke-width="1.9" stroke-linecap="round" />
+      <line x1="16" y1="91" x2="152" y2="91" stroke="#7A99AF" stroke-width="1.9" stroke-linecap="round" />
+      <line x1="53" y1="70" x2="52" y2="77" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="57" y1="70" x2="56" y2="77" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="61" y1="70" x2="60" y2="77" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="106" y1="72" x2="105" y2="79" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="110" y1="72" x2="109" y2="79" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="114" y1="72" x2="113" y2="79" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="54" y1="102" x2="53" y2="109" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="58" y1="102" x2="57" y2="109" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="62" y1="102" x2="61" y2="109" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="106" y1="101" x2="105" y2="108" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="110" y1="101" x2="109" y2="108" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="114" y1="101" x2="113" y2="108" stroke="#789AB1" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+  </g>
+  <g transform="matrix(.99 .357 -.91 .395 712.02 238.13)">
+    <rect x="5" y="4" width="65" height="43" rx="2" fill="#A7BDD0" />
+    <rect x="0" y="0" width="65" height="43" rx="2" fill="#F9FBFC" stroke="#9CB7CB" stroke-width="1.3" />
+    <rect x="0" y="0" width="7" height="43" rx="1" fill="#529DCC" />
+    <line x1="14" y1="10" x2="47" y2="10" stroke="#91AEBF" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="14" y1="16" x2="39" y2="16" stroke="#91AEBF" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="14" y1="23" x2="48" y2="23" stroke="#91AEBF" stroke-width="1.2" stroke-linecap="round" />
+    <line x1="14" y1="30" x2="33" y2="30" stroke="#91AEBF" stroke-width="1.2" stroke-linecap="round" />
+  </g>
+  <g id="loupe-de-lecture" transform="translate(575 241) rotate(-11)">
+    <ellipse cx="13" cy="23" rx="82" ry="17" fill="#315971" opacity=".12" filter="url(#ombre)" />
+    <path d="M51 15 L102 52" fill="none" stroke="#52768F" stroke-width="12" stroke-linecap="round" />
+    <path d="M88 43 L145 82" fill="none" stroke="#243F56" stroke-width="19" stroke-linecap="round" />
+    <path d="M89 39 L142 76" fill="none" stroke="#688CA7" stroke-width="3.4" stroke-linecap="round" />
+    <ellipse cx="0" cy="1" rx="62" ry="40" fill="#659BC4" stroke="#507A99" stroke-width="1.8" />
+    <ellipse cx="0" cy="-4" rx="62" ry="40" fill="#D4ECFA" stroke="#466E8D" stroke-width="1.8" />
+    <ellipse cx="0" cy="-4" rx="55" ry="34" fill="#D8EBF5" stroke="#254F6C" stroke-width="2" />
+    <clipPath id="champ">
+      <ellipse cx="0" cy="-4" rx="53" ry="32" fill="white" />
+    </clipPath>
+    <g clip-path="url(#champ)">
+      <path d="M-65 -30L68 17M-55 -4L60 37M-35 30L47 -34M-4 42L77 -23" fill="none" stroke="#84A9C2" stroke-width="2.2" />
+      <line x1="-27" y1="-11" x2="-30" y2="-6" stroke="#6B94AE" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="-22" y1="-9" x2="-25" y2="-4" stroke="#6B94AE" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="-17" y1="-7" x2="-20" y2="-2" stroke="#6B94AE" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="19" y1="-2" x2="16" y2="3" stroke="#6B94AE" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="24" y1="0" x2="21" y2="5" stroke="#6B94AE" stroke-width="1.8" stroke-linecap="round" />
+      <line x1="29" y1="2" x2="26" y2="7" stroke="#6B94AE" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+    <path d="M-47 -17 Q-32 -35 -6 -31" fill="none" stroke="white" stroke-width="4" stroke-linecap="round" opacity=".82" />
+    <path d="M12 26 Q30 23 40 14" fill="none" stroke="#F9FFFF" stroke-width="1.9" stroke-linecap="round" />
+  </g>
+</svg>

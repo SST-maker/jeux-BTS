@@ -1,0 +1,39 @@
+.tt-scenarios {
+  margin:.8rem 0;
+  color:var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.tt-scenario-table {
+  width:100%;
+  table-layout:fixed;
+  border-collapse:collapse;
+  text-align:left;
+  font-size:.88rem;
+  line-height:1.35;
+}
+.tt-scenario-table caption {padding:.5rem 0;text-align:left;font-size:1rem;font-weight:730}
+.tt-scenario-table th,.tt-scenario-table td {
+  padding:.48rem .3rem;
+  vertical-align:top;
+  border-bottom:1px solid var(--atlas-edge);
+  overflow-wrap:anywhere;
+}
+.tt-scenario-table thead {border-block:1px solid #a8babe}
+.tt-scenario-table thead th:first-child {width:31%}
+.tt-scenario-table tbody th {color:#455e67;font-weight:570}
+.tt-scenario-table tr>:last-child {background:#eef4f5}
+.tt-scenario-trip {display:block}
+.tt-scenarios #tt-scenario-result {margin:.55rem 0;font-size:.9rem;line-height:1.45}
+.tt-scenarios #tt-scenario-result strong {margin-inline-start:.4rem;color:#114969}
+.tt-scenario-sr {
+  position:absolute;
+  width:1px;height:1px;
+  overflow:hidden;clip-path:inset(50%);white-space:nowrap;
+}
+.tt-scenario-actions {display:flex;align-items:center;gap:.2rem .65rem;flex-wrap:wrap}
+.tt-scenario-link {
+  min-height:44px;padding:.25rem .1rem;
+  border:0;background:transparent;color:#175c76;
+  font:inherit;font-size:.85rem;text-align:start;text-decoration:underline;text-underline-offset:.18em;
+  cursor:pointer;
+}

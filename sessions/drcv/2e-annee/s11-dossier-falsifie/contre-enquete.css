@@ -1,0 +1,72 @@
+/* Reading tables, checking the draft and handing over the amended report. */
+.ce-rates,.ce-proof,.ce-audition,.ce-report{--ce-ink:#192c3c;--ce-blue:#184d76;--ce-rule:#c6d1d8;--ce-sheet:#fffefa;color:var(--ce-ink)}
+.ce-quote{margin:0 0 1rem;padding:.85rem 1rem .9rem;border-left:3px solid #b9793c;background:#fbf4e9;color:#362b21}
+.ce-quote figcaption{margin:0 0 .25rem;color:#725134;font-size:.8rem;font-weight:680}
+.ce-quote blockquote{font:500 clamp(1.05rem,2vw,1.24rem)/1.4 Georgia,serif;margin:0}
+.ce-calculations{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;padding:1px;background:var(--ce-rule)}
+.ce-worksheet-row{min-width:0;padding:.8rem;background:var(--ce-sheet);display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.ce-calculation{order:2;margin:.4rem 0 0;color:#4b6071;font-size:.9rem;font-variant-numeric:tabular-nums}
+.ce-calculation span{color:#24394b;font-weight:700}
+.ce-worksheet-row .session-field,.ce-proof .session-field{min-width:0;border:0;padding:0;background:transparent;box-shadow:none}
+.ce-worksheet-row .field-label{font-size:.94rem;line-height:1.35}
+.ce-worksheet-row .number-field{max-width:15rem}
+.ce-worksheet-row input{min-width:0}
+.ce-worksheet-row .session-field .field-actions{margin-top:.35rem}
+.ce-comparison{margin-top:1rem;padding-top:.85rem;border-top:2px solid var(--ce-ink)}
+.ce-comparison h3,.ce-guide h3,.ce-report-interviews h3{margin:0 0 .7rem;font-size:1.08rem}
+.ce-comparison table,.ce-overflow table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ce-comparison table th,.ce-comparison table td,.ce-overflow td,.ce-overflow th{padding:.55rem .5rem;border:0;border-bottom:1px solid var(--ce-rule);text-align:left;vertical-align:top}
+.ce-comparison table th,.ce-overflow table th{font-size:.88rem;line-height:1.35}
+.ce-comparison table thead th,.ce-overflow thead th{background:#eaf0f4;color:#243e52}
+.ce-comparison table td{font-size:.95rem}
+.ce-comparison td b{font-weight:650}
+.ce-comparison progress{display:block;width:100%;height:.48rem;margin-top:.42rem;appearance:none;border:0;border-radius:1px;background:#dbe4e9;accent-color:#395d77}
+.ce-comparison progress[hidden]{display:none}
+.ce-comparison progress::-webkit-progress-bar{background:#dbe4e9;border-radius:1px}
+.ce-comparison progress::-webkit-progress-value{background:#395d77;border-radius:1px}
+.ce-comparison progress::-moz-progress-bar{background:#395d77;border-radius:1px}
+.ce-comparison td[data-rate-chart] progress{accent-color:#086cb3}
+.ce-comparison td[data-rate-chart] progress::-webkit-progress-value{background:#086cb3}
+.ce-comparison td[data-rate-chart] progress::-moz-progress-bar{background:#086cb3}
+.ce-protocol,.ce-report-data{border-block:1px solid var(--ce-rule);margin:0 0 1rem;padding:0 .1rem}
+.ce-protocol summary,.ce-report-data summary{padding:.65rem 0;color:var(--ce-blue);font-weight:670;cursor:pointer}
+.ce-protocol ul{padding-left:1.35rem;margin:.1rem 0 .6rem}
+.ce-protocol p{color:#43596a;margin:.5rem 0 .8rem}
+.ce-slip{background:var(--ce-sheet);border:1px solid var(--ce-rule);border-top:3px solid var(--ce-ink);padding:clamp(.85rem,2vw,1.25rem)}
+.ce-slip>span{color:#4a5e6b;font-size:.83rem;font-weight:650}
+.ce-slip p{margin:.4rem 0 1rem;color:var(--ce-ink);font:500 clamp(1.12rem,2vw,1.45rem)/1.4 Georgia,serif}
+.ce-actions{display:flex;flex-wrap:wrap;gap:.5rem}
+.ce-actions button,.ce-insert{min-height:44px;padding:.45rem .8rem;border:1px solid #889faf;border-radius:5px;background:#fff;color:#183a52;font:inherit;font-size:.91rem;font-weight:650}
+.ce-actions button:hover,.ce-actions [aria-pressed=true],.ce-insert:hover{border-color:#12629b;background:#e8f4fc}
+.ce-filing-title{font-size:1rem;margin:1rem 0 .4rem}
+.ce-files{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:.4rem 0 .85rem}
+.ce-folder{min-width:0;background:#edf3f6;border-top:2px solid #648196;padding:.65rem .74rem}
+.ce-folder h4{display:flex;justify-content:space-between;gap:.4rem;margin:0 0 .35rem;color:#223b4d;font-size:.9rem}
+.ce-folder p{margin:0;color:#465d6b;font-size:.87rem}
+.ce-folder ul{padding:0;list-style:none;margin:0}
+.ce-folder li{border-top:1px solid #cbd7df;padding:.45rem 0;color:#203542;font-size:.91rem;line-height:1.4}
+.ce-revise{display:inline-block;border:0;background:none;text-decoration:underline;text-underline-offset:.14em;font:inherit;font-size:.8rem;color:var(--ce-blue);padding:.4rem .18rem}
+.ce-guide{border-top:2px solid var(--ce-ink);margin-top:.9rem;padding-top:.85rem}
+.ce-interview{margin:.7rem 0}
+.ce-interview label,.ce-report-interviews dt{display:block;font-weight:680;color:var(--ce-ink)}
+.ce-interview p{color:#435766;font-size:.9rem;margin:.1rem 0 .35rem}
+.ce-interview textarea{width:100%;max-width:100%;resize:vertical;padding:.7rem;font:inherit}
+.ce-report-interviews{border-left:3px solid #527a93;background:#f0f5f7;padding:.8rem 1rem;margin:1rem 0}
+.ce-report-interviews dl{margin:0 0 .7rem}
+.ce-report-interviews dt{font-size:.88rem}
+.ce-report-interviews dd{margin:.12rem 0 .55rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.ce-insert-message{margin:.25rem 0 0;color:#35586c;font-size:.88rem}
+.ce-insert-message:empty{display:none}
+.ce-overflow{overflow:auto;margin:.6rem 0}
+.ce-overflow caption{font-weight:670;text-align:left;padding:0 0 .4rem}
+.ce-report-data .ce-quote{margin-top:.4rem}
+@media(max-width:610px){
+  .ce-files{grid-template-columns:minmax(0,1fr)}
+  .ce-actions button{flex:1 1 auto}
+  .ce-comparison table th,.ce-comparison table td{padding:.45rem .28rem}
+}
+@media(max-width:440px){
+  .ce-calculations{grid-template-columns:minmax(0,1fr)}
+  .ce-worksheet-row{padding:.7rem}
+  .ce-overflow td,.ce-overflow th{padding:.35rem .22rem;font-size:.83rem}
+}
