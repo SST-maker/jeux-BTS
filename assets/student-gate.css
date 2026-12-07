@@ -1,0 +1,34 @@
+.student-gate, .student-session-tools, .student-gate-loading {
+  --student-ink: #142e42;
+  --student-muted: #415c70;
+  --student-blue: #075fa8;
+  --student-edge: #ccdce6;
+  color: var(--student-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+.student-gate {width: min(100%, 40rem); margin: clamp(1.2rem, 6vw, 4.5rem) auto; padding: clamp(1.1rem, 4vw, 2.6rem); background: #fff; border: 1px solid var(--student-edge); border-top: 4px solid #2997ff; border-radius: 14px; box-shadow: 0 14px 44px #13354d0d; text-align: left}
+.student-gate *, .student-session-tools * {box-sizing: border-box}
+.student-gate .student-gate-subject {color: #34576d; font-size: .79rem; line-height: 1.45; margin: 0 0 .8rem; font-weight: 700; letter-spacing: .03em}
+.student-gate .student-gate-heading {font-family: inherit; font-size: clamp(1.65rem, 4vw, 2.5rem); line-height: 1.12; letter-spacing: -.035em; color: var(--student-ink); margin: 0 0 1rem; overflow-wrap: anywhere}
+.student-gate .student-gate-lead {font-size: 1rem; color: var(--student-muted); line-height: 1.55; margin: 0; max-width: 55ch}
+.student-gate .student-actions {display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin: 1.4rem 0 0}
+.student-gate .student-btn, .student-session-tools .student-btn {appearance: none; margin: 0; min-height: 44px; padding: .62rem 1rem; border-radius: 7px; border: 1px solid #7491a4; background: #fff; color: #14415f; font: 700 .94rem/1.28 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-align: center; cursor: pointer; overflow-wrap: anywhere}
+.student-gate .student-btn-primary {color: #fff; border-color: var(--student-blue); background: var(--student-blue)}
+.student-gate .student-btn:disabled {cursor: wait; opacity: .65}
+.student-gate :is(button, h1):focus-visible, .student-session-tools button:focus-visible {outline: 3px solid #057bc5; outline-offset: 3px}
+.student-gate .student-gate-help {margin: 1.5rem 0 0; padding-top: .9rem; border-top: 1px solid var(--student-edge); font-size: .87rem; line-height: 1.45; color: var(--student-muted)}
+.student-gate .student-gate-help[hidden] {display: none}
+.student-gate .student-gate-status {color: var(--student-muted); font-size: .93rem; line-height: 1.45; margin: .8rem 0 0}
+.student-gate .student-gate-status:empty {margin: 0}
+.student-gate-loading {padding: 1.2rem; text-align: center}
+.student-session-tools {background: #eff5fa; border-bottom: 1px solid #cddbe5}
+.student-session-row {display: flex; justify-content: flex-end; margin: auto; max-width: 1240px; padding: .2rem clamp(1rem, 4vw, 2rem)}
+.student-session-warning {align-self: center; margin-right: auto; padding-right: .8rem; font-size: .87rem; line-height: 1.35; color: #723f0d}
+.student-session-tools .student-btn {font-size: .86rem; background: transparent; color: #144a70; border: 0; padding: .45rem .3rem; text-decoration: underline; text-underline-offset: .2em}
+@media (hover:hover) {
+  .student-gate .student-btn:hover, .student-session-tools .student-btn:hover {background: #e4f1fb}
+  .student-gate .student-btn-primary:hover {background: #134c79}
+}
+@media (max-width: 540px) { body > main > .student-gate {width: calc(100% - 1.25rem)} }
+@media print { .student-gate, .student-session-tools, .student-gate-loading {display: none !important} }

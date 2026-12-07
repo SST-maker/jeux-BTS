@@ -3,7 +3,7 @@
   "name": "NCR Missions — BTS MCO",
   "short_name": "NCR Missions",
   "lang": "fr",
-  "description": "Séances et missions pédagogiques BTS MCO — GO, ADOC et DRCV",
+  "description": "Séances et missions pédagogiques BTS MCO — GO, ADOC, DRCV, CEJM et MEC",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

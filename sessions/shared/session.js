@@ -3,37 +3,73 @@
   'use strict';
   const game=window.NCRSession, core=window.NCRStudio?.core || window.NCRCore, scene=window.NCRScenes;
   const access=window.NCR_ACCESS, main=document.querySelector('main'), status=document.querySelector('#status');
-  const logo='../../../../assets/ncr-logo.png';
-  const key='ncr.missions.session.'+game.id;
+  const logo=game.localLogo || '../../../../assets/ncr-logo.png';
   document.body.dataset.theme=game.theme;
   const e=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const year=game.year===1?'1re année':'2e année';
   const reference=window.NCRReflexes?.[game.id];
   const referenceButton=document.getElementById('open-reflexes');
   const referenceDialog=document.getElementById('session-reflexes');
-  const subjects={ADOC:'ANIMATION DE L’OFFRE',DRCV:'RELATION CLIENT ET VENTE',GO:'GESTION OPÉRATIONNELLE'};
-  const panelNames={studio:'Studio de création',commerce:'Boutique de recette',map:'Carte de travail',investigation:'Bureau d’enquête',warehouse:'Pilotage de l’entrepôt',finance:'Pilotage financier'};
+  const subjects={MEC:'MANAGEMENT DE L’ÉQUIPE COMMERCIALE',CEJM:'CULTURE ÉCONOMIQUE, JURIDIQUE ET MANAGÉRIALE',ADOC:'ANIMATION DE L’OFFRE',DRCV:'RELATION CLIENT ET VENTE',GO:'GESTION OPÉRATIONNELLE'};
+  const panelNames={ana:'Bureau du manageur',bois:'Atelier MaisonBois',studio:'Studio de création',commerce:'Boutique de recette',map:'Carte de travail',investigation:'Bureau d’enquête',warehouse:'Pilotage de l’entrepôt',finance:'Pilotage financier'};
   const questions=Object.fromEntries(game.missions.flatMap(m=>m.questions.map(q=>[q.id,q])));
-  function restore(){
-    try{return JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{return {};}
-  }
-  let saved=restore();
-  window.NCRShop?.prepareSaved?.(saved.state);
-  window.NCRTerritory?.prepareSaved?.(saved,game);
-  let state=core.restore(game,saved.state);
-  let drafts=Object.fromEntries(Object.entries(saved.drafts||{}).filter(([id,v])=>questions[id]&&typeof v==='string').map(([id,v])=>[id,v.slice(0,80)]));
-  let work=Object.fromEntries(Object.entries(saved.work||{}).filter(([k,v])=>/^[a-zA-Z]+$/.test(k)&&(typeof v==='string'||Array.isArray(v))));
-  let evidence=Array.isArray(saved.evidence)?new Set(saved.evidence.filter(v=>typeof v==='string')):new Set();
-  let notes=Object.fromEntries(Object.entries(saved.notes||{}).filter(([id,v])=>game.missions.some(m=>m.id===id)&&typeof v==='string').map(([id,v])=>[id,v.slice(0,650)]));
   const pieceIds=new Set(game.missions.flatMap(m=>m.docs.map((_,i)=>m.id+'-'+i)));
-  let pins=new Set(Array.isArray(saved.pins)?saved.pins.filter(id=>pieceIds.has(id)):[]);
-  let hints=Object.fromEntries(Object.entries(saved.hints||{}).filter(([id,n])=>questions[id]&&Number.isInteger(n)&&n>=1&&n<=2));
-  let granted=false, view='access', openDocument=null, storageOK=true, message='', feedbackExpanded=new Set();
-  let index=core.unlocked(game,state,state.mission)?state.mission:0;
+  let state=null,drafts={},work={},evidence=new Set(),notes={},pins=new Set(),hints={},index=0;
+  let classVerifiedInMemory=false,granted=false,view='access',openDocument=null,message='',saveMessage='',feedbackExpanded=new Set();
+  let vault=null,stage=0,releaseGate=null,releaseGuard=null,closing=Promise.resolve();
   const current=()=>game.missions[index];
+  function restoreSession(saved){
+    window.NCRShop?.prepareSaved?.(saved.state);
+    window.NCRTerritory?.prepareSaved?.(saved,game);
+    state=core.restore(game,saved.state);
+    drafts=Object.fromEntries(Object.entries(saved.drafts||{}).filter(([id,v])=>questions[id]&&typeof v==='string').map(([id,v])=>[id,v.slice(0,80)]));
+    work=Object.fromEntries(Object.entries(saved.work||{}).filter(([k,v])=>/^[a-zA-Z]+$/.test(k)&&(typeof v==='string'||Array.isArray(v))));
+    evidence=new Set(Array.isArray(saved.evidence)?saved.evidence.filter(v=>typeof v==='string'):[]);
+    notes=Object.fromEntries(Object.entries(saved.notes||{}).filter(([id,v])=>game.missions.some(m=>m.id===id)&&typeof v==='string').map(([id,v])=>[id,v.slice(0,650)]));
+    pins=new Set(Array.isArray(saved.pins)?saved.pins.filter(id=>pieceIds.has(id)):[]);
+    hints=Object.fromEntries(Object.entries(saved.hints||{}).filter(([id,n])=>questions[id]&&Number.isInteger(n)&&n>=1&&n<=2));
+    index=core.unlocked(game,state,state.mission)?state.mission:0;
+  }
   function save(){
-    try{localStorage.setItem(key,JSON.stringify({state,drafts,work,evidence:[...evidence],hints,notes,pins:[...pins]}));}
-    catch{storageOK=false;status.textContent='Sauvegarde indisponible. Garde cet onglet ouvert jusqu’au téléchargement.';}
+    if(!vault||!state)return;
+    const account=vault;
+    account.write(game.id,{state,drafts,work,evidence:[...evidence],hints,notes,pins:[...pins]}).catch(error=>{
+      if(vault!==account)return;
+      saveMessage=error.code==='CONFLICT'?'Une autre fenêtre a enregistré cette partie. Ton travail dans cette fenêtre ne peut plus être sauvegardé. Garde une copie de ton travail avant de quitter.':'Sauvegarde indisponible. Garde une copie de ton travail avant de quitter cette fenêtre.';
+      status.textContent=saveMessage;
+    });
+  }
+  function clearPrivate(){
+    ++stage;
+    releaseGate?.();releaseGate=null;releaseGuard?.();releaseGuard=null;
+    const account=vault;vault=null;
+    if(account)closing=Promise.allSettled([closing,account.close()]);
+    state=null;work={};drafts={};notes={};hints={};evidence.clear();pins.clear();feedbackExpanded.clear();
+    index=0;openDocument=null;message='';saveMessage='';view='locked';
+    main.replaceChildren();document.getElementById('session-profile').textContent='';status.textContent='';
+    referenceButton.hidden=true;
+    if(referenceDialog.open)referenceDialog.close();referenceDialog.replaceChildren();
+  }
+  async function enter(){
+    clearPrivate();granted=classAccess();
+    if(!granted){view='access';render();return;}
+    const token=stage;
+    main.textContent='Ouverture du jeu…';
+    await closing;
+    if(stage!==token)return;
+    releaseGate=window.NCRStudentGate.show({host:main,year:game.year,title:game.title,gameId:game.id,legacyKey:'ncr.missions.session.'+game.id,onReady:async account=>{
+      if(token!==stage){await account.close();return;}
+      vault=account;releaseGuard=window.NCRStudentGate.guard({temporary:account.temporary,onLock:enter});
+      try{
+        const saved=await account.read(game.id);
+        if(token!==stage)return;
+        restoreSession(saved||{});
+        view=state.started?resumeView():'entry';render();scrollTop();focus('#session-heading');
+      }catch(error){
+        if(token!==stage)return;
+        enter();status.textContent=error.code==='DAMAGED'?'Ta sauvegarde est illisible et reste conservée.':'Impossible de lire la partie sur ce navigateur. Réessaie depuis le même navigateur.';
+      }
+    }});
   }
   function focus(selector,reveal=false){const element=main.querySelector(selector);if(element)element.focus({preventScroll:!reveal});}
   function scrollTop(){window.scrollTo({top:0,behavior:'instant'});}
@@ -44,14 +80,14 @@
   }
   function resumeView(){return activity?.resumeView?.(activityContext())||(state.reportReady?'report':'mission');}
   function classAccess(){
-    try{const s=JSON.parse(sessionStorage.getItem('ncr.class.access')||'null');return s?.year===game.year&&s.hash===access.hashes[game.year];}
-    catch{return false;}
+    try{const s=JSON.parse(sessionStorage.getItem('ncr.class.access')||'null');return (s?.year===game.year&&s.hash===access.hashes[game.year])||(!s&&classVerifiedInMemory);}
+    catch{return classVerifiedInMemory;}
   }
   function button(action,content,attrs='',kind='btn'){
     return '<button class="'+kind+'" type="button" data-action="'+action+'" '+attrs+'>'+content+'</button>';
   }
   referenceButton.addEventListener('click',()=>{
-    if(!granted||!reference||referenceDialog.open)return;
+    if(!vault||!state||!reference||referenceDialog.open)return;
     if(!referenceDialog.hasChildNodes()){
       const sections=reference.sections.map(section=>
         '<section><h3>'+e(section.title)+'</h3><ul>'+section.items.map(item=>'<li>'+e(item)+'</li>').join('')+'</ul></section>'
@@ -66,7 +102,7 @@
   });
   // Keep the game's keyboard shortcuts (such as the map zoom) outside the sheet.
   referenceDialog.addEventListener('keydown',event=>event.stopPropagation());
-  referenceDialog.addEventListener('close',()=>referenceButton.focus({preventScroll:true}));
+  referenceDialog.addEventListener('close',()=>{if(vault&&state)referenceButton.focus({preventScroll:true});});
   function startPanel(){
     const meta=game.subject+' · '+year+' · '+game.code;
     const intro=granted?game.intro:'Entre le code de la '+year+' fourni par ton formateur.';
@@ -78,7 +114,7 @@
       : '<input id="code" type="password" autocomplete="off" maxlength="128" required>';
     const cta=granted?(state.started?'Reprendre mon dossier':'Ouvrir mon dossier'):'Ouvrir la séance';
     return '<section class="session-entry illustrated"><div class="entry-copy"><p class="session-meta">'+e(meta)+'</p><h1 tabindex="-1" id="session-heading">'+e(game.title)+'</h1>'+
-      '<p class="session-lead">'+e(intro)+'</p><div class="session-brief-tags"><span>'+e(game.company)+'</span><span>'+e(game.role)+'</span><span>45 min indicatives</span></div></div>'+
+      '<p class="session-lead">'+e(intro)+'</p><div class="session-brief-tags"><span>'+e(game.company)+'</span><span>'+e(game.role)+'</span><span>'+e(game.durationLabel||'45 min indicatives')+'</span></div></div>'+
       '<form id="'+formId+'" class="entry-form"><label for="'+id+'">'+label+'</label>'+input+'<button class="btn" type="submit">'+cta+'</button>'+
       (granted?'<p>Prévois un brouillon et une calculatrice. Ta progression reste dans ce navigateur.</p>':'<p role="alert" id="code-error"></p>')+'</form></section>';
   }
@@ -99,7 +135,7 @@
       const done=core.missionDone(m,state), selected=view==='mission'&&i===index;
       return button('mission','<span class="step-symbol" aria-hidden="true">'+(done?'✓':String(i+1).padStart(2,'0'))+'</span><span class="step-name">'+e(m.title)+'</span>',
         'data-index="'+i+'" '+(!core.unlocked(game,state,i)?'disabled ':'')+(selected?'aria-current="step" ':'')+(done?'data-complete="true"':''),'mission-link');
-    }).join('')+button('report','<span class="step-symbol" aria-hidden="true">'+(state.reportReady?'✓':'06')+'</span><span class="step-name">'+e(game.report.title)+'</span>',
+    }).join('')+button('report','<span class="step-symbol" aria-hidden="true">'+(state.reportReady?'✓':String(game.missions.length+1).padStart(2,'0'))+'</span><span class="step-name">'+e(game.report.title)+'</span>',
       (!core.coreDone(game,state)?'disabled ':'')+(view==='report'?'aria-current="step" ':'')+(state.reportReady?'data-complete="true"':''),'mission-link')+'</nav>';
   }
   function documents(m){
@@ -170,7 +206,7 @@
   }
   // A session may supply its own playable surface while retaining the common
   // access, assessment, persistence, feedback and export lifecycle.
-  const activity = window.NCRCash || window.NCRStock || window.NCREnquete || window.NCRTerritory || window.NCRShop || window.NCRStudio;
+  const activity = window.NCRFeuille || window.NCRAna || window.NCRMaisonBois || window.NCRCash || window.NCRStock || window.NCREnquete || window.NCRTerritory || window.NCRShop || window.NCRStudio;
   function activityContext(){
     return {game,m:current(),index,state,work,drafts,notes,hints,pins,evidence,openDocument,
       message,e,button,valueOf,marker,nav,field,documents};
@@ -218,10 +254,11 @@
         (g.observation?'<p>'+e(g.observation)+'</p>':'')+
         g.records.filter(r=>r.level!=='success').map(r=>'<div class="feedback-record"><strong>'+e(r.label)+'</strong><p>Première réponse : '+e(r.first)+' · Attendu : '+e(r.expected)+'</p><p>'+r.attempts+' essai(s) · Indice : '+(r.hint?'oui':'non')+' · Correction consultée : '+(r.guided?'oui':'non')+'</p><p>'+e(r.explanation)+'</p></div>').join('')+
         '<p>'+e(g.action)+'</p></details>').join('')+
-      '<p>Ta rédaction est à relire avec le formateur.</p><div class="session-actions">'+button('pdf','Télécharger le bilan PDF')+button('text','Export texte détaillé','','ghost')+'</div><p id="export-status" role="status"></p></section>';
+      '<p>Ta rédaction est à relire avec le formateur.</p>'+(activity?.afterFeedback?.(activityContext())||'')+
+      '<div class="session-actions">'+button('pdf','Télécharger le bilan PDF')+button('text','Export texte détaillé','','ghost')+'</div><p id="export-status" role="status"></p></section>';
   }
   function reportPanel(){
-    return nav()+missionHead(game.company+' · 8 min indicatives',game.report.title,
+    return nav()+missionHead(game.company+' · '+(game.report.minutes||8)+' min indicatives',game.report.title,
       'Rédige une recommandation fondée sur les pièces et sur tes résultats. Fais apparaître ton raisonnement et ses limites.')+
       '<form class="session-sheet report-sheet" id="report-form"><h2>Un rapport en trois parties</h2><ol>'+game.report.prompts.map(p=>'<li>'+e(p)+'</li>').join('')+'</ol>'+casebook()+
       '<label for="report-text">Ton message au responsable</label><textarea id="report-text" maxlength="6000" rows="9">'+e(state.report)+'</textarea><p id="count">'+state.report.trim().length+' caractères · minimum '+game.report.minLength+'</p>'+
@@ -238,7 +275,7 @@
       const divider=main.querySelector('#ml-divider');
       if(divider)activity.moveDivider(divider);
     }
-    status.textContent=storageOK?'':'Sauvegarde indisponible. Garde cet onglet ouvert jusqu’au téléchargement.';
+    status.textContent=saveMessage;
   }
   function reportChanged(){
     state.reportReady=false;save();
@@ -293,12 +330,14 @@
     setTimeout(()=>URL.revokeObjectURL(url),60000);
   }
   async function pdf(trigger){
-    if(!state.reportReady)return;
+    if(!vault||!state.reportReady)return;
+    const token=stage;
     const feedback=main.querySelector('#export-status');
     trigger.disabled=true; feedback.textContent='Préparation du PDF…';
     try{
       const result=await NCRPDF.create({blocks:pdfBlocks(),logo,title:game.title,fullText:fullText(),
         learning:learning().summary,discipline:subjects[game.subject]});
+      if(token!==stage||!vault)return;
       download(result.blob,'pdf');
       feedback.textContent='Bilan téléchargé · '+result.pages+' page(s) A4';
     }catch{
@@ -343,21 +382,22 @@
     main.querySelector('#mission-message').scrollIntoView({block:'nearest'});
   }
   main.addEventListener('submit',async event=>{
+    if(event.target.id!=='access-form'&&(!vault||!state))return;
     event.preventDefault();
     if(event.target.id==='ml-search'&&window.NCRShop&&granted&&view==='mission'){
       const next=activity.act(activityContext(),{shop:'search',value:main.querySelector('#ml-query').value});
       save();render();focus(next);return;
     }
     if(event.target.id==='access-form'){
-      const input=main.querySelector('#code'), feedback=main.querySelector('#code-error'), submit=event.submitter;
+      const token=stage, input=main.querySelector('#code'), feedback=main.querySelector('#code-error'), submit=event.submitter;
       if(submit)submit.disabled=true;
       try{
         const bytes=new TextEncoder().encode(access.salt+':'+input.value);
         const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+        if(token!==stage||!input.isConnected)return;
         if(hash!==access.hashes[game.year]){feedback.textContent='Ce code ne correspond pas à la '+year+'.';input.focus();return;}
-        granted=true;
-        try{sessionStorage.setItem('ncr.class.access',JSON.stringify({year:game.year,hash}));}catch{}
-        navigate('entry');
+        try{sessionStorage.setItem('ncr.class.access',JSON.stringify({year:game.year,hash}));}catch{classVerifiedInMemory=true;}
+        enter();return;
       }catch{feedback.textContent='La vérification nécessite HTTPS ou une ouverture locale dans un navigateur récent.';}
       finally{if(submit)submit.disabled=false;}
     }
@@ -372,10 +412,12 @@
     }
   });
   main.addEventListener('input',event=>{
+    if(!vault||!state)return;
     const target=event.target, id=target.dataset.question;
+    if(target.id==='pseudo'){state.pseudo=target.value;save();return;}
     if(view==='mission' && activity?.recordInput?.(activityContext(),target)){save();return;}
     if(target.id==='ml-divider'&&window.NCRShop){
-      work.proofPosition=target.value;activity.moveDivider(target);return;
+      work.proofPosition=target.value;activity.moveDivider(target);save();return;
     }
     if(id&&questions[id]){
       drafts[id]=questions[id].type==='evidence'?Array.from(main.querySelectorAll('[data-question="'+id+'"]:checked'),x=>x.value).join(','):target.value;
@@ -398,13 +440,13 @@
   },true);
   main.addEventListener('click',event=>{
     const target=event.target.closest('button');
-    if(!target||!granted||target.disabled)return;
-    if(activity && view==='mission' && (target.dataset.atelier || target.dataset.shop || target.dataset.territory || target.dataset.enquete || target.dataset.stock || target.dataset.cash)){
+    if(!target||!vault||!state||target.disabled)return;
+    if(activity && view==='mission' && (target.dataset.fc || target.dataset.ana || target.dataset.bois || target.dataset.atelier || target.dataset.shop || target.dataset.territory || target.dataset.enquete || target.dataset.stock || target.dataset.cash)){
       const next=activity.act(activityContext(),target.dataset);
       if(!next)return;
       message='';openDocument=null;save();render();
       const repairedArea=next==='#ml-fee-area'||next==='#ml-case-area';
-      focus(next,Boolean(target.dataset.enquete || target.dataset.stock || target.dataset.cash || repairedArea));return;
+      focus(next,Boolean(target.dataset.fc || target.dataset.ana || target.dataset.bois || target.dataset.enquete || target.dataset.stock || target.dataset.cash || repairedArea));return;
     }
     if(target.dataset.scene){
       const {scene:kind,value}=target.dataset;
@@ -440,7 +482,7 @@
     if(action==='report'){if(core.coreDone(game,state))navigate('report');return;}
     if(action==='pdf'){pdf(target);return;}
     if(action==='text'&&state.reportReady){download(new Blob(['\ufeff'+fullText()],{type:'text/plain;charset=utf-8'}),'txt');return;}
-    if(action==='reset'&&window.confirm('Réinitialiser cette séance sur cet appareil ?')){
+    if(action==='reset'&&window.confirm('Effacer ta progression pour cette séance sur ce navigateur ?')){
       window.NCRShop?.prepareSaved?.();
       state=core.fresh(game);work={};drafts={};hints={};notes={};evidence.clear();pins.clear();feedbackExpanded.clear();index=0;save();navigate('entry');return;
     }
@@ -463,7 +505,13 @@
       save();render();focus('.session-actions button');
     }
   });
-  granted=classAccess();
-  view=granted?(state.started?resumeView():'entry'):'access';
-  render();
+  document.addEventListener('click',event=>{
+    const anchor=event.target.closest('a[href]');
+    if(!anchor||(!vault&&!releaseGate&&view!=='locked')||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||anchor.download||anchor.target==='_blank')return;
+    const target=new URL(anchor.href,location.href);
+    if(target.origin!==location.origin||target.pathname===location.pathname&&target.search===location.search)return;
+    event.preventDefault();clearPrivate();closing.then(()=>location.assign(target.href));
+  });
+  window.addEventListener('pageshow',event=>{if(event.persisted)enter();});
+  enter();
 })();

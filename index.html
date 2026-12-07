@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#fbfbfd">
-<meta name="description" content="Deux expériences individuelles de gestion opérationnelle pour les BTS MCO.">
+<meta name="description" content="Missions pédagogiques individuelles pour les étudiants de BTS MCO en GO, ADOC, DRCV et CEJM.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -34,7 +34,7 @@ main:focus{outline:none}.objectives:has(.objective:nth-child(4)){grid-template-c
 @media(max-width:780px){.objectives:has(.objective:nth-child(4)){grid-template-columns:1fr}}
 
 /* Shared BTS catalogue: no fictitious sessions, independent classroom access. */
-.class-access{min-height:calc(100vh - 110px);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:80px;padding-top:60px;padding-bottom:80px}.access-intro h1{font-size:clamp(3rem,5.3vw,5.5rem);line-height:1.03;letter-spacing:-.055em;margin:25px 0}.access-intro h1 em{font-style:normal;color:var(--blue,#0665c4)}.access-intro>p:not(.eyebrow){font-size:1.1rem;line-height:1.7;color:#647084}.access-subjects{margin-top:34px;font-size:.85rem;font-weight:700;letter-spacing:.16em}.access-subjects span{color:#bdc4cf;padding:0 15px}.access-panel{border:1px solid #e4e8ed;border-radius:24px;padding:38px;background:#fff;box-shadow:0 18px 55px #1e34530b}.access-panel h2{font-size:1.9rem;letter-spacing:-.04em;margin:15px 0 25px}.year-picker{display:flex;padding:5px;background:#f1f4f8;border-radius:12px;margin-bottom:28px;gap:5px}.year-picker button{flex:1;border:0;background:transparent;padding:13px 8px;border-radius:9px;color:#647084;font:inherit;cursor:pointer}.year-picker button[aria-pressed=true]{background:#fff;color:#12568e;font-weight:700;box-shadow:0 2px 7px #1d2e4110}.access-panel input{box-sizing:border-box;width:100%;padding:15px;border:1px solid #cbd3de;border-radius:10px;font:inherit}.access-panel form>.btn{width:100%;justify-content:space-between}.access-panel form>.btn svg{transform:rotate(180deg)}.access-panel>.help{margin-top:20px;line-height:1.7}.access-error{color:#b42318;min-height:20px;font-size:.85rem;margin:10px 0}.subject-nav{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 40px}.subject-nav button{text-align:left;border:1px solid #dfe5ed;background:#fff;border-radius:14px;padding:22px;cursor:pointer;color:#536176}.subject-nav button strong{display:block;font-size:1.15rem;color:#253248;margin-bottom:8px}.subject-nav button span{font-size:.85rem;line-height:1.5;display:block}.subject-nav button[aria-pressed=true]{border-color:#2997ff;background:#eef6fd}.subject-nav button[aria-pressed=true] strong{color:#0665c4}.catalog-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:25px}.catalog-heading h2{font-size:1.5rem;margin-top:9px;letter-spacing:-.03em}.catalog-empty{padding:60px 30px;text-align:center;border:1px dashed #cbd5e1;border-radius:18px;background:#f7f9fb}.catalog-empty>span{color:#0665c4}.catalog-empty h3{font-size:1.3rem;margin:18px 0 10px}.catalog-empty p{color:#647084}.hub-intro .text-link{margin-top:15px}
+.class-access{min-height:calc(100vh - 110px);display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:80px;padding-top:60px;padding-bottom:80px}.access-intro h1{font-size:clamp(3rem,5.3vw,5.5rem);line-height:1.03;letter-spacing:-.055em;margin:25px 0}.access-intro h1 em{font-style:normal;color:var(--blue,#0665c4)}.access-intro>p:not(.eyebrow){font-size:1.1rem;line-height:1.7;color:#647084}.access-subjects{margin-top:34px;font-size:.85rem;font-weight:700;letter-spacing:.16em}.access-subjects span{color:#bdc4cf;padding:0 15px}.access-panel{border:1px solid #e4e8ed;border-radius:24px;padding:38px;background:#fff;box-shadow:0 18px 55px #1e34530b}.access-panel h2{font-size:1.9rem;letter-spacing:-.04em;margin:15px 0 25px}.year-picker{display:flex;padding:5px;background:#f1f4f8;border-radius:12px;margin-bottom:28px;gap:5px}.year-picker button{flex:1;border:0;background:transparent;padding:13px 8px;border-radius:9px;color:#647084;font:inherit;cursor:pointer}.year-picker button[aria-pressed=true]{background:#fff;color:#12568e;font-weight:700;box-shadow:0 2px 7px #1d2e4110}.access-panel input{box-sizing:border-box;width:100%;padding:15px;border:1px solid #cbd3de;border-radius:10px;font:inherit}.access-panel form>.btn{width:100%;justify-content:space-between}.access-panel form>.btn svg{transform:rotate(180deg)}.access-panel>.help{margin-top:20px;line-height:1.7}.access-error{color:#b42318;min-height:20px;font-size:.85rem;margin:10px 0}.subject-nav{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;margin:0 0 40px}.subject-nav button{text-align:left;border:1px solid #dfe5ed;background:#fff;border-radius:14px;padding:22px;cursor:pointer;color:#536176}.subject-nav button strong{display:block;font-size:1.15rem;color:#253248;margin-bottom:8px}.subject-nav button span{font-size:.85rem;line-height:1.5;display:block}.subject-nav button[aria-pressed=true]{border-color:#2997ff;background:#eef6fd}.subject-nav button[aria-pressed=true] strong{color:#0665c4}.catalog-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:25px}.catalog-heading h2{font-size:1.5rem;margin-top:9px;letter-spacing:-.03em}.catalog-empty{padding:60px 30px;text-align:center;border:1px dashed #cbd5e1;border-radius:18px;background:#f7f9fb}.catalog-empty>span{color:#0665c4}.catalog-empty h3{font-size:1.3rem;margin:18px 0 10px}.catalog-empty p{color:#647084}.hub-intro .text-link{margin-top:15px}
 @media(max-width:780px){.class-access{grid-template-columns:1fr;gap:30px;padding-top:35px}.access-intro h1{font-size:3.2rem}.access-panel{padding:25px}.subject-nav{gap:8px}.subject-nav button{padding:16px 10px}.subject-nav button span{display:none}.subject-nav button strong{margin:0;font-size:.95rem}.catalog-heading{align-items:flex-start;flex-direction:column}.catalog-empty{padding:35px 20px}.access-subjects{margin-top:20px}.class-access .access-intro>p:not(.eyebrow){font-size:1rem}}
 .manager-request{background:#172d43;border-radius:18px;padding:27px;color:#fff;margin-bottom:25px}.manager-request .eyebrow{color:#93c9ff}.manager-message{display:flex;align-items:flex-start;gap:14px;margin:18px 0}.manager-message .icon{flex-shrink:0;margin-top:4px}.manager-message blockquote{font-size:1.12rem;line-height:1.65;margin:0;font-weight:550}.manager-request>p{color:#c7d9e8;font-size:.8rem;line-height:1.6}.brief-builder{border:1px solid #dbe5ef;border-radius:16px;padding:23px;background:#f8fafc;margin-bottom:32px}.brief-builder summary{font-size:1.08rem;font-weight:700;cursor:pointer;line-height:1.5}.brief-builder>p{margin-top:15px}.brief-steps{display:grid;gap:20px;margin:24px 0}.brief-step{padding:20px;background:white;border:1px solid #e6ebf0;border-radius:12px}.brief-step-heading{display:flex;gap:12px;align-items:center}.brief-step-heading>span{color:#0665c4;background:#eaf4ff;border-radius:8px;padding:7px;font-size:.8rem;font-weight:700}.brief-step label{font-weight:700}.brief-step>p{font-size:.9rem;line-height:1.65;margin:12px 0;color:#526278}.report-compose .brief-step textarea{min-height:120px;font-size:.95rem;line-height:1.6;padding:13px;resize:vertical}.brief-build-actions{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.brief-review-title{margin-top:30px;font-size:1.05rem}.final-message-heading{margin-bottom:10px}.report-compose .final-message-heading~.help{margin-bottom:20px}@media(max-width:780px){.manager-request{padding:22px}.brief-builder{padding:17px}.brief-step{padding:15px}.manager-message blockquote{font-size:1rem}.brief-build-actions .btn{width:100%}}
 .learning-review{margin:30px 0 24px;padding:26px;border:1px solid #d8e5f0;border-radius:20px;background:#f7fafc;scroll-margin-top:100px}.learning-review h2{font-size:1.6rem;line-height:1.25;letter-spacing:-.035em;margin:12px 0}.learning-review>p{font-size:.95rem;line-height:1.65;color:#536176}.learning-review h3{font-size:1.05rem;margin:22px 0 12px}.learning-summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.learning-summary>div{background:#fff;border:1px solid #e1e9f0;border-radius:12px;padding:17px}.learning-summary strong{display:block;font-size:2rem;color:#12568e}.learning-summary span{font-size:.8rem;line-height:1.5;display:block;color:#536176}.learning-strength{padding:18px;border-left:3px solid #348671;background:#edf7f3;border-radius:0 10px 10px 0}.learning-strength h3{margin:0 0 8px}.learning-strength p{line-height:1.6;margin-bottom:7px}.learning-strength small{line-height:1.6;color:#536176}.learning-plan{padding:0 0 0 22px}.learning-plan li{padding:0 0 12px 6px}.learning-plan li::marker{font-weight:700;color:#1261a0}.learning-plan p{font-size:.9rem;line-height:1.65;margin:6px 0 0;color:#536176}.learning-groups{display:grid;gap:10px;margin-top:20px}.learning-group{background:#fff;border:1px solid #dce5ed;border-radius:12px;overflow:hidden}.learning-group>summary{padding:17px;cursor:pointer;font-size:.9rem;line-height:1.5;font-weight:650}.learning-badge{display:inline-block;font-size:.7rem;font-weight:500;padding:3px 8px;margin:5px 0 0 8px;border-radius:20px;background:#edf2f7;color:#4b6178}.revisit .learning-badge{background:#fff0df;color:#8b510a}.consolidate .learning-badge{background:#eaf3fd;color:#155a94}.success .learning-badge{background:#eaf6f0;color:#23614c}.learning-group-body{padding:0 18px 20px}.learning-error{padding:18px 0;border-top:1px solid #e5ebf0}.learning-error h4,.learning-practice h4{font-size:.95rem;line-height:1.5;margin:0 0 12px}.learning-error p,.learning-practice p{font-size:.9rem;line-height:1.65;margin:7px 0;overflow-wrap:anywhere}.learning-practice{background:#eef5fc;padding:18px;border-radius:12px;margin:10px 0 18px}.learning-practice summary{cursor:pointer;color:#12568e;font-size:.85rem;font-weight:650;padding:9px 0}.learning-limit{font-size:.78rem!important;line-height:1.6!important;border-top:1px solid #dce5ed;margin-top:20px;padding-top:15px}@media(max-width:780px){.learning-review{padding:18px}.learning-summary>div{padding:13px}.learning-review h2{font-size:1.4rem}.learning-group>summary{padding:14px}.learning-badge{margin-left:0}.learning-group>summary>span:first-child{display:block}}
@@ -197,6 +197,43 @@ main:focus{outline:none}.objectives:has(.objective:nth-child(4)){grid-template-c
 }
 
 </style>
+<style>
+.student-gate, .student-session-tools, .student-gate-loading {
+  --student-ink: #142e42;
+  --student-muted: #415c70;
+  --student-blue: #075fa8;
+  --student-edge: #ccdce6;
+  color: var(--student-ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  box-sizing: border-box;
+}
+.student-gate {width: min(100%, 40rem); margin: clamp(1.2rem, 6vw, 4.5rem) auto; padding: clamp(1.1rem, 4vw, 2.6rem); background: #fff; border: 1px solid var(--student-edge); border-top: 4px solid #2997ff; border-radius: 14px; box-shadow: 0 14px 44px #13354d0d; text-align: left}
+.student-gate *, .student-session-tools * {box-sizing: border-box}
+.student-gate .student-gate-subject {color: #34576d; font-size: .79rem; line-height: 1.45; margin: 0 0 .8rem; font-weight: 700; letter-spacing: .03em}
+.student-gate .student-gate-heading {font-family: inherit; font-size: clamp(1.65rem, 4vw, 2.5rem); line-height: 1.12; letter-spacing: -.035em; color: var(--student-ink); margin: 0 0 1rem; overflow-wrap: anywhere}
+.student-gate .student-gate-lead {font-size: 1rem; color: var(--student-muted); line-height: 1.55; margin: 0; max-width: 55ch}
+.student-gate .student-actions {display: flex; align-items: center; flex-wrap: wrap; gap: .6rem; margin: 1.4rem 0 0}
+.student-gate .student-btn, .student-session-tools .student-btn {appearance: none; margin: 0; min-height: 44px; padding: .62rem 1rem; border-radius: 7px; border: 1px solid #7491a4; background: #fff; color: #14415f; font: 700 .94rem/1.28 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; text-align: center; cursor: pointer; overflow-wrap: anywhere}
+.student-gate .student-btn-primary {color: #fff; border-color: var(--student-blue); background: var(--student-blue)}
+.student-gate .student-btn:disabled {cursor: wait; opacity: .65}
+.student-gate :is(button, h1):focus-visible, .student-session-tools button:focus-visible {outline: 3px solid #057bc5; outline-offset: 3px}
+.student-gate .student-gate-help {margin: 1.5rem 0 0; padding-top: .9rem; border-top: 1px solid var(--student-edge); font-size: .87rem; line-height: 1.45; color: var(--student-muted)}
+.student-gate .student-gate-help[hidden] {display: none}
+.student-gate .student-gate-status {color: var(--student-muted); font-size: .93rem; line-height: 1.45; margin: .8rem 0 0}
+.student-gate .student-gate-status:empty {margin: 0}
+.student-gate-loading {padding: 1.2rem; text-align: center}
+.student-session-tools {background: #eff5fa; border-bottom: 1px solid #cddbe5}
+.student-session-row {display: flex; justify-content: flex-end; margin: auto; max-width: 1240px; padding: .2rem clamp(1rem, 4vw, 2rem)}
+.student-session-warning {align-self: center; margin-right: auto; padding-right: .8rem; font-size: .87rem; line-height: 1.35; color: #723f0d}
+.student-session-tools .student-btn {font-size: .86rem; background: transparent; color: #144a70; border: 0; padding: .45rem .3rem; text-decoration: underline; text-underline-offset: .2em}
+@media (hover:hover) {
+  .student-gate .student-btn:hover, .student-session-tools .student-btn:hover {background: #e4f1fb}
+  .student-gate .student-btn-primary:hover {background: #134c79}
+}
+@media (max-width: 540px) { body > main > .student-gate {width: calc(100% - 1.25rem)} }
+@media print { .student-gate, .student-session-tools, .student-gate-loading {display: none !important} }
+
+</style>
 </head>
 <body data-page="hub">
 <a class="skip" href="#main">Aller au contenu</a>
@@ -217,17 +254,34 @@ window.NCR_CATALOG = {
   subjects: [
     {id:'go',name:'GO',label:'Gestion opérationnelle'},
     {id:'adoc',name:'ADOC',label:'Animation et dynamisation de l’offre commerciale'},
-    {id:'drcv',name:'DRCV',label:'Développement de la relation client et vente conseil'}
+    {id:'drcv',name:'DRCV',label:'Développement de la relation client et vente conseil'},
+    {id:'cejm',name:'CEJM',label:'Culture économique, juridique et managériale',years:[1]},
+    {id:'mec',name:'MEC',label:'Management de l’équipe commerciale',years:[1]}
   ],
   sessions: [
     {id:'go-1-s06-s07',cover:'assets/covers/quai.svg',coverAlt:"Quai de réception avec rayonnage, scanner de colis et chariot",subject:'go',year:1,code:'S06 → S07',gameId:'go1',format:'Missions',status:'ready'},
     {id:'go-2-s12',cover:'assets/covers/previsions.svg',coverAlt:"Pièces commerciales reliées à trois calendriers mensuels",subject:'go',year:2,code:'S12',gameId:'go2',format:'Missions',status:'ready'},
     {"id":"adoc-1-s11","cover":"assets/covers/identite.svg","coverAlt":"Emballages de thé, tampon de marque et épreuves graphiques","subject":"adoc","year":1,"code":"S11","title":"L’identité secrète","description":"Instruis le lancement de Feuille Claire dans le studio de création","format":"Escape game","status":"ready","href":"sessions/adoc/1re-annee/s11-identite-secrete/index.html"},
+    {id:'adoc-1-s12-s13',subject:'adoc',year:1,code:'S12–S13',title:'Challenge Feuille Claire',
+      description:'Inspecte le coffret de thé, corrige son affiche et défends ta politique de prix',
+      format:'Atelier commercial · 35 min',status:'ready',
+      cover:'assets/covers/feuille-claire.svg',coverAlt:'Coffret de thé ouvert, sachet et chevalet de prix au comptoir',
+      href:'sessions/adoc/1re-annee/s12-s13-challenge-feuille-claire/index.html'},
     {"id":"adoc-2-s07","cover":"assets/covers/conversion.svg","coverAlt":"Téléphone à comparer, coque, panier et comptoir de retrait","subject":"adoc","year":2,"code":"S07","title":"Opération Conversion","description":"Teste la boutique Mobile Local et publie tes corrections dans la simulation","format":"Simulation e-commerce","status":"ready","href":"sessions/adoc/2e-annee/s07-operation-conversion/index.html"},
     {"id":"drcv-1-s11","cover":"assets/covers/territoire.svg","coverAlt":"Maquette de trois communes reliées par la route et un pont","subject":"drcv","year":1,"code":"S11","title":"Territoire 360","description":"Compare les accès et les origines des tickets d’Optique Locale","format":"Simulation cartographique","status":"ready","href":"sessions/drcv/1re-annee/s11-territoire-360/index.html"},
     {"id":"drcv-2-s11","cover":"assets/covers/dossier.svg","coverAlt":"Dossier ouvert, loupe et tableau croisé à quatre cases","subject":"drcv","year":2,"code":"S11","title":"Le dossier falsifié","description":"Reconstitue les preuves et rectifie l’analyse de Maison Lecture","format":"Enquête commerciale","status":"ready","href":"sessions/drcv/2e-annee/s11-dossier-falsifie/index.html"},
     {"id":"go-1-s10","cover":"assets/covers/stock.svg","coverAlt":"Cinq casiers de matériaux et tableau de suivi de l’entrepôt","subject":"go","year":1,"code":"S10","title":"Stock Intelligence","description":"Construis le Pareto de Matériaux Local et organise les contrôles","format":"Simulation d’entrepôt","status":"ready","href":"sessions/go/1re-annee/s10-stock-intelligence/index.html"},
-    {"id":"go-2-s13","cover":"assets/covers/cash.svg","coverAlt":"Deux relevés mensuels et une calculatrice à bande","subject":"go","year":2,"code":"S13","title":"Cash Control","description":"Reconstitue la trésorerie d’Équipement Local et vérifie l’alerte","format":"Simulation financière","status":"ready","href":"sessions/go/2e-annee/s13-cash-control/index.html"}
+    {"id":"go-2-s13","cover":"assets/covers/cash.svg","coverAlt":"Deux relevés mensuels et une calculatrice à bande","subject":"go","year":2,"code":"S13","title":"Cash Control","description":"Reconstitue la trésorerie d’Équipement Local et vérifie l’alerte","format":"Simulation financière","status":"ready","href":"sessions/go/2e-annee/s13-cash-control/index.html"},
+    {id:'cejm-1-ch09',subject:'cejm',year:1,code:'Chapitre 9',title:'Mission MaisonBois',
+      description:'Conseille MaisonBois dans son choix de fabriquer ses portes ou de les confier à un fournisseur',
+      format:'Conseil économique · 30 à 40 min',status:'ready',
+      cover:'assets/covers/maisonbois.svg',coverAlt:'Porte en bois, échantillons et dossier sur la table du conseiller',
+      href:'sessions/cejm/1re-annee/ch09-mission-maisonbois/index.html'},
+    {id:'mec-1-ch04',subject:'mec',year:1,code:'Chapitre 4',title:'Opération Ana',
+      description:'Organise les deux premières semaines d’Ana et prépare son entretien de bilan',
+      format:'Simulation de management · 30 à 40 min',status:'ready',
+      cover:'assets/covers/ana.svg',coverAlt:'Planning à deux semaines, badge d’accueil et livret de suivi',
+      href:'sessions/mec/1re-annee/ch04-operation-ana/index.html'}
   ]
 };
 
@@ -1471,6 +1525,465 @@ const api={advice,labels,build,toText};if(typeof module==='object'&&module.expor
 })(typeof window!=='undefined'?window:globalThis);
 
 ;
+/* One local save per browser, year and activity. */
+(function (host) {
+  'use strict';
+  const prefix = 'ncr.missions.browser.v1.';
+  const messages = {
+    STORAGE_UNAVAILABLE: 'Ce navigateur ne peut pas enregistrer la progression.',
+    CONFLICT: 'Une autre fenêtre a modifié cette partie. Rouvre le jeu pour retrouver la version enregistrée.',
+    CLOSED: 'Cette partie est fermée.',
+    DAMAGED: 'Cette sauvegarde est illisible. Tu peux recommencer depuis le choix de la partie.',
+    INVALID_DATA: 'Les données de cette partie sont invalides.'
+  };
+
+  function failure(code) { return Object.assign(new Error(messages[code]), {code}); }
+  function validGame(id) { return typeof id === 'string' && /^[a-zA-Z0-9_-]{1,120}$/.test(id); }
+  function locationFor(year, id, legacyKey) {
+    if (!validGame(id) || !['1', '2'].includes(String(year))) throw failure('INVALID_DATA');
+    const expected = (/^go[12]$/.test(id) ? 'ncr.go.missions.' : 'ncr.missions.session.') + id;
+    if (legacyKey != null && legacyKey !== expected) throw failure('INVALID_DATA');
+    const previousYear = id.match(/^go([12])$/)?.[1] || id.match(/^[a-z]+-([12])-/)?.[1];
+    return {key:prefix + year + '.' + id, legacy:previousYear === String(year) ? legacyKey : null};
+  }
+  function disk(operation) {
+    try { return operation(host.localStorage); }
+    catch { throw failure('STORAGE_UNAVAILABLE'); }
+  }
+  function checkStorage() {
+    const probe = prefix + 'test.' + Math.random().toString(36).slice(2);
+    disk(storage => { storage.setItem(probe, '1'); storage.removeItem(probe); });
+  }
+  function parse(text) {
+    let object;
+    try { object = JSON.parse(text); } catch { throw failure('DAMAGED'); }
+    if (!object || typeof object !== 'object' || Array.isArray(object)) throw failure('DAMAGED');
+    return object;
+  }
+  function dataFrom(text) {
+    const record = parse(text);
+    if (record.v !== 1 || typeof record.rev !== 'string' || !Object.hasOwn(record, 'data') ||
+        (record.data !== null && (typeof record.data !== 'object' || Array.isArray(record.data)))) throw failure('DAMAGED');
+    return record.data;
+  }
+  function encode(data) {
+    if (!data || typeof data !== 'object' || Array.isArray(data)) throw failure('INVALID_DATA');
+    try {
+      const text = JSON.stringify(data);
+      parse(text);
+      return text;
+    } catch { throw failure('INVALID_DATA'); }
+  }
+  function withLock(key, callback) {
+    const locks = host.navigator?.locks;
+    return locks ? locks.request(key, callback) : callback();
+  }
+  function current(slot) { return disk(storage => storage.getItem(slot.key)); }
+  function legacy(slot) { return slot.legacy ? disk(storage => storage.getItem(slot.legacy)) : null; }
+
+  let sequence = 0;
+  function unique() {
+    return Date.now().toString(36) + '-' + (++sequence).toString(36) + '-' + Math.random().toString(36).slice(2);
+  }
+  function record(rev, text) {
+    return '{"v":1,"rev":' + JSON.stringify(rev) + ',"data":' + text + '}';
+  }
+  function revision(raw) { return raw === null ? null : parse(raw).rev; }
+  function put(key, text) { disk(storage => storage.setItem(key, text)); }
+  function erase(key) { disk(storage => storage.removeItem(key)); }
+  function markers(slot) {
+    const prefix = slot.key + '/pending/';
+    return disk(storage => {
+      const keys = [];
+      for (let i = 0; i < storage.length; i++) {
+        const key = storage.key(i);
+        if (key?.startsWith(prefix)) keys.push(key);
+      }
+      return keys.sort();
+    });
+  }
+
+  // A tab may disappear before its asynchronous Web Lock runs. Its synchronous
+  // checkpoint is eligible only on the same starting revision or its own earlier commit.
+  function recover(slot, apply) {
+    const saved = current(slot), rev = revision(saved);
+    let next = null;
+    for (const key of markers(slot)) {
+      const text = disk(storage => storage.getItem(key));
+      if (text === null) continue;
+      const entry = parse(text), suffix = key.slice((slot.key + '/pending/').length);
+      const [writer, sequence] = suffix.split('/');
+      const candidate = entry.head, writerPrefix = writer + '/';
+      if (!candidate || typeof candidate.rev !== 'string' || !candidate.rev.startsWith(writerPrefix)) throw failure('DAMAGED');
+      const sameWriter = rev?.startsWith(writerPrefix);
+      const newer = sameWriter && Number(candidate.rev.slice(writerPrefix.length)) > Number(rev.slice(writerPrefix.length));
+      if (entry.base === rev || newer) {
+        const serial = Number(candidate.rev.slice(writerPrefix.length));
+        if (!next || (next.writer === writer && serial > next.serial)) {
+          next = {raw:JSON.stringify(candidate), key, writer, serial, immutable:Boolean(sequence)};
+          dataFrom(next.raw);
+        }
+      } else if (apply && (!sameWriter || sequence)) {
+        // A newer or competing commit has superseded this immutable checkpoint.
+        erase(key);
+      }
+    }
+    if (apply && next) {
+      put(slot.key, next.raw);
+      if (next.immutable) erase(next.key);
+    }
+    return next ? next.raw : saved;
+  }
+
+  function handle(id, slot, initial, initialData) {
+    const writer = unique(), markerPrefix = slot ? slot.key + '/pending/' + writer + '/' : null;
+    let expected = initial, data = initialData, staged = null, serial = 0;
+    let closed = false, count = 0, lastError = null, tail = Promise.resolve();
+    function check(gameId) {
+      if (closed) throw failure('CLOSED');
+      if (gameId !== id) throw failure('INVALID_DATA');
+    }
+    function checkRevision() {
+      if (!slot) return;
+      const actual = current(slot);
+      if (actual === expected) return;
+      // A reopened tab may already have promoted this writer's checkpoint.
+      if (staged && revision(actual)?.startsWith(writer + '/')) {
+        expected = actual;
+        if (actual === staged.raw) {
+          data = staged.text;
+          erase(staged.key);
+          staged = null;
+        }
+        return;
+      }
+      throw failure('CONFLICT');
+    }
+    function persist() {
+      checkRevision();
+      if (!staged) return;
+      put(slot.key, staged.raw);
+      expected = staged.raw;
+      data = staged.text;
+      erase(staged.key);
+      staged = null;
+    }
+    function commit(text) {
+      let rejected;
+      if (slot) {
+        try {
+          checkRevision();
+          const raw = record(writer + '/' + ++serial, text);
+          const key = markerPrefix + serial;
+          const checkpoint = '{"base":' + JSON.stringify(revision(expected)) + ',"head":' + raw + '}';
+          put(key, checkpoint);
+          const old = staged;
+          staged = {raw, key, text};
+          if (old) erase(old.key);
+        } catch (error) { rejected = error; }
+      }
+      count++;
+      const result = tail.then(() => {
+        if (rejected) throw rejected;
+        if (slot) return withLock(slot.key, persist);
+        data = text;
+      });
+      tail = result.then(() => { count--; lastError = null; }, error => { count--; lastError = error; });
+      return result;
+    }
+    async function flush() { await tail; if (lastError) throw lastError; }
+    return Object.freeze({
+      temporary:!slot,
+      get pending() { return count > 0; },
+      async read(gameId) {
+        check(gameId);
+        await tail;
+        check(gameId);
+        checkRevision();
+        return data === 'null' ? null : parse(data);
+      },
+      async write(gameId, snapshot) { check(gameId); return commit(encode(snapshot)); },
+      async remove(gameId) { check(gameId); return commit('null'); },
+      flush,
+      close() { closed = true; return flush(); }
+    });
+  }
+
+  async function exists(year, id, legacyKey) {
+    const slot = locationFor(year, id, legacyKey);
+    checkStorage();
+    try {
+      const saved = recover(slot, false);
+      return saved === null ? legacy(slot) !== null : dataFrom(saved) !== null;
+    } catch (error) {
+      if (error.code === 'DAMAGED') return true; // Offer a confirmed restart.
+      throw error;
+    }
+  }
+  async function open(year, id, legacyKey, {fresh = false, emptyOnly = false} = {}) {
+    const slot = locationFor(year, id, legacyKey);
+    checkStorage();
+    return withLock(slot.key, () => {
+      let saved;
+      if (fresh) {
+        const prior = markers(slot);
+        saved = record(unique(), 'null');
+        put(slot.key, saved);
+        for (const key of prior) erase(key);
+      } else saved = recover(slot, true);
+      const old = saved === null ? legacy(slot) : null;
+      const data = saved !== null ? dataFrom(saved) : old !== null ? parse(old) : null;
+      if (emptyOnly && data !== null) throw failure('CONFLICT');
+      return handle(id, slot, saved, JSON.stringify(data));
+    });
+  }
+  function temporary(id) {
+    if (!validGame(id)) throw failure('INVALID_DATA');
+    return handle(id, null, null, 'null');
+  }
+  host.NCRBrowserProgress = Object.freeze({exists, open, temporary});
+})(window);
+
+;
+(function () {
+  'use strict';
+
+  const gates = new WeakMap();
+  let removeActiveGuard = null;
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function button(action, label, primary = false) {
+    const node = element('button', primary ? 'student-btn student-btn-primary' : 'student-btn', label);
+    node.type = 'button';
+    node.dataset.student = action;
+    return node;
+  }
+
+  function closeVault(vault) {
+    if (vault) Promise.resolve(vault.close()).catch(() => {});
+  }
+
+  function show({host, year, title, gameId, legacyKey, onReady}) {
+    gates.get(host)?.();
+    const panel = element('section', 'student-gate');
+    panel.id = 'student-gate';
+    panel.setAttribute('aria-labelledby', 'student-gate-heading');
+    const subject = element('p', 'student-gate-subject',
+      [Number(year) === 1 ? 'BTS · 1re année' : 'BTS · 2e année', title].filter(Boolean).join(' / '));
+    const heading = element('h1', 'student-gate-heading', 'Ma partie');
+    heading.id = 'student-gate-heading';
+    heading.tabIndex = -1;
+    const lead = element('p', 'student-gate-lead');
+    const actions = element('div', 'student-actions');
+    const hint = element('p', 'student-gate-help', 'Sur un ordinateur partagé, ouvre ton propre profil de navigateur avant de jouer.');
+    const status = element('p', 'student-gate-status');
+    status.setAttribute('role', 'status');
+    panel.append(subject, heading, lead, actions, hint, status);
+    host.replaceChildren(panel);
+
+    let exists = false;
+    let generation = 0;
+    let disposed = false;
+
+    function current(token) {
+      return !disposed && generation === token && panel.parentNode === host && panel.isConnected;
+    }
+
+    function busy(message) {
+      panel.setAttribute('aria-busy', 'true');
+      actions.querySelectorAll('button').forEach(item => { item.disabled = true; });
+      status.textContent = message;
+    }
+
+    function reset() {
+      panel.removeAttribute('aria-busy');
+      actions.replaceChildren();
+      status.textContent = '';
+    }
+
+    function choices() {
+      reset();
+      heading.textContent = 'Ma partie';
+      lead.textContent = 'La progression de ce jeu reste dans ce navigateur.';
+      hint.hidden = false;
+      if (exists) {
+        actions.append(button('resume', 'Reprendre ma partie', true), button('new', 'Recommencer'));
+      } else {
+        actions.append(button('new', 'Commencer ma partie', true));
+      }
+    }
+
+    function confirmRestart() {
+      reset();
+      heading.textContent = 'Recommencer ce jeu ?';
+      lead.textContent = 'Ta progression et tes réponses seront remplacées pour ce jeu sur ce navigateur. Tes autres jeux resteront disponibles.';
+      hint.hidden = true;
+      actions.append(button('back', 'Garder ma partie', true), button('confirm', 'Recommencer ce jeu'));
+      heading.focus();
+    }
+
+    function fail(error) {
+      reset();
+      heading.textContent = 'Ouvrir ma partie';
+      lead.textContent = error?.code === 'CONFLICT'
+        ? 'Cette partie est ouverte ou a changé dans un autre onglet. Ferme l’autre onglet puis réessaie.'
+        : 'La sauvegarde est inaccessible. Vérifie que le stockage du site est autorisé dans ce navigateur puis réessaie.';
+      actions.append(button('retry', 'Réessayer', true));
+      if (error?.code === 'DAMAGED') {
+        exists = true;
+        lead.textContent = 'Cette sauvegarde est illisible. Tu peux réessayer ou recommencer ce jeu.';
+        actions.append(button('new', 'Recommencer'));
+      }
+      if (error?.code === 'STORAGE_UNAVAILABLE' && window.NCRBrowserProgress?.temporary) {
+        lead.textContent = 'Ce navigateur ne peut pas enregistrer ta progression. Tu peux jouer pour cette séance et télécharger ton bilan avant de quitter.';
+        actions.append(button('temporary', 'Jouer sans sauvegarde'));
+      }
+      hint.hidden = false;
+      heading.focus();
+    }
+
+    async function refresh() {
+      const token = ++generation;
+      reset();
+      heading.textContent = 'Ma partie';
+      lead.textContent = 'La progression de ce jeu reste dans ce navigateur.';
+      hint.hidden = false;
+      busy('Vérification de la sauvegarde…');
+      try {
+        const found = await window.NCRBrowserProgress.exists(year, gameId, legacyKey);
+        if (!current(token)) return;
+        exists = found;
+        choices();
+      } catch (error) { if (current(token)) fail(error); }
+    }
+
+    async function start(mode) {
+      const token = ++generation;
+      busy('Ouverture de la partie…');
+      let vault;
+      try {
+        const storage = window.NCRBrowserProgress;
+        if (mode === 'new') {
+          const found = await storage.exists(year, gameId, legacyKey);
+          if (!current(token)) return;
+          if (found) {
+            exists = true;
+            choices();
+            status.textContent = 'Une partie de ce jeu vient d’être enregistrée dans ce navigateur.';
+            actions.querySelector('[data-student="resume"]').focus();
+            return;
+          }
+        }
+        vault = mode === 'temporary' ? await storage.temporary(gameId)
+          : await storage.open(year, gameId, legacyKey, {fresh:mode === 'confirm', emptyOnly:mode === 'new'});
+        if (!current(token)) { closeVault(vault); return; }
+        cleanup();
+        const opening = element('p', 'student-gate-loading', 'Ouverture de la partie…');
+        opening.setAttribute('role', 'status');
+        host.replaceChildren(opening);
+        try {
+          await onReady(vault);
+        } catch (error) {
+          closeVault(vault);
+          if (opening.parentNode === host) {
+            show({host, year, title, gameId, legacyKey, onReady});
+            const notice = host.querySelector('.student-gate-help');
+            if (notice) notice.textContent = 'Impossible de lire la partie. Vérifie la sauvegarde de ce navigateur puis réessaie.';
+          }
+        }
+      } catch (error) { if (current(token)) fail(error); }
+    }
+
+    function leave() {
+      ++generation;
+      choices();
+    }
+
+    function restore(event) { if (event.persisted && !disposed) refresh(); }
+
+    function cleanup() {
+      if (disposed) return;
+      disposed = true;
+      ++generation;
+      observer.disconnect();
+      window.removeEventListener('pagehide', leave);
+      window.removeEventListener('pageshow', restore);
+      panel.remove();
+      if (gates.get(host) === cleanup) gates.delete(host);
+    }
+
+    panel.addEventListener('click', event => {
+      const control = event.target.closest('[data-student]');
+      if (!control || control.disabled || disposed || panel.hasAttribute('aria-busy')) return;
+      switch (control.dataset.student) {
+        case 'new': if (exists) confirmRestart(); else start('new'); break;
+        case 'resume':
+        case 'temporary':
+        case 'confirm': start(control.dataset.student); break;
+        case 'back': choices(); actions.querySelector('[data-student="new"]').focus(); break;
+        case 'retry': refresh(); break;
+      }
+    });
+    const observer = new MutationObserver(() => {
+      if (!panel.isConnected || panel.parentNode !== host) cleanup();
+    });
+    observer.observe(host, {childList:true});
+    if (host.parentNode) observer.observe(host.parentNode, {childList:true});
+    window.addEventListener('pagehide', leave);
+    window.addEventListener('pageshow', restore);
+    gates.set(host, cleanup);
+    refresh();
+    heading.focus();
+    return cleanup;
+  }
+
+  function guard({onLock, temporary = false}) {
+    removeActiveGuard?.();
+    const banner = element('div', 'student-session-tools');
+    const row = element('div', 'student-session-row');
+    const quit = button('quit', 'Quitter ma partie');
+    if (temporary) {
+      const warning = element('span', 'student-session-warning', 'Partie sans sauvegarde · Télécharge ton bilan avant de quitter.');
+      warning.setAttribute('role', 'status');
+      row.append(warning);
+    }
+    row.append(quit);
+    banner.append(row);
+    const main = document.querySelector('main');
+    if (main) main.before(banner); else document.body.prepend(banner);
+    let active = true;
+    function cleanup() {
+      if (!active) return;
+      active = false;
+      window.removeEventListener('pagehide', leave);
+      window.removeEventListener('pageshow', restore);
+      banner.remove();
+      if (removeActiveGuard === cleanup) removeActiveGuard = null;
+    }
+    function lock(reason) {
+      if (!active) return;
+      cleanup();
+      onLock(reason);
+    }
+    function leave() { lock('pagehide'); }
+    function restore(event) { if (event.persisted) lock('history'); }
+    quit.addEventListener('click', () => lock('quit'));
+    window.addEventListener('pagehide', leave);
+    window.addEventListener('pageshow', restore);
+    removeActiveGuard = cleanup;
+    return cleanup;
+  }
+
+  window.NCRStudentGate = Object.freeze({show, guard});
+})();
+
+;
 (function(){
   'use strict';
   const C=window.NCRCore, games=window.NCR_GAMES, catalog=window.NCR_CATALOG;
@@ -1481,16 +1994,62 @@ const api={advice,labels,build,toText};if(typeof module==='object'&&module.expor
   const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const fmt=n=>new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2}).format(n);
   const asset=path=>window.NCR_EMBEDDED_ASSETS?.[path]||path;
-  const key=id=>'ncr.go.missions.'+id;
   const iconPaths={check:'<path d="m5 12 4 4L19 6"/>',book:'<path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',expand:'<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/>',close:'<path d="m6 6 12 12M6 18 18 6"/>',bulb:'<path d="M9 18h6m-6 3h6M8 14c-5-5-1-12 4-12s9 7 4 12l-1 2H9Z"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',download:'<path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/>',print:'<path d="M7 7V3h10v4M7 17H3V9h18v8h-4"/><path d="M7 14h10v7H7z"/>',lock:'<rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/>',file:'<path d="M14 3H5v18h14V8Zm0 0v5h5M8 12h8m-8 4h6"/>',shield:'<path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6Z"/><path d="m8 12 3 3 5-6"/>',reset:'<path d="M3 10a9 9 0 1 1 1 8M3 3v7h7"/>',user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-3a8 8 0 0 1 16 0v3"/>',chevron:'<path d="m14 5-7 7 7 7"/>'};
   const icon=name=>'<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(iconPaths[name]||iconPaths.file)+'</svg>';
-  let game=null,state=null,view='hub',storageOK=true,openHints=new Set(),toastTimer=null,lastFocus=null;
+  let game=null,state=null,view='hub',openHints=new Set(),toastTimer=null,lastFocus=null;
   const scrollBehavior=()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
   const single=window.NCR_SINGLE_FILE===true;
   function urlFor(id){return single?(id==='hub'?'#accueil':'#'+id):(id==='hub'?'index.html':id+'.html');}
-  function read(id){try{return C.restore(games[id],JSON.parse(localStorage.getItem(key(id))||'null'));}catch(e){storageOK=false;return C.fresh(games[id]);}}
-  function save(){if(!game||!state)return;try{localStorage.setItem(key(game.id),JSON.stringify(state));}catch(e){if(storageOK)toast('La sauvegarde locale est indisponible. Garde cet onglet ouvert et télécharge ton bilan.');storageOK=false;}}
-  function announce(text){$('#announcer').textContent='';window.setTimeout(()=>{$('#announcer').textContent=text;},25);}
+  let vault=null, stage=0, releaseGate=null, releaseGuard=null, closing=Promise.resolve();
+  let notice=null;
+  function alertSave(text){
+    if(!notice){notice=document.createElement('p');notice.className='wrap notice';notice.setAttribute('role','alert');main.before(notice);}
+    notice.textContent=text;
+  }
+  function save(){
+    if(!vault||!game||!state)return;
+    const account=vault;
+    account.write(game.id,state).catch(error=>{
+      if(vault!==account)return;
+      alertSave(error.code==='CONFLICT'?'Une autre fenêtre a enregistré cette partie. Ton travail dans cette fenêtre ne peut plus être sauvegardé. Garde une copie de ton travail avant de quitter.':'Sauvegarde indisponible. Garde une copie de ton travail avant de quitter cette fenêtre.');
+    });
+  }
+  function clearPrivate(){
+    ++stage;
+    releaseGate?.();releaseGate=null;releaseGuard?.();releaseGuard=null;
+    const account=vault;vault=null;
+    if(account)closing=Promise.allSettled([closing,account.close()]);
+    game=null;state=null;view='locked';openHints.clear();lastFocus=null;
+    notice?.remove();notice=null;
+    if(dialog.open)dialog.close();dialog.replaceChildren();
+    clearTimeout(toastTimer);$('#toast').hidden=true;$('#toast').textContent='';
+    $('#announcer').textContent='';$('#print-report').replaceChildren();main.replaceChildren();header.replaceChildren();
+  }
+  async function openGame(id,year){
+    clearPrivate();const token=stage;
+    main.textContent='Ouverture du jeu…';
+    await closing;
+    if(stage!==token)return;
+    renderHeader();document.title=games[id].title+' · NCR';
+    releaseGate=window.NCRStudentGate.show({host:main,year,title:games[id].title,gameId:id,legacyKey:'ncr.go.missions.'+id,onReady:async account=>{
+      if(token!==stage){await account.close();return;}
+      vault=account;releaseGuard=window.NCRStudentGate.guard({temporary:account.temporary,onLock:()=>openGame(id,year)});
+      try{
+        const stored=await account.read(id);
+        if(token!==stage)return;
+        notice?.remove();notice=null;
+        game=games[id];state=C.restore(game,stored);
+        if(!state.started)renderBrief();
+        else if(state.reportReady&&C.coreDone(game,state))renderReport();
+        else {if(!C.unlocked(game,state,state.mission))state.mission=0;renderMission();}
+        focusMain();
+      }catch(error){
+        if(token!==stage)return;
+        openGame(id,year);alertSave(error.code==='DAMAGED'?'Ta sauvegarde est illisible et reste conservée.':'Impossible de lire la partie sur ce navigateur. Réessaie depuis le même navigateur.');
+      }
+    }});
+  }
+  function announce(text){const token=stage;$('#announcer').textContent='';window.setTimeout(()=>{if(stage===token)$('#announcer').textContent=text;},25);}
   function toast(text){const el=$('#toast');el.textContent=text;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true;},5000);}
   function focusMain(){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'});}
   function renderHeader(){
@@ -1507,16 +2066,8 @@ const api={advice,labels,build,toText};if(typeof module==='object'&&module.expor
     const year=entry.year===1?'1re année':'2e année';
     let action='Ouvrir la séance', progress='', footer=esc(entry.format);
     if(g){
-      const saved=read(g.id);
-      if(saved.started){
-        const stats=C.stats(g,saved);
-        const status=stats.completed===stats.total?'Parcours principal terminé':stats.completed+' / '+stats.total+' contrôles terminés';
-        progress=icon('check')+esc(status);
-        action='Reprendre la mission';
-      }else{
-        progress=esc(g.company)+' · '+g.coreCount+' missions'+(g.missions.length>g.coreCount?' + 2 défis bonus':'');
-        action='Entrer dans la mission';
-      }
+      progress=esc(g.company)+' · '+g.coreCount+' missions'+(g.missions.length>g.coreCount?' + 2 défis bonus':'');
+      action='Ouvrir la mission';
       footer=esc(g.duration)+' indicatives<br>Calculatrice et brouillon conseillés';
     }
 
@@ -1531,32 +2082,46 @@ const api={advice,labels,build,toText};if(typeof module==='object'&&module.expor
       cover+'<div class="course-bottom"><small>'+footer+'</small>'+
       '<a class="btn" href="'+esc(href)+'" aria-describedby="'+headingId+'">'+action+'</a></div></article>';
   }
+  function subjectsForYear(year){
+    return catalog.subjects.filter(subject=>!subject.years || subject.years.includes(year));
+  }
   function renderHub(){
     view='hub';game=null;state=null;
     if(!activeYear||!grants.has(activeYear)){renderAccess();return;}
     renderHeader();
+    const subjects=subjectsForYear(activeYear);
+    if(!subjects.some(subject=>subject.id===selectedSubject))selectedSubject=subjects[0].id;
     const entries=catalog.sessions.filter(x=>x.status==='ready'&&x.year===activeYear&&x.subject===selectedSubject);
     const subject=catalog.subjects.find(x=>x.id===selectedSubject);
-    main.innerHTML='<div class="wrap enter"><section class="hub-head"><div><p class="eyebrow label-line">Le laboratoire pédagogique NCR</p><h1>Une mission<br>pour <em>apprendre</em></h1></div><div class="hub-intro"><p>Observer, enquêter, décider<br>Retrouve les séances de ta classe et avance à ton rythme</p><div class="hub-tag">'+icon('user')+' BTS MCO · '+(activeYear===1?'1re':'2e')+' année</div><button class="text-link" data-action="class-lock">Changer de classe</button></div></section><nav class="subject-nav" aria-label="Matières">'+catalog.subjects.map(x=>'<button data-action="subject" data-subject="'+x.id+'" aria-pressed="'+(x.id===selectedSubject)+'"><strong>'+x.name+'</strong><span>'+esc(x.label)+'</span></button>').join('')+'</nav><section class="catalog-heading"><div><p class="eyebrow">'+subject.name+' · '+(activeYear===1?'1re':'2e')+' année</p><h2>'+esc(subject.label)+'</h2></div><span class="pill">'+entries.length+' séance'+(entries.length>1?'s':'')+' disponible'+(entries.length>1?'s':'')+'</span></section>'+(entries.length?'<section class="course-grid" aria-label="Séances disponibles">'+entries.map(sessionCard).join('')+'</section>':'<section class="catalog-empty"><span>'+icon('book')+'</span><h3>Aucune séance disponible pour le moment</h3><p>Les prochaines séances apparaîtront ici lorsqu’elles seront ajoutées par ton formateur</p></section>')+'<footer class="hub-foot"><p>Un parcours individuel, des indices pour progresser et un bilan pour garder une trace de ton travail</p><button class="ghost" data-action="guide">'+icon('shield')+' Comment jouer</button></footer></div>';
+    main.innerHTML='<div class="wrap enter"><section class="hub-head"><div><p class="eyebrow label-line">Le laboratoire pédagogique NCR</p><h1>Une mission<br>pour <em>apprendre</em></h1></div><div class="hub-intro"><p>Observer, enquêter, décider<br>Retrouve les séances de ta classe et avance à ton rythme</p><div class="hub-tag">'+icon('user')+' BTS MCO · '+(activeYear===1?'1re':'2e')+' année</div><button class="text-link" data-action="class-lock">Changer de classe</button></div></section><nav class="subject-nav" aria-label="Matières">'+subjects.map(x=>'<button data-action="subject" data-subject="'+x.id+'" aria-pressed="'+(x.id===selectedSubject)+'"><strong>'+x.name+'</strong><span>'+esc(x.label)+'</span></button>').join('')+'</nav><section class="catalog-heading"><div><p class="eyebrow">'+subject.name+' · '+(activeYear===1?'1re':'2e')+' année</p><h2>'+esc(subject.label)+'</h2></div><span class="pill">'+entries.length+' séance'+(entries.length>1?'s':'')+' disponible'+(entries.length>1?'s':'')+'</span></section>'+(entries.length?'<section class="course-grid" aria-label="Séances disponibles">'+entries.map(sessionCard).join('')+'</section>':'<section class="catalog-empty"><span>'+icon('book')+'</span><h3>Aucune séance disponible pour le moment</h3><p>Les prochaines séances apparaîtront ici lorsqu’elles seront ajoutées par ton formateur</p></section>')+'<footer class="hub-foot"><p>Un parcours individuel, des indices pour progresser et un bilan pour garder une trace de ton travail</p><button class="ghost" data-action="guide">'+icon('shield')+' Comment jouer</button></footer></div>';
   }
   function renderAccess(year=requestedYear,target=null){
     document.title='NCR · Accès BTS MCO';requestedYear=year;pendingGame=target;view='access';game=null;state=null;renderHeader();
-    main.innerHTML='<div class="wrap class-access enter"><div class="access-intro"><p class="eyebrow label-line">NCR Solutions · BTS MCO</p><h1>À chaque classe<br>ses <em>missions</em></h1><p>Un espace pour apprendre autrement<br>Gestion, commerce, relation client : choisis ton année pour retrouver tes séances</p><div class="access-subjects">GO <span>·</span> ADOC <span>·</span> DRCV</div></div><section class="access-panel"><p class="eyebrow">L’espace de ta classe</p><h2>Entre dans la mission</h2><div class="year-picker" aria-label="Année du BTS">'+[1,2].map(y=>'<button data-action="access-year" data-year="'+y+'" aria-pressed="'+(year===y)+'">'+(y===1?'1re':'2e')+' année</button>').join('')+'</div><form id="access-form"><label class="input-label" for="class-code">Code de la '+(year===1?'1re':'2e')+' année</label><input id="class-code" name="class-code" type="password" autocomplete="off" required maxlength="128" placeholder="Le code fourni par ton formateur"><p id="access-error" class="access-error" role="alert"></p><button class="btn dark" type="submit" id="access-submit">Accéder à mes séances '+icon('chevron')+'</button></form><p class="help">Utilise le code de ta classe<br>Ta progression reste enregistrée dans ce navigateur</p></section></div>';
+    main.innerHTML='<div class="wrap class-access enter"><div class="access-intro"><p class="eyebrow label-line">NCR Solutions · BTS MCO</p><h1>À chaque classe<br>ses <em>missions</em></h1><p>Un espace pour apprendre autrement<br>Gestion, commerce, relation client : choisis ton année pour retrouver tes séances</p><div class="access-subjects">'+subjectsForYear(year).map(x=>esc(x.name)).join(' <span>·</span> ')+'</div></div><section class="access-panel"><p class="eyebrow">L’espace de ta classe</p><h2>Entre dans la mission</h2><div class="year-picker" aria-label="Année du BTS">'+[1,2].map(y=>'<button data-action="access-year" data-year="'+y+'" aria-pressed="'+(year===y)+'">'+(y===1?'1re':'2e')+' année</button>').join('')+'</div><form id="access-form"><label class="input-label" for="class-code">Code de la '+(year===1?'1re':'2e')+' année</label><input id="class-code" name="class-code" type="password" autocomplete="off" required maxlength="128" placeholder="Le code fourni par ton formateur"><p id="access-error" class="access-error" role="alert"></p><button class="btn dark" type="submit" id="access-submit">Accéder à mes séances '+icon('chevron')+'</button></form><p class="help">Utilise le code de ta classe<br>Ta progression reste enregistrée dans ce navigateur</p></section></div>';
   }
   async function unlockClass(){
+    const token=stage, year=requestedYear;
     const button=$('#access-submit'),error=$('#access-error'),code=$('#class-code').value;
     button.disabled=true;error.textContent='';
     try{
       const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(window.NCR_ACCESS.salt+':'+code))),b=>b.toString(16).padStart(2,'0')).join('');
+      if(token!==stage||!button.isConnected||requestedYear!==year)return;
       if(!window.NCR_ACCESS.hashes[requestedYear]||hash!==window.NCR_ACCESS.hashes[requestedYear]){error.textContent='Ce code ne correspond pas à cette année. Vérifie ton code et la classe sélectionnée.';$('#class-code').focus();return;}
-      activeYear=requestedYear;grants.add(activeYear);
+      grants.clear();activeYear=requestedYear;grants.add(activeYear);
       try{sessionStorage.setItem('ncr.class.access',JSON.stringify({year:activeYear,hash}));}catch(e){}
       const target=pendingGame;pendingGame=null;
-      if(target){if(single)location.hash=target;route();}else{if(single)location.hash='accueil';else if(document.body.dataset.page!=='hub'){location.href='index.html';return;}renderHub();focusMain();}
+      if(target){if(single&&location.hash!=='#'+target)location.hash=target;else route();}else{if(single)location.hash='accueil';else if(document.body.dataset.page!=='hub'){location.href='index.html';return;}renderHub();focusMain();}
     }catch(e){error.textContent='Impossible de vérifier le code. Ouvre le site en HTTPS ou réessaie dans un navigateur récent.';}
     finally{button.disabled=false;}
   }
-  try{const saved=JSON.parse(sessionStorage.getItem('ncr.class.access')||'null');if(saved&&window.NCR_ACCESS.hashes[saved.year]&&saved.hash===window.NCR_ACCESS.hashes[saved.year]){activeYear=Number(saved.year);grants.add(activeYear);}}catch(e){}
+  function restoreClass(){
+    grants.clear();activeYear=null;
+    try{
+      const saved=JSON.parse(sessionStorage.getItem('ncr.class.access')||'null');
+      if(saved&&window.NCR_ACCESS.hashes[saved.year]&&saved.hash===window.NCR_ACCESS.hashes[saved.year]){activeYear=Number(saved.year);grants.add(activeYear);}
+    }catch{}
+  }
+  restoreClass();
   document.addEventListener('submit',e=>{if(e.target.id==='access-form'){e.preventDefault();unlockClass();}});
   function renderBrief(){view='brief';renderHeader();main.innerHTML='<section class="wrap briefing enter"><a class="backlink" href="'+urlFor('hub')+'">'+icon('chevron')+' Toutes les missions</a><div class="brief-grid"><div class="brief-copy"><p class="eyebrow label-line">GO · '+esc(game.year)+' · '+esc(game.code)+'</p><h1>'+esc(game.title)+'</h1><p class="lead">'+esc(game.intro)+'</p><div class="brief-tags"><span class="pill">'+icon('user')+esc(game.role)+'</span><span class="pill">'+icon('clock')+esc(game.duration)+' indicatives</span></div><div class="launch-box"><label class="input-label" for="pseudo">Ton prénom ou ton pseudo <span class="help">(facultatif)</span></label><div class="input-row"><input id="pseudo" type="text" maxlength="40" autocomplete="off" placeholder="Ex. Camille" value="'+esc(state.pseudo)+'"><button class="btn dark" data-action="start">Commencer la mission</button></div><p class="help">Travail individuel · Calculatrice et brouillon autorisés. Ton avancée reste dans ce navigateur.</p></div>'+(game.missions.length>game.coreCount?'<div class="optional-note"><strong>Le parcours du jour se termine après 3 missions</strong> Les 2 défis de valorisation et d’inventaire sont facultatifs.</div>':'')+'</div><div class="brief-art"><img src="'+asset('assets/scenes/'+(game.id==='go1'?'stock':'budget')+'.svg')+'" width="760" height="560" alt="'+(game.id==='go1'?'Votre terrain de mission : un entrepôt et son circuit de marchandises':'Votre terrain de mission : les flux entre trois mois')+'"><div class="scene-caption"><b>'+esc(game.company)+'</b>Cas pédagogique fictif</div></div></div><div class="objectives">'+game.objectives.map(x=>'<div class="objective">'+icon('check')+'<span>'+esc(x)+'</span></div>').join('')+'</div>'+(game.sourceNote?'<p class="source-note">'+esc(game.sourceNote)+'</p>':'')+'</section>';}
   function clock(){const n=Math.floor(state?.seconds||0);return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
@@ -1583,7 +2148,7 @@ const api={advice,labels,build,toText};if(typeof module==='object'&&module.expor
     }
     return '<section class="question '+a.status+'" id="question-'+esc(q.id)+'"><div class="question-head"><span class="qnum" aria-hidden="true">'+(done?icon('check'):i+1)+'</span><span id="label-'+esc(q.id)+'" class="question-label">'+esc(q.label)+'</span></div><div class="question-inner">'+fields+'<div class="question-meta">'+(!done?'<button class="hint-toggle" data-action="hint" data-q="'+esc(q.id)+'" aria-expanded="'+hint+'" aria-controls="hint-'+esc(q.id)+'">'+icon('bulb')+(hint?'Masquer l’indice':'Un indice')+'</button>':'')+(a.attempts>=2&&!done?'<button class="solution-toggle" data-action="solution" data-q="'+esc(q.id)+'">Voir et comprendre la correction</button>':'')+(done?'<span class="help">'+(a.solutionUsed?'Résolu avec la correction':a.firstCorrect&&!a.hintUsed?'Réussi au premier essai, sans indice':'Réussi après entraînement')+'</span>':'')+'</div><div class="hint-box" id="hint-'+esc(q.id)+'" '+(!hint?'hidden':'')+'><strong>La piste à suivre</strong>'+esc(q.hint)+'</div>'+feedback+'</div></section>';
   }
-  function renderMission(keepScroll=false){view='mission';const m=game.missions[state.mission];renderHeader();const done=C.missionDone(m,state),st=C.stats(game,state);main.innerHTML='<div class="wrap">'+gameTop()+nav()+(storageOK?'':'<p class="notice">La sauvegarde locale est indisponible. Garde cet onglet ouvert jusqu’au téléchargement du bilan.</p>')+'<section aria-labelledby="mission-title"><div class="mission-header"><div><p class="eyebrow">'+(m.optional?'Prolongement facultatif · ':'' )+esc(m.kicker)+'</p><h1 id="mission-title">'+esc(m.title)+'</h1><p>'+esc(m.intro)+'</p></div><span class="time-pill">'+esc(m.duration)+' indicatives</span></div><div class="workbench"><aside class="evidence" aria-label="Dossier de mission"><div class="evidence-head"><div class="evidence-title">'+icon('file')+' Dossier · '+esc(game.company)+'</div><p>Les données utiles à ta décision</p></div>'+viz(m)+'<div class="evidence-body">'+m.documents.map(documentHTML).join('')+'</div></aside><div class="work-panel"><div class="task-heading"><div><h2>À toi de prendre la main</h2><p>'+esc(m.goal)+'</p></div><span class="pill">'+m.questions.filter(q=>C.done(state.answers[q.id])).length+' / '+m.questions.length+' terminés</span></div><div>'+m.questions.map(questionHTML).join('')+'</div>'+(done?successHTML(m):'<div class="mission-actions"><p class="help">Les réponses justes restent acquises. Tu peux corriger les autres sans recommencer la mission.</p><button class="btn" data-action="verify">Vérifier mes réponses</button></div>')+'</div></div></section><footer class="session-foot">'+(game.sourceNote?'<span>'+esc(game.sourceNote)+'</span>':'')+'<button class="ghost" data-action="reset">'+icon('reset')+' Nouvelle session</button></footer></div>';
+  function renderMission(keepScroll=false){view='mission';const m=game.missions[state.mission];renderHeader();const done=C.missionDone(m,state),st=C.stats(game,state);main.innerHTML='<div class="wrap">'+gameTop()+nav()+'<section aria-labelledby="mission-title"><div class="mission-header"><div><p class="eyebrow">'+(m.optional?'Prolongement facultatif · ':'' )+esc(m.kicker)+'</p><h1 id="mission-title">'+esc(m.title)+'</h1><p>'+esc(m.intro)+'</p></div><span class="time-pill">'+esc(m.duration)+' indicatives</span></div><div class="workbench"><aside class="evidence" aria-label="Dossier de mission"><div class="evidence-head"><div class="evidence-title">'+icon('file')+' Dossier · '+esc(game.company)+'</div><p>Les données utiles à ta décision</p></div>'+viz(m)+'<div class="evidence-body">'+m.documents.map(documentHTML).join('')+'</div></aside><div class="work-panel"><div class="task-heading"><div><h2>À toi de prendre la main</h2><p>'+esc(m.goal)+'</p></div><span class="pill">'+m.questions.filter(q=>C.done(state.answers[q.id])).length+' / '+m.questions.length+' terminés</span></div><div>'+m.questions.map(questionHTML).join('')+'</div>'+(done?successHTML(m):'<div class="mission-actions"><p class="help">Les réponses justes restent acquises. Tu peux corriger les autres sans recommencer la mission.</p><button class="btn" data-action="verify">Vérifier mes réponses</button></div>')+'</div></div></section><footer class="session-foot">'+(game.sourceNote?'<span>'+esc(game.sourceNote)+'</span>':'')+'<button class="ghost" data-action="reset">'+icon('reset')+' Nouvelle session</button></footer></div>';
     if(!keepScroll)focusMain();
   }
   function successHTML(m){let buttons='';const next=state.mission+1;
@@ -1638,13 +2203,14 @@ const api={advice,labels,build,toText};if(typeof module==='object'&&module.expor
   }
   async function downloadPDF(button){
     if(!C.canReport(game,state)||!state.reportReady)return;
-    const label=button.innerHTML;button.disabled=true;button.textContent='Préparation du PDF…';
+    const token=stage, label=button.innerHTML;button.disabled=true;button.textContent='Préparation du PDF…';
     const filename='Bilan_NCR_'+game.id.toUpperCase()+'_'+(state.pseudo||'apprenant').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,40)+'.pdf';
     try{
       const result=await window.NCRPDF.create({blocks:pdfBlocks(),logo:asset('assets/ncr-logo.png'),title:game.title,fullText:resultText(),learning:learningResult().summary});
+      if(token!==stage||!vault)return;
       const url=URL.createObjectURL(result.blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
       toast('PDF prêt : '+result.pages+' page'+(result.pages>1?'s':'')+'. Vérifie tes téléchargements.');
-    }catch(error){toast('Le PDF n’a pas pu être créé. Réessaie ou conserve ton bilan avec l’export texte détaillé.');}
+    }catch(error){if(token===stage)toast('Le PDF n’a pas pu être créé. Réessaie ou conserve ton bilan avec l’export texte détaillé.');}
     finally{button.disabled=false;button.innerHTML=label;}
   }
   function renderPrint(){if(!game||!state)return;const st=C.stats(game,state);$('#print-report').innerHTML='<img src="'+asset('assets/ncr-logo.png')+'" alt="NCR Solutions"><h1>Bilan individuel · Gestion opérationnelle</h1><p>'+esc(game.title)+' — '+esc(game.company)+'<br>BTS MCO '+esc(game.year)+' · '+esc(game.code)+'<br>Apprenant : '+esc(state.pseudo||'Non renseigné')+'<br>Édité le '+esc(new Date().toLocaleString('fr-FR'))+'</p><table><tbody><tr><th>Contrôles du jour terminés</th><td>'+st.completed+' / '+st.total+'</td></tr><tr><th>Premier essai sans indice</th><td>'+st.first+' / '+st.total+'</td></tr><tr><th>Indices consultés / corrections consultées</th><td>'+st.hints+' / '+st.guided+'</td></tr></tbody></table><h2>'+esc(game.report.title)+'</h2><p>'+esc(state.report)+'</p><h2>Relecture de l’apprenant</h2><p>'+game.report.checklist.map((x,i)=>(state.criteria.includes(i)?'☑ ':'☐ ')+esc(x)).join('<br>')+'</p><h2>Missions</h2><table><tbody>'+game.missions.map(m=>'<tr><th>'+esc(m.title)+(m.optional?' (facultatif)':'')+'</th><td>'+(C.missionDone(m,state)?'Terminé':'Non terminé')+'</td></tr>').join('')+'</tbody></table><h2>Mon plan de travail</h2><ul>'+learningResult().summary.map(item=>'<li>'+esc(item)+'</li>').join('')+'</ul><p class="print-muted">Bilan d’entraînement local. La rédaction est à apprécier par le formateur et ne reçoit pas de note automatique. Modèle de note consulté : '+(state.reportExampleUsed?'oui':'non')+'. Les réponses, tentatives et aides sont détaillées dans le fichier texte téléchargeable.</p>';}
@@ -1652,13 +2218,13 @@ const api={advice,labels,build,toText};if(typeof module==='object'&&module.expor
   function closeDialog(){dialog.close();if(lastFocus?.isConnected)lastFocus.focus();}
   function findQuestion(id){return game.missions.flatMap(m=>m.questions).find(q=>q.id===id);}
   function updateReportState(){state.reportReady=false;save();$('#finalize').disabled=!C.canReport(game,state);$('#writing-count').textContent=state.report.trim().length+' caractères · minimum '+game.report.minLength;$('#export-box')?.remove();$('#learning-review')?.remove();renderPrint();}
-  document.addEventListener('input',e=>{if(!game||!state)return;const el=e.target;if(el.dataset.brief!==undefined){const i=Number(el.dataset.brief);if(i>=0&&i<4){state.reportDraft[i]=el.value;save();$('[data-action="assemble-brief"]').disabled=!window.NCRBrief.assemble(game.id,state.reportDraft);$('#brief-progress').textContent=state.reportDraft.filter(x=>x.trim()).length+' / 4 parties rédigées';}return;}if(el.dataset.question){const a=state.answers[el.dataset.question];if(!C.done(a)){a.value=el.value;a.feedback=false;save();}}else if(el.id==='report-text'){state.report=el.value;updateReportState();}});
+  document.addEventListener('input',e=>{if(!game||!state)return;const el=e.target;if(el.id==='pseudo'){state.pseudo=el.value;save();return;}if(el.dataset.brief!==undefined){const i=Number(el.dataset.brief);if(i>=0&&i<4){state.reportDraft[i]=el.value;save();$('[data-action="assemble-brief"]').disabled=!window.NCRBrief.assemble(game.id,state.reportDraft);$('#brief-progress').textContent=state.reportDraft.filter(x=>x.trim()).length+' / 4 parties rédigées';}return;}if(el.dataset.question){const a=state.answers[el.dataset.question];if(!C.done(a)){a.value=el.value;a.feedback=false;save();}}else if(el.id==='report-text'){state.report=el.value;updateReportState();}});
   document.addEventListener('change',e=>{if(!game||!state)return;const el=e.target;if(el.dataset.question){const a=state.answers[el.dataset.question];if(!C.done(a)){a.value=el.value;a.feedback=false;save();}}else if(el.dataset.criterion!==undefined){const i=Number(el.dataset.criterion);state.criteria=state.criteria.filter(x=>x!==i);if(el.checked)state.criteria.push(i);updateReportState();}});
   document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pseudo'){$('[data-action="start"]')?.click();}if(e.key==='Enter'&&e.target.dataset?.question&&e.target.type==='text'){e.preventDefault();$('[data-action="verify"]')?.click();}});
   document.addEventListener('click',e=>{if(e.target.closest('.skip')){e.preventDefault();focusMain();return;}const button=e.target.closest('[data-action]');if(!button)return;const action=button.dataset.action;
-    if(action==='subject'){if(catalog.subjects.some(x=>x.id===button.dataset.subject)){selectedSubject=button.dataset.subject;renderHub();$('[data-subject="'+selectedSubject+'"]')?.focus();}return;}
+    if(action==='subject'){if(subjectsForYear(activeYear).some(x=>x.id===button.dataset.subject)){selectedSubject=button.dataset.subject;renderHub();$('[data-subject="'+selectedSubject+'"]')?.focus();}return;}
     if(action==='access-year'){renderAccess(Number(button.dataset.year));$('#class-code').focus();return;}
-    if(action==='class-lock'){grants.clear();activeYear=null;pendingGame=null;try{sessionStorage.removeItem('ncr.class.access');}catch(e){}renderAccess();focusMain();return;}
+    if(action==='class-lock'){clearPrivate();grants.clear();activeYear=null;pendingGame=null;try{sessionStorage.removeItem('ncr.class.access');}catch(e){}renderAccess();focusMain();return;}
     if(action==='close'){closeDialog();return;}
     if(action==='guide'){showDialog('Comment jouer', '<div class="reference-grid"><div class="reference-item"><b>Une session par élève</b><p>Choisis ton année. Ton pseudo est facultatif. Utilise une calculatrice et un brouillon ; aucun compte n’est nécessaire.</p></div><div class="reference-item"><b>Lis, calcule, puis décide</b><p>Le dossier fournit les données. Valide tes réponses : les bonnes sont conservées. Tu peux consulter un indice ; après deux essais, la correction détaillée devient accessible.</p></div><div class="reference-item"><b>Le score sert à comprendre ta progression</b><p>Le bilan distingue les réponses réussies au premier essai sans indice, les aides et les corrections consultées. Les fiches réflexes donnent les méthodes, sans pénalité.</p></div><div class="reference-item"><b>Rends ton raisonnement</b><p>Une note rédigée termine chaque parcours. Le formateur apprécie ce texte : il n’est pas noté automatiquement. Télécharge le bilan ou imprime-le en PDF.</p></div><div class="reference-item"><b>Sur ton appareil</b><p>La progression est enregistrée dans ce navigateur si le stockage local est autorisé. Elle ne se synchronise pas entre appareils. Aucun résultat n’est envoyé automatiquement. Sur un appareil partagé, télécharge ton bilan puis choisis « Nouvelle session ».</p></div></div>');return;}
     if(action==='project'){document.documentElement.classList.toggle('projected');renderHeader();$('[data-action="project"]')?.focus({preventScroll:true});announce(document.documentElement.classList.contains('projected')?'Textes agrandis.':'Taille normale.');return;}
@@ -1677,14 +2243,29 @@ const api={advice,labels,build,toText};if(typeof module==='object'&&module.expor
     if(action==='download'){downloadPDF(button);return;}
     if(action==='download-text'){if(!C.canReport(game,state)||!state.reportReady)return;const blob=new Blob(['\ufeff'+resultText()],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Bilan_NCR_'+game.id.toUpperCase()+'_'+(state.pseudo||'apprenant').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9_-]/g,'_').slice(0,40)+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);toast('Téléchargement du bilan demandé. Vérifie ton dossier Téléchargements.');return;}
     if(action==='print'){if(!C.canReport(game,state)||!state.reportReady)return;renderPrint();window.print();return;}
-    if(action==='reset'){showDialog('Commencer une nouvelle session ?','<p>Cette action efface uniquement la progression de <strong>'+esc(game.year)+'</strong> sur cet appareil. Télécharge d’abord le bilan si tu veux conserver ton travail.</p><div class="dialog-actions"><button class="btn secondary" data-action="close">Garder ma session</button><button class="btn dark" data-action="confirm-reset">Effacer et recommencer</button></div>');return;}
+    if(action==='reset'){showDialog('Commencer une nouvelle session ?','<p>Cette action efface ta progression pour cette mission sur ce navigateur. Télécharge d’abord le bilan si tu veux conserver ton travail.</p><div class="dialog-actions"><button class="btn secondary" data-action="close">Garder ma session</button><button class="btn dark" data-action="confirm-reset">Effacer et recommencer</button></div>');return;}
     if(action==='confirm-reset'){closeDialog();state=C.fresh(game);openHints.clear();save();renderBrief();focusMain();return;}
   });
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});
-  dialog.addEventListener('cancel',()=>{if(lastFocus?.isConnected)window.setTimeout(()=>lastFocus.focus(),0);});
-  function route(){const page=single?location.hash.slice(1):document.body.dataset.page;openHints.clear();if(Object.prototype.hasOwnProperty.call(games,page)){const year=catalog.sessions.find(x=>x.gameId===page)?.year;if(!year||!grants.has(year)){renderAccess(year||1,page);focusMain();return;}activeYear=year;game=games[page];state=read(game.id);document.title=game.title+' · GO '+game.year+' · NCR';if(state.started){if(state.reportReady&&C.coreDone(game,state))renderReport();else {if(!C.unlocked(game,state,state.mission))state.mission=0;renderMission();}}else renderBrief();}else{document.title='NCR · Missions BTS MCO';renderHub();}focusMain();}
+  dialog.addEventListener('cancel',()=>{if(lastFocus?.isConnected)window.setTimeout(()=>lastFocus?.focus(),0);});
+  function route(){
+    const page=single?location.hash.slice(1):document.body.dataset.page;
+    if(Object.hasOwn(games,page)){
+      const year=catalog.sessions.find(x=>x.gameId===page)?.year;
+      if(year&&grants.has(year)){activeYear=year;openGame(page,year);return;}
+      clearPrivate();renderAccess(year||1,page);
+    }else{clearPrivate();document.title='NCR · Missions BTS MCO';renderHub();}
+    focusMain();
+  }
   if(single)window.addEventListener('hashchange',route);
-  window.addEventListener('pagehide',save);
+  document.addEventListener('click',event=>{
+    const anchor=event.target.closest('a[href]');
+    if(!anchor||(!vault&&!releaseGate&&view!=='locked')||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey||anchor.download||anchor.target==='_blank')return;
+    const target=new URL(anchor.href,location.href);
+    if(target.origin!==location.origin||target.pathname===location.pathname&&target.search===location.search)return;
+    event.preventDefault();clearPrivate();closing.then(()=>location.assign(target.href));
+  });
+  window.addEventListener('pageshow',event=>{if(event.persisted){restoreClass();route();}});
   setInterval(()=>{if(game&&state?.started&&view==='mission'&&!document.hidden){state.seconds+=1;if($('#clock'))$('#clock').textContent=clock();if(state.seconds%5===0)save();}},1000);
   route();
 })();
