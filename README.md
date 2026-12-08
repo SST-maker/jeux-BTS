@@ -1,8 +1,12 @@
 # Missions NCR · BTS MCO
 
-La plateforme propose onze jeux par année et par matière. La version élève V1.23 conserve les codes de classe habituels.
+La plateforme propose treize jeux par année et par matière. La version élève V1.25.1 conserve les codes de classe habituels.
 
 [Ouvrir les jeux](https://sst-maker.github.io/jeux-BTS/)
+
+**Stock Master** se trouve dans **1re année → GO → S11–S12**. Le jeu permet de tester la cadence de commande de Matériaux Local puis de construire le cadencier des réceptions de deux semaines.
+
+**Invest Decision** se trouve dans **2e année → GO → S15**. Le comité étudie quatre opérations en distinguant les faits établis et les informations à obtenir avant de décider.
 
 ## Commencer ou reprendre un jeu
 
@@ -17,4 +21,4 @@ Les onglets et fenêtres d’un même profil ont accès aux mêmes parties. Chan
 
 Le catalogue se trouve à la racine du dépôt, dans `index.html`. Les dossiers `assets/`, `icons/`, `sessions/` et le manifeste sont nécessaires au site. Les anciens liens vers les deux jeux GO redirigent vers leur entrée actuelle.
 
-L’archive complète des sources V1.23 et les supports du formateur sont conservés séparément de la version élève. Les tests et outils historiques présents dans le dépôt public se rapportent à une édition antérieure.
+L’archive complète des sources V1.25.1 et les supports du formateur sont conservés séparément de la version élève. Les tests et outils historiques présents dans le dépôt public se rapportent à une édition antérieure.

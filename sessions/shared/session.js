@@ -206,7 +206,7 @@
   }
   // A session may supply its own playable surface while retaining the common
   // access, assessment, persistence, feedback and export lifecycle.
-  const activity = window.NCRFeuille || window.NCRAna || window.NCRMaisonBois || window.NCRCash || window.NCRStock || window.NCREnquete || window.NCRTerritory || window.NCRShop || window.NCRStudio;
+  const activity = window.NCRSessionActivity || window.NCRFeuille || window.NCRAna || window.NCRMaisonBois || window.NCRCash || window.NCRStock || window.NCREnquete || window.NCRTerritory || window.NCRShop || window.NCRStudio;
   function activityContext(){
     return {game,m:current(),index,state,work,drafts,notes,hints,pins,evidence,openDocument,
       message,e,button,valueOf,marker,nav,field,documents};
@@ -441,12 +441,12 @@
   main.addEventListener('click',event=>{
     const target=event.target.closest('button');
     if(!target||!vault||!state||target.disabled)return;
-    if(activity && view==='mission' && (target.dataset.fc || target.dataset.ana || target.dataset.bois || target.dataset.atelier || target.dataset.shop || target.dataset.territory || target.dataset.enquete || target.dataset.stock || target.dataset.cash)){
+    if(activity && view==='mission' && (target.dataset.master || target.dataset.fc || target.dataset.ana || target.dataset.bois || target.dataset.atelier || target.dataset.shop || target.dataset.territory || target.dataset.enquete || target.dataset.stock || target.dataset.cash)){
       const next=activity.act(activityContext(),target.dataset);
       if(!next)return;
-      message='';openDocument=null;save();render();
+      message='';if(!target.dataset.master)openDocument=null;save();render();
       const repairedArea=next==='#ml-fee-area'||next==='#ml-case-area';
-      focus(next,Boolean(target.dataset.fc || target.dataset.ana || target.dataset.bois || target.dataset.enquete || target.dataset.stock || target.dataset.cash || repairedArea));return;
+      focus(next,Boolean(target.dataset.master || target.dataset.fc || target.dataset.ana || target.dataset.bois || target.dataset.enquete || target.dataset.stock || target.dataset.cash || repairedArea));return;
     }
     if(target.dataset.scene){
       const {scene:kind,value}=target.dataset;

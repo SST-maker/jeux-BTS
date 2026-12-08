@@ -1,0 +1,53 @@
+/* Fac-similé du cadre de consultation et annotations portées par l’élève */
+.iq-sheet {min-width:0;background:#fffdf8;color:#183546;border-radius:5px 5px 0 0}
+.iq-letterhead {display:flex;align-items:center;justify-content:space-between;gap:.75rem;background:#14394b;color:#fff;padding:.65rem clamp(.85rem,2vw,1.55rem);border-bottom:3px solid #469bd1}
+.iq-letterhead strong {font-size:.94rem;letter-spacing:.015em}
+.iq-letterhead span {font-size:.78rem;color:#cde4ed}
+.iq-body {padding:.9rem clamp(.8rem,2.4vw,1.55rem) .25rem}
+.iq-body .iq-type {margin:0 0 .2rem;font-size:.72rem;font-weight:700;line-height:1.4;text-transform:uppercase;letter-spacing:.07em;color:#456578}
+.iq-body h2 {margin:.1rem 0 .27rem;font-size:clamp(1.28rem,2.4vw,1.87rem);line-height:1.18;letter-spacing:-.035em}
+.iq-subject {margin:.25rem 0 .85rem;color:#475b65;font-size:.9rem}
+.iq-body .iq-instruction {margin:.8rem 0;padding:.7rem .8rem;border-left:3px solid #217eae;background:#eaf4fa;font-size:.9rem;color:#26485a;line-height:1.5}
+.iq-instruction strong {display:block;color:#14394b}
+.iq-grid {border:1px solid #bdcdd3;border-radius:5px;overflow:hidden}
+.iq-tablehead,.iq-line {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.04fr);column-gap:.7rem;align-items:center}
+.iq-tablehead {background:#eef1ed;padding:.4rem .7rem;color:#455c65;font-size:.74rem;font-weight:650}
+.iq-tablehead > :first-child {padding-left:1.75rem}
+.iq-line {width:100%;min-height:47px;margin:0;padding:.5rem .7rem;background:#fffef9;color:#1c3442;border:0;border-top:1px solid #dbe4e4;border-radius:0;text-align:left;font:inherit;line-height:1.35;overflow-wrap:anywhere}
+.iq-line:not(:disabled) {cursor:pointer}
+.iq-line:hover:not(:disabled) {background:#eef6fb}
+.iq-line[aria-pressed="true"] {background:#e4f1fa;box-shadow:inset 3px 0 #196d9c}
+.iq-line[aria-pressed="true"]:hover:not(:disabled) {background:#daedf9}
+.iq-line:disabled {opacity:1}
+.iq-cell {display:flex;align-items:center;gap:.6rem;min-width:0}
+.iq-cell b {font-size:.87rem;font-weight:650}
+.iq-check {display:inline-flex;align-items:center;justify-content:center;flex:none;width:1.14rem;height:1.14rem;box-sizing:border-box;border:1.5px solid #778f99;border-radius:3px;background:#fff;color:#fff;line-height:1;font-size:.91rem;font-weight:750}
+.iq-line[aria-pressed="true"] .iq-check {border-color:#116497;background:#116497}
+.iq-line:disabled:not([aria-pressed="true"]) .iq-check {border-color:transparent;background:transparent}
+.iq-value {font-size:.86rem;color:#385464}
+.iq-body .iq-origin {margin:.45rem 0 .85rem;font-size:.76rem;line-height:1.4;color:#54666e}
+.iq-inspection {border-top:1px solid #cfdadf;padding:.75rem 0 .4rem}
+.iq-statusline {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.45rem 1rem;font-size:.83rem;color:#405b69;font-weight:650}
+.iq-statusline .iq-verify {min-height:44px;padding:.55rem 1.05rem;border-radius:6px;border:0;background:#075b91;color:#fff;font:inherit;cursor:pointer}
+.iq-statusline .iq-verify:hover {background:#07476d}
+.iq-feedback:not(:empty),.iq-help {padding:.65rem .85rem;margin:.55rem 0 .25rem;border-left:3px solid #ac7635;background:#fff1da;color:#594016;font-size:.87rem;line-height:1.5}
+.iq-feedback[data-state="ok"] {border-color:#43826e;background:#e9f4ee;color:#214f40}
+.iq-feedback p {margin:.25rem 0}
+.iq-feedback summary {min-height:30px;margin-top:.35rem;color:#145945;cursor:pointer}
+.iq-feedback ul,.iq-help ol {padding-left:1.2rem;margin:.3rem 0}
+.iq-feedback li+li,.iq-help li+li {margin:.35rem 0 0}
+.iq-helpcontrols {display:flex;align-items:center;flex-wrap:wrap;gap:.3rem .9rem}
+.iq-helpcontrols button {border:0;background:transparent;color:#1e6080;padding:.28rem 0;min-height:42px;font:inherit;font-size:.81rem;text-decoration:underline;text-underline-offset:.18rem;cursor:pointer}
+.iq-help {color:#2b4557;background:#eaf2f7;border-color:#6e9cb4}
+.iq-sheet .iq-line:focus-visible {outline:3px solid #1670bb;outline-offset:-3px}
+.iq-sheet :is(button,summary,[tabindex="-1"]):focus-visible {outline:3px solid #1670bb;outline-offset:2px}
+.iq-sr {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media (max-width:640px) {
+  .iq-tablehead {display:none}
+  .iq-line {grid-template-columns:1fr;row-gap:.15rem;padding:.58rem .65rem}
+  .iq-value {margin-left:1.74rem}
+  .iq-statusline {align-items:baseline}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .iq-line {transition:background-color .12s}
+}

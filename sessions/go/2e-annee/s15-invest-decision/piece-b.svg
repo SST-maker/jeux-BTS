@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="104" viewBox="0 0 204 104"><defs>
+<pattern id="paper" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 .5H.5V12" stroke="#cadae0" stroke-width=".5" fill="none"/></pattern>
+</defs><rect x="1" y="1" width="202" height="102" rx="5" fill="#f0f5f5"/><rect x="3" y="3" width="198" height="98" rx="4" fill="url(#paper)"/>
+<path d="M8 15V8h7m174 0h7v7M8 89v7h7m174 0h7v-7" fill="none" stroke="#8fa7b0" stroke-width="1.1"/>
+<g stroke="#315970" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.4"><title>Lignes de production</title><g transform="translate(35 7)" opacity=".62"><path d="m4 30 72-19 22 8-73 19z" fill="#e5f0f3"/><path d="m4 30 21 8 73-19v4l-73 19-21-8z" fill="#81b4cb"/><path d="M9 35v13l4 1V36m70-9v12l4-1V26" fill="#b6cbd4"/>
+<path d="m10 29 18 7m-9-10 18 7m-8-9 18 7m-9-10 18 7m-9-10 18 7m-9-10 18 7m-9-10 18 7" fill="none" stroke="#6e93a4"/></g><g transform="translate(48 29)"><path d="m4 30 72-19 22 8-73 19z" fill="#e5f0f3"/><path d="m4 30 21 8 73-19v4l-73 19-21-8z" fill="#81b4cb"/><path d="M9 35v13l4 1V36m70-9v12l4-1V26" fill="#b6cbd4"/>
+<path d="m10 29 18 7m-9-10 18 7m-8-9 18 7m-9-10 18 7m-9-10 18 7m-9-10 18 7m-9-10 18 7" fill="none" stroke="#6e93a4"/><path d="m43 18 15-4 10 4-15 4z" fill="#f7fbfd"/><path d="m43 18 10 4v8l-10-4z" fill="#a7c8dc"/><path d="m53 22 15-4v8l-15 4z" fill="#86b2c7"/></g></g></svg>
