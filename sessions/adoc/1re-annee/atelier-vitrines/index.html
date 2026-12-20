@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Atelier de création de vitrines • BTS MCO ADOC • Créer, tester et comparer deux propositions de merchandising.">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Atelier Vitrines · NCR Solutions</title>
+<meta name="theme-color" content="#2997ff">
+<link rel="icon" href="../../../../icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="manifest" href="../../../../manifest.webmanifest">
+<link rel="stylesheet" href="../../atelier-vitrines/atelier.css?v=1.26.0">
+<link rel="stylesheet" href="../../atelier-vitrines/catalogue.css?v=1.26.0">
+<script defer src="../../../../assets/access.js?v=1.6.0"></script>
+<script defer src="../../atelier-vitrines/atelier.js?v=1.26.0"></script>
+<script defer src="../../atelier-vitrines/catalogue.js?v=1.26.0"></script>
+</head>
+<body class="locked" data-year="1">
+<section class="class-gate" aria-labelledby="gate-title">
+  <form id="access-form">
+    <img src="../../../../assets/ncr-logo.png" alt="NCR Solutions" width="100">
+    <p>ADOC · 1re année</p>
+    <h2 id="gate-title">Atelier Vitrines</h2>
+    <label for="code">Code de la 1re année</label>
+    <input id="code" type="password" maxlength="128" required autocomplete="off">
+    <p id="access-error" role="alert"></p>
+    <button class="btn primary" type="submit">Ouvrir l’atelier</button>
+    <a href="../../../../index.html#adoc-1">Retour au catalogue</a>
+  </form>
+</section>
+<header class="top">
+<a class="btn bare" id="catalogue" href="../../../../index.html#adoc-1" aria-label="Retour au catalogue ADOC · 1re année" title="Retour au catalogue ADOC">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
+  <span>Catalogue</span>
+</a>
+<div class="brand"><div class="mark" data-icon="Store"></div><div><h1>Atelier Vitrines</h1><div>NCR SOLUTIONS <span>·</span> ADOC</div></div></div>
+<div class="hsep"></div>
+<button data-act="file" class="btn bare" aria-haspopup="dialog"><i data-icon="FolderOpen"></i> <span>Fichier</span> <i data-icon="ChevronDown"></i></button>
+<span id="saved" role="status"></span>
+<div class="grow"></div>
+<button class="btn bare" data-act="brief"><i data-icon="BookOpen"></i><span>Défi de Noël</span></button>
+<button class="btn outline" data-act="vote"><i data-icon="Vote"></i><span>Votes</span></button>
+<button class="btn primary" data-act="present"><i data-icon="Play"></i>Présenter</button>
+</header>
+<div id="workspace">
+<nav id="rail" aria-label="Outils de création"></nav>
+<aside id="library" aria-label="Bibliothèque"></aside>
+<main id="stage">
+<div class="stagebar">
+<div id="tabs" role="group" aria-label="Choisir la vitrine"><button data-act="A">Vitrine A</button><button data-act="B">Vitrine B</button></div>
+<div class="grow"></div>
+<button class="icon" data-act="undo" aria-label="Annuler" title="Annuler · Ctrl / ⌘ Z" data-icon="Undo2"></button>
+<button class="icon" data-act="redo" aria-label="Rétablir" title="Rétablir · Ctrl / ⌘ Y" data-icon="Redo2"></button>
+<div class="vsep"></div>
+<button class="icon" data-act="preview" title="Agrandir cette vitrine" aria-label="Agrandir cette vitrine" data-icon="Maximize2"></button>
+<button class="icon" data-act="compare" title="Comparer A et B" aria-label="Comparer A et B" data-icon="Columns2"></button>
+</div>
+<div id="surface"><div id="canvasBox">
+<canvas id="paper" width="1680" height="1260" tabindex="0" aria-label="Vitrine en cours. Sélectionnez un objet ou utilisez la liste des calques."></canvas>
+<div id="selection" hidden><div id="rotate" data-handle="rotate"></div><b data-handle="nw"></b><b data-handle="ne"></b><b data-handle="sw"></b><b data-handle="se"></b></div>
+<div class="guide vert" hidden></div><div class="guide hor" hidden></div>
+</div></div>
+<div class="footbar">
+<button class="small" data-act="snap" title="Alignement automatique des objets"><i data-icon="Magnet"></i><span>Alignement</span></button>
+<div id="hint">Sélectionnez un élément pour le modifier</div>
+<button class="small" data-act="export"><i data-icon="Download"></i>PNG</button>
+</div>
+</main>
+<aside id="inspector" aria-label="Propriétés"></aside>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<input type="file" accept="image/png,image/jpeg,image/webp" id="imageFile" hidden>
+<input type="file" accept=".json,.vitrine,application/json" id="projectFile" hidden>
+<noscript>Activez JavaScript dans votre navigateur pour utiliser l’atelier.</noscript>
+
+</body></html>

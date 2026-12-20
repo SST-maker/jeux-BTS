@@ -268,6 +268,16 @@ window.NCR_CATALOG = {
       cover:'assets/covers/feuille-claire.svg',coverAlt:'Coffret de thé ouvert, sachet et chevalet de prix au comptoir',
       href:'sessions/adoc/1re-annee/s12-s13-challenge-feuille-claire/index.html'},
     {"id":"adoc-2-s07","cover":"assets/covers/conversion.svg","coverAlt":"Téléphone à comparer, coque, panier et comptoir de retrait","subject":"adoc","year":2,"code":"S07","title":"Opération Conversion","description":"Teste la boutique Mobile Local et publie tes corrections dans la simulation","format":"Simulation e-commerce","status":"ready","href":"sessions/adoc/2e-annee/s07-operation-conversion/index.html"},
+    {id:'adoc-1-atelier-vitrines',subject:'adoc',year:1,code:'Défi de Noël',title:'Atelier Vitrines',
+      description:'Teste les deux vitrines à l’aveugle, recueille les votes et retouche un seul détail',
+      format:'Test et retouche',workshop:true,status:'ready',
+      cover:'assets/covers/atelier-vitrines.svg',coverAlt:'Vitrine de Noël à store bleu avec trois cadeaux sur leurs présentoirs',
+      href:'sessions/adoc/1re-annee/atelier-vitrines/index.html'},
+    {id:'adoc-2-atelier-vitrines',subject:'adoc',year:2,code:'Défi de Noël',title:'Atelier Vitrines',
+      description:'Crée deux vitrines avec les mêmes cadeaux. L’une doit faire sourire, l’autre rassurer',
+      format:'Création et comparaison',workshop:true,status:'ready',
+      cover:'assets/covers/atelier-vitrines.svg',coverAlt:'Vitrine de Noël à store bleu avec trois cadeaux sur leurs présentoirs',
+      href:'sessions/adoc/2e-annee/atelier-vitrines/index.html'},
     {"id":"drcv-1-s11","cover":"assets/covers/territoire.svg","coverAlt":"Maquette de trois communes reliées par la route et un pont","subject":"drcv","year":1,"code":"S11","title":"Territoire 360","description":"Compare les accès et les origines des tickets d’Optique Locale","format":"Simulation cartographique","status":"ready","href":"sessions/drcv/1re-annee/s11-territoire-360/index.html"},
     {"id":"drcv-2-s11","cover":"assets/covers/dossier.svg","coverAlt":"Dossier ouvert, loupe et tableau croisé à quatre cases","subject":"drcv","year":2,"code":"S11","title":"Le dossier falsifié","description":"Reconstitue les preuves et rectifie l’analyse de Maison Lecture","format":"Enquête commerciale","status":"ready","href":"sessions/drcv/2e-annee/s11-dossier-falsifie/index.html"},
     {"id":"go-1-s10","cover":"assets/covers/stock.svg","coverAlt":"Cinq casiers de matériaux et tableau de suivi de l’entrepôt","subject":"go","year":1,"code":"S10","title":"Stock Intelligence","description":"Construis le Pareto de Matériaux Local et organise les contrôles","format":"Simulation d’entrepôt","status":"ready","href":"sessions/go/1re-annee/s10-stock-intelligence/index.html"},
@@ -2074,7 +2084,7 @@ const api={advice,labels,build,toText};if(typeof module==='object'&&module.expor
     const title=g?g.title:entry.title;
     const href=g?urlFor(g.id):entry.href;
     const year=entry.year===1?'1re année':'2e année';
-    let action='Ouvrir la séance', progress='', footer=esc(entry.format);
+    let action=entry.workshop?'Ouvrir l’atelier':'Ouvrir la séance', progress='', footer=esc(entry.format);
     if(g){
       progress=esc(g.company)+' · '+g.coreCount+' missions'+(g.missions.length>g.coreCount?' + 2 défis bonus':'');
       action='Ouvrir la mission';
@@ -2259,13 +2269,23 @@ const api={advice,labels,build,toText};if(typeof module==='object'&&module.expor
   dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeDialog();}});
   dialog.addEventListener('cancel',()=>{if(lastFocus?.isConnected)window.setTimeout(()=>lastFocus?.focus(),0);});
   function route(){
+    const adocReturn=/^#adoc-([12])$/.exec(location.hash);
+    if(adocReturn){
+      selectedSubject='adoc';
+      requestedYear=Number(adocReturn[1]);
+      history.replaceState(null,'','#accueil');
+    }
     const page=single?location.hash.slice(1):document.body.dataset.page;
     if(Object.hasOwn(games,page)){
       const year=catalog.sessions.find(x=>x.gameId===page)?.year;
       if(year&&grants.has(year)){activeYear=year;openGame(page,year);return;}
       clearPrivate();renderAccess(year||1,page);
     }else{clearPrivate();document.title='NCR · Missions BTS MCO';renderHub();}
-    focusMain();
+    if(adocReturn && view==='hub'){
+      const tab=main.querySelector('[data-subject="adoc"]');
+      tab.focus({preventScroll:true});
+      tab.scrollIntoView({block:'start'});
+    }else focusMain();
   }
   if(single)window.addEventListener('hashchange',route);
   document.addEventListener('click',event=>{

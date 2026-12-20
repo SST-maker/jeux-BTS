@@ -1,0 +1,42 @@
+#catalogue {
+  color: var(--blue);
+  text-decoration: none;
+  flex: none;
+}
+#catalogue:hover {background: var(--mist)}
+#catalogue:focus-visible, .class-gate a:focus-visible {outline: 3px solid #ef7c25; outline-offset: 2px}
+.class-gate, .locked .top, .locked #workspace {display: none}
+.locked .class-gate {
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  padding: 18px;
+  overflow: auto;
+  flex: 1;
+}
+.class-gate form {
+  width: min(100%, 390px);
+  display: grid;
+  gap: 12px;
+  padding: clamp(18px, 5vw, 36px);
+  background: white;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+}
+.class-gate input, .class-gate button {min-height: 44px}
+.class-gate a {text-align: center; padding: 6px; color: var(--blue)}
+#access-error {color: #ac2739}
+#access-error:empty {display: none}
+@media (max-width: 1150px) {
+  #catalogue {width: 38px; padding: 6px}
+  #catalogue span {display: none}
+}
+@media (max-width: 455px) {
+  .top .mark {display: none}
+  #catalogue {width: 32px}
+}
+@media (max-width: 350px) {
+  .top {padding-inline: 5px}
+  .top .brand h1 {font-size: 12px}
+  .top .brand > div + div > div {letter-spacing: .3px}
+}
