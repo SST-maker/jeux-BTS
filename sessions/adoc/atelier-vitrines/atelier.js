@@ -402,14 +402,21 @@ function backdrop(n=0){let a=palettes[n];return {wall:a[1],frame:a[2],gold:a[3],
 function newObj(kind,x=600,y=472,w=260,h=w,custom={}){
  const [name,color,accent,price]=catalog[kind];return {id:uid(),kind,x,y,w,h,ang:0,alpha:100,hidden:false,locked:false,flip:false,color,accent,name,price:price??0,tagX:0,tagY:0,label:price!==undefined,font:'Fraunces',bold:true,words:'Votre message',shape:'simple',size:54,tracking:0,align:'center',photo:'',...custom}
 }
-const isProduct=o=>catalog[o.kind]?.length===4||o.kind==='photo';
+const rangeRules=year===2?window.NCRAssortiment(catalog):null;
+const isProduct=o=>rangeRules?rangeRules.product(o):catalog[o.kind]?.length===4||o.kind==='photo';
 const priceFmt=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2});
-const money=n=>priceFmt.format(n)+' €';
+const centsFmt=new Intl.NumberFormat('fr-FR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const money=n=>(rangeRules&&!Number.isInteger(n)?centsFmt:priceFmt).format(n)+' €';
 function newScene(n=0){
  const bg=backdrop(n),objs=[];
  const add=(...a)=>objs.push(newObj(...a));
  const line=(t,x,y,w,h,size,font,color,tracking)=>add('text',x,y,w,h,{name:t,words:t,size,font,color,tracking});
- if(n===7)return {bg,objs};
+ if(n===7){
+  if(!rangeRules)return {bg,objs};
+  const items=newScene(0).objs.filter(o=>o.required||o.kind==='text');
+  items.find(o=>o.kind==='text').color=bg.ink;
+  return {bg,objs:items};
+ }
  let gold=bg.gold;
  if(n<3){
   add('tree',181,547,419,419,{color:n===2?'#496f87':'#124438',accent:gold});
@@ -424,6 +431,7 @@ function newScene(n=0){
   add('plant',150,558,360,360);add('vase',1055,587,288,288);
  }
  let kinds=[['sock','mug','box'],['mug','box','sock'],['box','sock','mug'],['book','perfume','candle'],['bottle','bag','book'],['watch','headphones','bottle'],['candle','perfume','bag']][n];
+ if(rangeRules&&n>=3)kinds=['sock','mug','box'];
  [0,2,1].forEach(i=>{
    let x=[270,600,930][i],top=i===1?593:667,base=i===1?788:806;
    add('plinth',x,(top+base)/2,i===1?330:286,base-top,{color:i===1?mix(bg.floor,.20):bg.floor,accent:gold})
@@ -432,8 +440,11 @@ function newScene(n=0){
    let x=[270,600,930][i],top=i===1?593:667,sz=i===1?297:241,kind=kinds[i];
    add(kind,x,Math.round(top-.36*sz),sz,sz)
  });
+ if(rangeRules){
+  line('MAISON MINUIT',600,68,952,60,37,'Inter',gold,9);
+  return rangeRules.identify({bg,objs});
+ }
  line(['MAISON MINUIT','MAISON MINUIT','MAISON MINUIT','ATELIER AMBRE','RIVE GAUCHE','SONORA','ÉDITION N° 7'][n],600,68,952,60,37,'Inter',gold,9);
- if(year===2&&n<3)return {bg,objs};
  line(['La magie d’offrir','Un mot de chacun','Un Noël tout doux','L’art du détail','Essentiels du jour','Montez le son','Les petits rituels'][n],600,247,662,104,75,'Fraunces',bg.ink,0);
  line(n<3?'CADEAUX À MOINS DE 15 €':'LA SÉLECTION DU MOMENT',600,329,640,45,22,'Inter',bg.ink,4);
  return {bg,objs}
@@ -521,8 +532,14 @@ function drawText(c,o){
    if(!gap)c.fillText(s,0,0);else{let x=0;glyphs.forEach(k=>{c.fillText(k,x,0);x+=gap+c.measureText(k).width})}c.restore()
  })
 }
+function tagWidth(o){return clip(o.w*.98,rangeRules?.extra(o)?182:145,306)}
 function drawTag(c,o){
- let w=clip(o.w*.98,145,306),h=clip(w*.275,50,78),y=o.h*.465+13;
+ let w=tagWidth(o),h=clip(w*.275,50,78),y=o.h*.465+13;
+ if(rangeRules?.extra(o)&&!o.tagX&&!o.tagY){
+  const ledge=w+28;
+  rr(c,-ledge/2,y-13,ledge,14,5,lin(c,0,y-13,0,y+1,'#ffecb9','#d3ac69','#95692f'));
+  rr(c,-ledge/2+2,y-12,ledge-4,3,1.5,'#fff5cd');
+ }
  c.save();c.translate(o.tagX||0,y+h/2+(o.tagY||0));c.shadowColor='#1b0e0759';c.shadowBlur=6;c.shadowOffsetY=4;
  rr(c,-w/2,-h/2,w,h,7,o.tagBg||'#fffaef');c.shadowColor='transparent';
  c.strokeStyle='#b6925570';c.lineWidth=1.4;c.strokeRect(-w/2+5,-h/2+5,w-10,h-10);
@@ -847,18 +864,151 @@ function selectObj(id,props=true){
  sel=id;groupKey=null;if(props&&mobile.matches)document.body.classList.add('props');
  renderRail();renderInspector();ins.scrollTop=0;if(tab==='layers')renderLib();updateTools();overlay()
 }
-function place(o){
+/* Défi des 2e année. Un seul point d'entrée pour les achats sur catalogue,
+   les images, le glisser-déposer et les duplications. */
+function canAddProduct(){
+ if(!rangeRules || !rangeRules.full(scene()))return true;
+ toast('Trois ajouts sur trois. Retirez un produit en plus pour en essayer un autre.');
+ return false;
+}
+function productPanel(){
+ const items=rangeRules.extras(scene()),full=items.length>=rangeRules.limit;
+ const baseRows=rangeRules.base.map(kind=>{
+  const item=rangeRules.mandatory(scene(),kind),missing=rangeRules.needsRepair(item);
+  const title=catalog[kind][0];
+  return '<button class="sl-product" data-act="'+(missing?'restoregift':'pick')+
+   '" data-value="'+(missing?kind:item.id)+'" title="'+(missing?'Rétablir':'Sélectionner')+' '+esc(title)+'">'+
+   '<canvas aria-hidden="true" width="180" height="180" data-object="'+kind+'"></canvas><span>'+
+   title+(missing?'<small>Rétablir</small>':'')+'</span><b>'+money(catalog[kind][3])+'</b></button>';
+ }).join('');
+ const rows=items.map(o=>{
+  const name=esc(o.name.trim()||'Produit sans nom');
+  const marker=o.hidden?'Masqué · ':o.locked?'Verrouillé · ':'';
+  return '<div class="extra-row"><button data-act="pick" data-value="'+o.id+'" title="Sélectionner '+name+'">'+
+   '<span>'+esc(marker)+name+'</span><b>'+esc(money(o.price))+'</b></button>'+
+   ib('removeextra','X',o.locked?'Déverrouillez cet article pour le retirer':'Retirer '+name,'',o.id,o.locked)+'</div>';
+ }).join('');
+ const selected=items.length>0;
+ return '<div class="sl-pitch"><strong>'+(current==='A'?'A · Faire sourire':'B · Rassurer')+
+  '</strong><p>Gardez les prix visibles et le cadre libre pour le slogan des élèves de 1re année.</p>'+
+  button('brief','BookOpen','Consignes · 2 h','sl-link')+'</div>'+
+  '<h3>Les 3 cadeaux à garder</h3><div class="sl-products">'+baseRows+'</div>'+
+  '<div class="extra-heading"><h3>Produits en plus</h3><span id="extra-count" role="status" aria-label="Produits en plus dans la vitrine '+current+'">'+items.length+' / 3</span></div>'+
+  '<p class="extra-help">'+(full?'Pour changer de produit, retirez-en un avec la croix.':'Facultatif · 15 € maximum par cadeau')+'</p>'+
+  (selected?'<div class="extra-chosen">'+rows+'</div>':'')+
+  (selected&&items.length<=3?button('arrange','AlignCenterHorizontal','Ranger les produits','sl-link arrange'):'')+
+  '<button class="btn primary full extra-import" data-act="upload" data-value="product" '+(full?'disabled':'')+'>'+ico('ImagePlus')+'Importer un produit</button>'+
+  '<div class="extra-catalog"><h3>Ou choisissez dans le catalogue</h3>'+
+  assetList(['candle','book','perfume','bottle'])+
+  '<details class="other-models"><summary>Autres modèles</summary><p>Ces articles dépassent 15 €. Utilisez leur visuel pour proposer un autre modèle à petit prix.</p>'+
+  assetList(['bag','headphones','watch'])+'</details></div>';
+}
+function productForm(item,edit=false,point){
+ if(!edit&&!canAddProduct())return;
+ const initial=scene();
+ const fromCatalog=item.kind!=='photo';
+ const high=fromCatalog&&!edit&&catalog[item.kind][3]>rangeRules.ceiling;
+ const title=edit?'Modifier le produit':high?'Proposer un autre modèle':'Ajouter un produit';
+ const intro=high?'Le modèle du catalogue coûte '+money(catalog[item.kind][3])+'. Donnez un nom et un prix cohérent à un autre modèle de ce type.':'Le nom et le prix apparaîtront sur la vitrine.';
+ const d=modal(title,'<div class="extra-preview"><canvas width="180" height="180" aria-hidden="true"></canvas><p>'+intro+'</p></div>'+
+  '<label class="label" for="product-name">Nom du produit</label><input id="product-name" type="text" maxlength="38" autocomplete="off" placeholder="Nom à afficher">'+
+  '<label class="label" for="product-price">Prix en euros · 15 € maximum</label><input type="text" id="product-price" inputmode="decimal" maxlength="8" autocomplete="off" placeholder="Ex. 9,90" aria-describedby="product-error">'+
+  '<p id="product-error" role="alert"></p><div class="end">'+button('close','','Annuler','btn outline')+
+  '<button type="button" class="btn primary" id="product-add">'+(edit?'Enregistrer':'Ajouter')+'</button></div>');
+ const preview=d.querySelector('canvas'), name=d.querySelector('#product-name');
+ const price=d.querySelector('#product-price'), error=d.querySelector('#product-error');
+ if(fromCatalog)drawThumb(preview,item.kind);
+ else{
+  const image=pics.get(item.photo), scale=154/Math.max(image.width,image.height);
+  preview.getContext('2d').drawImage(image,90-image.width*scale/2,90-image.height*scale/2,image.width*scale,image.height*scale);
+ }
+ if(edit){name.value=item.name;price.value=String(item.price).replace('.',',')}
+ function validate(){
+  const costs=rangeRules.parsePrice(price.value);
+  const invalid=!name.value.trim()?name:costs===null?price:null;
+  name.setAttribute('aria-invalid',String(invalid===name));
+  price.setAttribute('aria-invalid',String(invalid===price));
+  error.textContent=invalid===name?'Indiquez le nom du produit.':invalid===price?'Saisissez un prix entre 0,01 € et 15 €, avec deux décimales au maximum.':'';
+  return invalid;
+ }
+ function confirm(){
+  const invalid=validate();if(invalid){invalid.focus();return}
+  if(scene()!==initial || (edit&&!initial.objs.includes(item))){d.close();return}
+  if(edit)record();
+  Object.assign(item,{price:rangeRules.parsePrice(price.value),name:name.value.trim(),label:true,hidden:false});
+  if(!item.alpha)item.alpha=100;
+  d.close();
+  if(edit)refresh(true);
+  else place(item,point);
+ }
+ d.querySelector('#product-add').onclick=confirm;
+ price.addEventListener('blur',()=>{if(price.value)validate()});
+ for(const input of [name,price]){
+  input.addEventListener('input',()=>{if(error.textContent)validate()});
+  input.addEventListener('keydown',e=>{
+   if(e.key==='Enter'&&!e.isComposing){e.preventDefault();if(input===name)price.focus();else confirm()}
+  });
+ }
+ name.focus();
+}
+function repairGift(kind){
+ if(!rangeRules||!rangeRules.base.includes(kind))return;
+ const item=rangeRules.mandatory(scene(),kind);
+ if(!item){
+  const fresh=newScene(0).objs.find(o=>o.kind===kind);
+  place(fresh);return;
+ }
+ record();
+ Object.assign(item,{name:catalog[kind][0],price:catalog[kind][3],hidden:false,label:true,alpha:100});
+ sel=item.id;refresh(true);
+}
+function removeItem(o){
+ if(!o||o.locked)return;
+ if(o.required){toast('Ce cadeau fait partie des trois produits à garder.');return}
+ const auto=rangeRules?.extra(o)&&rangeRules.automatic(scene());
+ record();scene().objs=scene().objs.filter(i=>i!==o);
+ if(auto)rangeRules.arrange(scene());
+ sel=null;if(rangeRules)document.body.classList.remove('props');refresh(true);
+}
+function checkAssortment(mode){
+ if(!rangeRules)return true;
+ for(const id of mode==='AB'?['A','B']:[mode]){
+  const message=rangeRules.issue(doc[id]);
+  if(!message)continue;
+  current=id;sel=null;tab='products';document.body.classList.remove('props');refresh();
+  const d=modal('Vitrine '+id+' à vérifier','<p>'+esc(message)+'</p><div class="end">'+button('close','Check','Retour aux produits','btn primary')+'</div>');
+  d.addEventListener('close',()=>{lib.scrollTop=0;lib.scrollIntoView({block:'nearest'})},{once:true});
+  return false;
+ }
+ return true;
+}
+
+function place(o,point){
  if(scene().objs.length>=72)return toast('Limite de 72 éléments par vitrine.');
- record();scene().objs.push(o);sel=o.id;document.body.classList.add('props');ins.scrollTop=0;refresh(true)
+ const added=rangeRules?.extra(o);
+ if(added&&!canAddProduct())return;
+ const auto=added&&!point&&rangeRules.automatic(scene());
+ if(added)rangeRules.position(scene(),o,point);
+ else if(point){o.x=Math.round(point.x);o.y=Math.round(point.y)}
+ record();scene().objs.push(o);
+ if(auto)rangeRules.arrange(scene());
+ sel=o.id;
+ document.body.classList.toggle('props',!added);
+ if(added&&mobile.matches){tab='products';lib.scrollTop=0}
+ ins.scrollTop=0;refresh(true);
+ if(added){
+  toast(o.name+' · '+rangeRules.extras(scene()).length+' sur 3 ajouts dans '+current);
+  if(mobile.matches)$('#stage').scrollIntoView({block:'nearest'});
+ }
 }
-function spawn(k){
+function spawn(k,point){
+ if(!Object.hasOwn(catalog,k)||k==='photo')return;
  const dim={plinth:[335,148],shelf:[450,30],tree:[420,420],card:[420,205],pine:[370,315],star:[130,130],ornament:[185,185],disk:[250,250],snowflake:[156,156],gift:[168,168],arch:[370,453]};
- const [a,b]=dim[k]||[246,246];place(newObj(k,600,464,a,b))
+ const [a,b]=dim[k]||[246,246],o=newObj(k,600,464,a,b);
+ if(rangeRules&&isProduct(o)&&!rangeRules.validPrice(o.price))return productForm(o,false,point);
+ place(o,point)
 }
-function removeSelected(){
- let o=focusObj();if(!o||o.locked)return;
- record();scene().objs=scene().objs.filter(i=>i!==o);sel=null;refresh(true)
-}
+function removeSelected(){removeItem(focusObj())}
 function stack(delta,index=-1){
  const items=scene().objs,o=focusObj();if(!o||o.locked)return;
  const i=items.indexOf(o),j=index>=0?index:clip(i+delta,0,items.length-1);if(i===j)return;record();items.splice(i,1);items.splice(j,0,o);refresh(true)
@@ -877,7 +1027,7 @@ function hit(p){
  for(let i=a.length-1;i>=0;i--){
   let o=a[i];if(o.hidden||o.locked||!o.alpha)continue;
   const t=rel(p,o),x=t.x/o.w+.5,y=t.y/o.h+.5;
-  if(o.label&&Math.abs(t.x-(o.tagX||0))<clip(o.w*.98,145,306)/2&&t.y-(o.tagY||0)>=o.h*.465+13&&t.y-(o.tagY||0)<=o.h*.465+13+clip(o.w*.27,50,78))return o;
+  if(o.label&&Math.abs(t.x-(o.tagX||0))<tagWidth(o)/2&&t.y-(o.tagY||0)>=o.h*.465+13&&t.y-(o.tagY||0)<=o.h*.465+13+clip(tagWidth(o)*.275,50,78))return o;
   if(x<0||x>=1||y<0||y>=1)continue;
   if(['text','photo','disk','shelf','card','plinth'].includes(o.kind))return o;
   const s=sprite(o.kind,o.color,o.accent);
@@ -946,7 +1096,13 @@ window.addEventListener('keydown',e=>{
   renderInspector();paintSoon();persist()
  }
 });
-function duplicate(){const o=focusObj();if(o)place({...o,id:uid(),x:clip(o.x+32,0,W),y:clip(o.y+32,0,H),hidden:false,locked:false})}
+function duplicate(){
+ const o=focusObj();if(!o)return;
+ const copy={...o,id:uid(),x:clip(o.x+32,0,W),y:clip(o.y+32,0,H),hidden:false,locked:false};
+ delete copy.required;
+ if(rangeRules&&isProduct(copy)&&!rangeRules.validPrice(copy.price))return productForm(copy);
+ place(copy)
+}
 
 const pages=[['products','Produits','ShoppingBag'],['decor','Décors','Trees'],['type','Textes','Type'],['photos','Images','ImagePlus'],['models','Modèles','LayoutTemplate'],['layers','Calques','Layers3'],['prop','Réglages','SlidersHorizontal']];
 function renderRail(){
@@ -960,38 +1116,42 @@ function drawThumb(el,k){
 const assetList=kinds=>'<div class="grid">'+kinds.map(k=>'<button class="asset" draggable="true" data-act="insert" data-value="'+k+'" title="Ajouter · '+catalog[k][0]+'"><span class="pic"><canvas aria-hidden="true" width="180" height="180" data-object="'+k+'"></canvas><span class="plus">'+ico('Plus',14)+'</span></span><span class="aname">'+catalog[k][0]+'</span>'+(catalog[k][3]!=null?'<small>'+money(catalog[k][3])+'</small>':'')+'</button>').join('')+'</div>';
 function renderLib(){
  let content='',after=()=>{},title=pages.find(t=>t[0]===tab)[1];
- if(tab==='products'){
+ if(tab==='products'&&rangeRules){
+  content=productPanel();
+ }else if(tab==='products'){
   content='<p>Ajoutez un article ou cliquez sur un produit dans la vitrine.</p>'+assetList(Object.keys(catalog).slice(0,10))+'<div class="section">'+button('upload','ImagePlus','Importer un produit','btn outline full','product')+'</div>'
  }else if(tab==='decor'){
-  content='<p>Placez les éléments librement dans la vitrine.</p><h3>Mobilier et formes</h3>'+assetList(['plinth','shelf','card','disk','arch','vase','plant'])+'<h3>Fêtes de fin d’année</h3>'+assetList(['tree','gift','ornament','ribbon','wreath','cluster','star','pine','snowflake'])
+  content=(rangeRules?'<p>Les décors sont libres et ne comptent pas dans les trois ajouts.</p>'+button('upload','ImagePlus','Importer un décor','btn outline full','decor'):'<p>Placez les éléments librement dans la vitrine.</p>')+'<h3>Mobilier et formes</h3>'+assetList(['plinth','shelf','card','disk','arch','vase','plant'])+'<h3>Fêtes de fin d’année</h3>'+assetList(['tree','gift','ornament','ribbon','wreath','cluster','star','pine','snowflake'])
  }else if(tab==='models'){
-  content='<p>Appliquez un décor complet à la vitrine '+current+'. Tout reste modifiable.</p><div class="templates">'+['Noël en forêt','Le salon grenat','Nuit polaire','Atelier ambre','Jardin urbain','Édition audio','Pastel','Vitrine vide'].map((t,i)=>'<button data-act="model" data-value="'+i+'" class="tpl"><canvas aria-hidden="true" width="320" height="240" data-tpl="'+i+'"></canvas>'+t+'</button>').join('')+'</div>';
+  content='<p>Appliquez un décor complet à la vitrine '+current+'. Vous pouvez déplacer les éléments.</p><div class="templates">'+['Noël en forêt','Le salon grenat','Nuit polaire','Atelier ambre','Jardin urbain','Édition audio','Pastel',rangeRules?'Sans décor':'Vitrine vide'].map((t,i)=>'<button data-act="model" data-value="'+i+'" class="tpl"><canvas aria-hidden="true" width="320" height="240" data-tpl="'+i+'"></canvas>'+t+'</button>').join('')+'</div>';
   after=()=>$$('[data-tpl]').forEach(n=>paint(n,newScene(Number(n.dataset.tpl))))
  }else if(tab==='type'){
-  content='<p>Modifiez les textes en place ou ajoutez un message.</p><div class="stack">'+['Titre','Accroche','Sous-titre','Pastille promo','Texte libre'].map((t,i)=>button('txtadd','Plus',t,'btn outline',i)).join('')+'</div><div class="section"><h3>Dans la vitrine</h3>'+listLayers(true)+'</div>'
+  content=(rangeRules?'<p>Gardez « Maison Minuit » et laissez le slogan aux 1re année.</p>':'<p>Modifiez les textes en place ou ajoutez un message.</p>')+'<div class="stack">'+['Titre','Accroche','Sous-titre','Pastille promo','Texte libre'].map((t,i)=>button('txtadd','Plus',t,'btn outline',i)).join('')+'</div><div class="section"><h3>Dans la vitrine</h3>'+listLayers(true)+'</div>'
  }else if(tab==='photos'){
   content='<p>Utilisez vos propres photos, produits détourés et logos.</p><button class="photozone" data-act="upload" data-value="product">'+ico('ImagePlus')+'Ajouter une photo</button>'+button('upload','Wallpaper','Image de fond','btn outline full','background')+button('upload','Stamp','Logo ou illustration','btn outline full','logo')+'<p class="mt tiny">PNG, JPEG ou WebP, 10 Mo maximum. Les images restent sur votre appareil. La transparence des PNG est conservée.</p>'
  }else if(tab==='layers'){
   content='<p>Du premier plan au fond. Les calques verrouillés restent accessibles ici.</p>'+listLayers(false)
  }
  if(tab==='products'&&year===1)content=button('importpng','ImagePlus','Importer la vitrine PNG','btn primary full sl-import')+content;
- if(tab==='products'&&year===2){
-  const selection=['mug','sock','box'].map(kind=>{
-   const item=scene().objs.find(o=>o.kind===kind&&!o.hidden);
-   const name=catalog[kind][0];
-   return '<button class="sl-product" data-act="'+(item?'pick':'insert')+'" data-value="'+(item?item.id:kind)+
-    '"><canvas aria-hidden="true" width="160" height="160" data-object="'+kind+'"></canvas><span>'+
-    name+'<small>'+(item?'Sélectionner':'Ajouter')+'</small></span><b>'+money(catalog[kind][3])+'</b></button>';
-  }).join('');
-  content='<div class="sl-pitch"><strong>'+ (current==='A'?'A · Faire sourire':'B · Rassurer')+
-   '</strong><p>Déplacez les trois cadeaux. Gardez les prix visibles. Laissez le cadre libre pour le slogan des élèves de 1re année.</p>'+
-   button('brief','BookOpen','Consignes · 2 h','sl-link')+'</div><div class="sl-products">'+selection+
-   '</div><details class="sl-advanced"><summary>Tous les produits</summary>'+content+'</details>';
+ if(tab==='photos'&&rangeRules){
+  const n=rangeRules.extras(scene()).length;
+  content='<p>Produit à vendre ou élément de décor ?</p><div class="stack">'+
+   button('upload','ImagePlus','Importer un produit','btn primary full','product')+
+   '<p>'+n+' / 3 ajouts · Un prix par produit</p>'+
+   button('upload','Trees','Importer un décor','btn outline full','decor')+
+   button('upload','Stamp','Logo ou illustration','btn outline full','logo')+
+   button('upload','Wallpaper','Image de fond','btn outline full','background')+
+   '</div><p class="mt tiny">Les décors, logos et fonds ne comptent pas. PNG, JPEG ou WebP, 10 Mo maximum. Les images restent sur votre appareil.</p>';
  }
  lib.innerHTML='<h2>'+title+'</h2>'+content;
+ if(rangeRules&&rangeRules.full(scene())){
+  lib.querySelectorAll('.extra-catalog .asset, [data-act="upload"][data-value="product"]').forEach(el=>{
+   el.disabled=true;el.draggable=false;el.title='Retirez un produit en plus pour en essayer un autre.';
+  });
+ }
  after();lib.querySelectorAll('[data-object]').forEach(el=>drawThumb(el,el.dataset.object));
 }
-function listLayers(texts){return scene().objs.slice().reverse().filter(o=>!texts||o.kind==='text').map(o=>'<div class="layer '+(o.id===sel?'on':'')+'"><button data-act="pick" data-value="'+o.id+'" title="'+esc(objName(o))+'">'+esc(objName(o))+'</button>'+ib('hide',o.hidden?'EyeOff':'Eye',o.hidden?'Afficher':'Masquer','',o.id)+ib('lock',o.locked?'Lock':'LockOpen',o.locked?'Déverrouiller':'Verrouiller','',o.id)+'</div>').join('')||'<p>Aucun élément ici pour le moment.</p>'}
+function listLayers(texts){return scene().objs.slice().reverse().filter(o=>!texts||o.kind==='text').map(o=>'<div class="layer '+(o.id===sel?'on':'')+'"><button data-act="pick" data-value="'+o.id+'" title="'+esc(objName(o))+'">'+esc(objName(o))+'</button>'+ib('hide',o.hidden?'EyeOff':'Eye',o.hidden?'Afficher':'Masquer','',o.id,o.required&&!o.hidden)+ib('lock',o.locked?'Lock':'LockOpen',o.locked?'Déverrouiller':'Verrouiller','',o.id)+'</div>').join('')||'<p>Aucun élément ici pour le moment.</p>'}
 const section=(title,body)=>'<div class="section">'+(title?'<h3>'+title+'</h3>':'')+body+'</div>';
 const textField=(label,p,val,max=38,multi=false)=>'<label class="label">'+label+(multi?'<textarea rows="2" data-prop="'+p+'" maxlength="'+max+'">'+esc(val)+'</textarea>':'<input type="text" data-prop="'+p+'" value="'+esc(val)+'" maxlength="'+max+'">')+'</label>';
 const num=(label,p,val,a,b,inc=1)=>'<label class="label">'+label+'<input data-prop="'+p+'" type="number" step="'+inc+'" min="'+a+'" max="'+b+'" value="'+val+'"></label>';
@@ -1010,13 +1170,21 @@ function bgInspector(){
 }
 function elementInspector(o){
  let header='<div class="between"><h2>'+esc(o.kind==='text'?'Texte':catalog[o.kind][0])+'</h2>'+ib('unpick','X','Retour à l’ambiance')+'</div>';
- header+='<div class="tools">'+ib('lock',o.locked?'Lock':'LockOpen',o.locked?'Déverrouiller':'Verrouiller',o.locked?'active':'',o.id)+ib('hide',o.hidden?'EyeOff':'Eye',o.hidden?'Afficher':'Masquer','',o.id)+ib('duplicate','CopyPlus','Dupliquer')+ib('center','AlignCenterHorizontal','Centrer dans la largeur','', '',o.locked)+ib('delete','Trash2','Supprimer','danger','',o.locked)+'</div>';
+ header+='<div class="tools">'+ib('lock',o.locked?'Lock':'LockOpen',o.locked?'Déverrouiller':'Verrouiller',o.locked?'active':'',o.id)+ib('hide',o.hidden?'EyeOff':'Eye',o.hidden?'Afficher':'Masquer','',o.id,o.required&&!o.hidden)+ib('duplicate','CopyPlus','Dupliquer','','',!!(rangeRules&&isProduct(o)&&rangeRules.full(scene())))+ib('center','AlignCenterHorizontal','Centrer dans la largeur','', '',o.locked)+ib('delete','Trash2',o.required?'Cadeau à garder':'Supprimer','danger','',o.locked||o.required)+'</div>';
  if(o.locked)return header+'<p>Ce calque est verrouillé.</p>'+button('lock','LockOpen','Déverrouiller','btn outline full',o.id);
  let edit='';
  if(o.kind==='text'){
   edit+=textField('Votre texte','words',o.words,140,true)+dropdown('Police','font',o.font,[['Inter','Inter · moderne'],['Fraunces','Fraunces · éditorial'],['Georgia','Georgia · classique'],['monospace','Machine à écrire']])+colorField('Couleur','color',o.color)+range('Corps','size',o.size,10,240)+range('Espacement','tracking',o.tracking,0,22)+dropdown('Style','shape',o.shape,[['simple','Sans effet'],['ombre','Ombre portée'],['badge','Fond coloré']])+(o.shape==='badge'?colorField('Fond','accent',o.accent):'')+dropdown('Alignement','align',o.align,[['left','À gauche'],['center','Centré'],['right','À droite']])+(o.font!=='Fraunces'?toggle('Gras','bold',o.bold):'')
  }else{
-  if(isProduct(o))edit+=textField('Nom du produit','name',o.name)+num('Prix (€)','price',o.price,0,999999,.01)+toggle('Afficher l’étiquette','label',o.label);
+  if(rangeRules&&isProduct(o)){
+   edit+='<div class="product-summary"><strong>'+esc(o.name)+' · '+money(o.price)+'</strong>';
+   if(o.required){
+    edit+='<p>Cadeau à garder. Vous pouvez le déplacer, le redimensionner et le recolorer.</p>';
+    if(rangeRules.needsRepair(o))edit+=button('restoregift','RotateCcw','Rétablir le cadeau','btn outline full',o.kind);
+   }else edit+=button('editproduct','SlidersHorizontal','Modifier le nom et le prix','btn outline full');
+   edit+='</div>';
+  }else if(isProduct(o))edit+=textField('Nom du produit','name',o.name)+num('Prix (€)','price',o.price,0,999999,.01)+toggle('Afficher l’étiquette','label',o.label);
+  if(rangeRules&&o.kind==='photo'&&!isProduct(o))edit+='<p>Décor sans prix · hors compteur</p>';
   if(o.kind!=='photo')edit+=colorField('Couleur','color',o.color)+(o.kind==='disk'?'':colorField('Détails','accent',o.accent));
   if(o.kind==='photo')edit+=button('upload','ImagePlus','Remplacer','btn outline full','replace');
   if(o.label)edit+=colorField('Carton prix','tagBg',o.tagBg||'#fffaef')+colorField('Texte du prix','tagInk',o.tagInk||'#1b302c')+'<details class="tagOpt"><summary>Position de l’étiquette</summary>'+range('Horizontal','tagX',o.tagX||0,-500,500)+range('Vertical','tagY',o.tagY||0,-500,500)+'</details>';
@@ -1027,7 +1195,7 @@ function elementInspector(o){
   if(peers.length)edit+=section('Échanger les places','<div class="stack">'+peers.map(t=>button('swap','ArrowLeftRight',objName(t),'btn outline',t.id)).join('')+'</div>')
  }
  return header+edit+
- section('Disposition','<div class="tools">'+ib('back','ChevronsDown','Tout derrière')+ib('lower','ChevronDown','Reculer')+ib('higher','ChevronUp','Avancer')+ib('front','ChevronsUp','Tout devant')+'</div>'+range('Rotation','ang',o.ang,-180,180,'°')+range('Opacité','alpha',o.alpha,0,100,' %')+duo(num('Largeur','w',o.w,22,1440),num('Hauteur','h',o.h,14,1100))+duo(num('Centre X','x',o.x,0,W),num('Centre Y','y',o.y,0,H))+'<p class="mt tiny">Faites glisser un coin pour redimensionner. Utilisez le point rond pour tourner.</p>')+
+ section('Disposition','<div class="tools">'+ib('back','ChevronsDown','Tout derrière')+ib('lower','ChevronDown','Reculer')+ib('higher','ChevronUp','Avancer')+ib('front','ChevronsUp','Tout devant')+'</div>'+range('Rotation','ang',o.ang,-180,180,'°')+range('Opacité','alpha',o.alpha,rangeRules&&isProduct(o)?1:0,100,' %')+duo(num('Largeur','w',o.w,22,1440),num('Hauteur','h',o.h,14,1100))+duo(num('Centre X','x',o.x,0,W),num('Centre Y','y',o.y,0,H))+'<p class="mt tiny">Faites glisser un coin pour redimensionner. Utilisez le point rond pour tourner.</p>')+
  button('unpick','Palette','Ambiance','btn outline full')
 }
 function renderInspector(){let o=focusObj();ins.innerHTML=o?elementInspector(o):bgInspector()}
@@ -1064,9 +1232,9 @@ function setPalette(n){
 lib.addEventListener('dragstart',e=>{let asset=e.target.closest('.asset');if(asset){e.dataTransfer.setData('text/plain','atelier:'+asset.dataset.value);e.dataTransfer.effectAllowed='copy'}});
 paper.addEventListener('dragover',e=>e.preventDefault());
 paper.addEventListener('drop',e=>{
- e.preventDefault();if(guided())return;let p=point(e);if(e.dataTransfer.files.length){receiveImage(e.dataTransfer.files[0],'product',p);return}
+ e.preventDefault();if(guided())return;let p=point(e);if(e.dataTransfer.files.length){receiveImage(e.dataTransfer.files[0],rangeRules&&tab==='decor'?'decor':'product',p);return}
  let t=e.dataTransfer.getData('text/plain');if(!t.startsWith('atelier:')||!Object.hasOwn(catalog,t.slice(8)))return;
- let prev=sel;spawn(t.slice(8));let o=focusObj();if(o&&prev!==sel){o.x=Math.round(p.x);o.y=Math.round(p.y);renderInspector();paintSoon()}
+ spawn(t.slice(8),p)
 });
 
 /* Fichiers locaux uniquement : les données externes sont reconstruites champ par champ. */
@@ -1096,9 +1264,16 @@ function parseScene(v) {
   if(['simple','badge','ombre'].includes(p.shape))o.shape=p.shape;
   if(['left','right','center'].includes(p.align))o.align=p.align;
   if(p.kind==='photo'){o.photo=asImage(p.photo);if(!o.photo)throw Error('Photo manquante')}
+  if(rangeRules){
+   if(rangeRules.base.includes(p.kind)&&p.required===true)o.required=true;
+   if(p.kind==='photo'){
+    const decor=p.purpose==='decor'||(p.purpose===undefined&&!o.label);
+    o.purpose=decor&&!o.label?'decor':'product';
+   }
+  }
   if(!isProduct(o))o.label=false;return o
  });
- return {bg,objs}
+ return rangeRules?rangeRules.identify({bg,objs}):{bg,objs}
 }
 // Les mêmes images peuvent apparaître dans les deux vitrines et leurs archives.
 function pack(project){
@@ -1143,7 +1318,7 @@ function downloadProject(){
  download(new Blob([pack(doc)],{type:'application/json'}),'NCR-Vitrines-projet.json')
 }
 function png(mode){
- if(!validSlogans(mode))return;
+ if(!validSlogans(mode)||!checkAssortment(mode))return;
  let c=document.createElement('canvas');c.width=2400;c.height=1800;
  if(mode==='AB'){
   c.width=3200;c.height=1300;let cx=c.getContext('2d');cx.fillStyle='#0c2433';cx.fillRect(0,0,c.width,c.height);
@@ -1153,6 +1328,8 @@ function png(mode){
 }
 let upType,upTarget;
 async function receiveImage(file,how,p){
+ if(rangeRules&&how==='product'&&!canAddProduct())return;
+ const sourceScene=scene();
  if(!file||!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>10*1024*1024){toast('Choisissez une image PNG, JPEG ou WebP de moins de 10 Mo.');return}
  const id=current,target=upTarget,url=URL.createObjectURL(file);
  try{
@@ -1162,11 +1339,16 @@ async function receiveImage(file,how,p){
   let cvs=document.createElement('canvas');cvs.width=Math.max(1,Math.round(im.naturalWidth*m));cvs.height=Math.max(1,Math.round(im.naturalHeight*m));cvs.getContext('2d').drawImage(im,0,0,cvs.width,cvs.height);
   const src=cvs.toDataURL('image/webp',.89);
   if(src.length>3900000||allImages(doc).length>=36||pack(doc).length+src.length>28000000)throw Error('Projet volumineux. Utilisez une image plus légère.');
-  await bitmap(src);if(id!==current)return toast('Revenez à la vitrine initiale et réessayez.');
+  await bitmap(src);if(id!==current||sourceScene!==scene()||$('dialog[open]'))return toast('Revenez à la vitrine initiale et réessayez.');
   if(how==='background'){record();scene().bg.photo=src;scene().bg.fade=90;sel=null;refresh(true);return}
-  let scale=340/Math.max(cvs.width,cvs.height),w=Math.max(22,Math.round(cvs.width*scale)),h=Math.max(14,Math.round(cvs.height*scale));
+  const previous=scene().objs.find(v=>v.id===target);
+  const maxSize=rangeRules?(how==='replace'&&previous?Math.max(previous.w,previous.h):how==='product'?168:200):340;
+  let scale=maxSize/Math.max(cvs.width,cvs.height),w=Math.max(22,Math.round(cvs.width*scale)),h=Math.max(14,Math.round(cvs.height*scale));
   if(how==='replace'){
    let o=scene().objs.find(v=>v.id===target);if(!o||o.kind!=='photo')return;record();o.photo=src;o.w=w;o.h=h;refresh(true)
+  }else if(rangeRules){
+   if(how==='product')productForm(newObj('photo',600,410,w,h,{name:'',price:0,photo:src,purpose:'product',label:true}),false,p);
+   else place(newObj('photo',112,420,w,h,{photo:src,name:how==='logo'?'Logo':'Décor',purpose:'decor',label:false}),p);
   }else place(newObj('photo',p?.x||600,p?.y||430,w,h,{name:how==='logo'?'Logo':'Mon produit',photo:src,price:10,label:how!=='logo'}))
  }catch(err){toast(err.message.startsWith('Projet')?err.message:'Image illisible ou trop grande. Essayez une version plus légère.')}
  finally{URL.revokeObjectURL(url)}
@@ -1182,7 +1364,10 @@ $('#projectFile').onchange=async e=>{
 };
 async function importText(text,how){
  try{
-  let incoming=parseProject(text);await prepare(incoming);
+  let incoming=parseProject(text);
+  if(rangeRules&&how!=='one'&&['A','B'].some(k=>rangeRules.extras(incoming[k]).length>rangeRules.limit))
+   return toast('Ce projet dépasse les trois ajouts par vitrine. Le projet en cours est conservé.');
+  await prepare(incoming);
   if(how==='one'){
    if(guided()||waiting)return toast('Ouvrez le projet entier ou passez par l’atelier libre.');
    const target=current,other=current==='A'?'B':'A';
@@ -1190,6 +1375,9 @@ async function importText(text,how){
    d.querySelectorAll('[data-side]').forEach(btn=>{
      const x=btn.dataset.side;paint(btn.querySelector('canvas'),incoming[x]);
      btn.onclick=()=>{
+      if(rangeRules&&rangeRules.extras(incoming[x]).length>rangeRules.limit){
+       d.close();return toast('Cette vitrine dépasse les trois ajouts. Le projet en cours est conservé.');
+      }
       if(allImages({...doc,[target]:incoming[x]}).length>36||pack({...doc,[target]:incoming[x]}).length>30000000){d.close();return toast('Projet trop volumineux. Réduisez la taille des images.')}
       d.close();current=target;restoreScene(incoming[x]);toast('Création importée dans '+target+'.')
      }
@@ -1372,6 +1560,15 @@ document.addEventListener('click',e=>{
  case 'undo':case 'redo':goHistory(act==='redo');break;
  case 'snap':snap=!snap;updateTools();toast(snap?'Repères magnétiques activés.':'Placement libre.');break;
  case 'insert':spawn(v);break;
+ case 'restoregift':repairGift(v);break;
+ case 'removeextra':{
+  const item=s.objs.find(t=>t.id===v);
+  if(item&&rangeRules?.extra(item))removeItem(item);break
+ }
+ case 'editproduct':if(o&&rangeRules?.extra(o))productForm(o,true);break;
+ case 'arrange':if(rangeRules){
+  record();rangeRules.arrange(s);sel=null;refresh(true);toast('Produits rangés. Les éléments verrouillés restent en place.');
+ }break;
  case 'txtadd':newText(+v);break;
  case 'palette':setPalette(+v);break;
  case 'model':ask('Appliquer ce modèle à '+current+' ?','La vitrine '+other+' reste intacte. Vous pourrez annuler cette modification.',()=>restoreScene(newScene(+v)),'Appliquer');break;
@@ -1380,6 +1577,7 @@ document.addEventListener('click',e=>{
  case 'duplicate':duplicate();break;
  case 'hide':case 'lock':{
   let t=s.objs.find(a=>a.id===v);if(!t)break;
+  if(act==='hide'&&t.required&&!t.hidden)return toast('Ce cadeau doit rester visible.');
   record();if(act==='hide')t.hidden=!t.hidden;else t.locked=!t.locked;sel=t.id;refresh(true);break
  }
  case 'center':record();o.x=600;refresh(true);break;
@@ -1387,7 +1585,7 @@ document.addEventListener('click',e=>{
  case 'lower':stack(-1);break;
  case 'higher':stack(1);break;
  case 'front':stack(100);break;
- case 'upload':upType=v;upTarget=sel;$('#imageFile').click();break;
+ case 'upload':if(v==='product'&&!canAddProduct())break;upType=v;upTarget=sel;$('#imageFile').click();break;
  case 'unbg':record();s.bg.photo='';refresh(true);break;
  case 'export':png(current);break;
  case 'file':fileMenu();break;
@@ -1407,7 +1605,7 @@ document.addEventListener('click',e=>{
  case 'merge':case 'load':importMode=act==='merge'?'one':'all';$('#projectFile').click();break;
  case 'pair':png('AB');break;
  case 'copy':ask('Remplacer la vitrine '+other+' ?','Elle deviendra une copie modifiable de '+current+'.',()=>{record();doc[other]=cp(scene());current=other;sel=null;refresh(true);toast('Vitrine copiée.')},'Copier');break;
- case 'clear':ask('Vider la vitrine '+current+' ?','Tous ses éléments seront retirés. Vous garderez son fond.',()=>restoreScene({bg:scene().bg,objs:[]}),'Vider');break;
+ case 'clear':ask('Vider la vitrine '+current+' ?',rangeRules?'Vous garderez le fond, les trois cadeaux et l’enseigne.':'Tous ses éléments seront retirés. Vous garderez son fond.',()=>restoreScene({bg:scene().bg,objs:rangeRules?newScene(7).objs:[]}),'Vider');break;
  case 'reset':ask('Repartir des modèles de Noël ?','Les vitrines, les originaux et les votes seront remplacés. Enregistrez votre projet si vous souhaitez le conserver.',()=>{record();doc=newProject();current='A';sel=null;refresh(true)},'Recommencer');break
  }
 });

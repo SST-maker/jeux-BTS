@@ -1,0 +1,72 @@
+/* Le panneau Produits de la classe de 2e année conserve les couleurs du studio. */
+#library:has(.extra-heading) {padding-top:16px}
+#library .sl-pitch {padding:10px 12px;margin:9px 0 14px}
+#library .sl-pitch p {margin:3px 0;line-height:1.4}
+#library .sl-products {display:grid;grid-template-columns:1fr;gap:4px}
+#library .sl-product {gap:6px;min-height:42px;padding:2px 6px 2px 2px;line-height:1.3}
+.sl-product span {text-align:left}
+#library .sl-product canvas {width:37px;height:37px;flex-shrink:0}
+#library:has(.extra-heading) h3 {line-height:1.4;margin:8px 0;font-size:12px}
+#library .extra-heading {display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;border-top:1px solid var(--line);margin:15px 0 0;padding-top:12px}
+#library .extra-heading h3 {font-size:14px;letter-spacing:-.4px;margin:0}
+#extra-count {display:inline-flex;padding:3px 9px;background:#e6f0ff;font-size:13px;font-weight:700;color:#104ba8;border-radius:20px;white-space:nowrap}
+#library .extra-help {font-size:12px;line-height:1.42;margin:6px 0 11px;color:#425870}
+.extra-import {font-size:13px;padding:9px 6px;min-height:40px}
+.extra-chosen {display:grid;gap:3px}
+.extra-row {display:flex;align-items:center;gap:2px;border-radius:9px;background:#eff5ff}
+.extra-row button:first-child {flex:1;display:flex;align-items:center;justify-content:space-between;min-width:0;gap:4px;padding:8px 0 8px 8px;font-size:12px;border-radius:9px;text-align:left}
+.extra-row span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.extra-row b {font-weight:550;white-space:nowrap}
+.extra-row .icon {flex:none;width:31px;height:34px}
+.extra-row .icon:hover {color:#b32539;background:#fff2f3}
+#library .arrange {width:100%;margin:4px 0 8px;justify-content:center;font-size:12px}
+#library .extra-catalog h3 {margin-top:14px}
+.extra-catalog .grid {gap:12px 9px}
+.extra-catalog .pic {aspect-ratio:1.35}
+.extra-catalog .pic canvas {width:70%}
+.extra-catalog .aname {margin-top:4px}
+.extra-catalog .asset small {margin-top:0}
+.extra-catalog .asset:disabled,.extra-import:disabled {opacity:.55;cursor:not-allowed}
+.other-models {margin:14px 0 0;font-size:12px}
+.other-models summary {display:list-item;padding:8px 0;font-weight:600;cursor:pointer;color:var(--blue)}
+.other-models p {margin:0 0 12px}
+.extra-preview {display:flex;align-items:center;gap:14px;padding:12px;background:var(--mist);border-radius:14px;margin-bottom:16px}
+.extra-preview canvas {width:88px;height:88px;flex-shrink:0}
+.extra-preview p {margin:0}
+.modal .extra-preview ~ label {margin:12px 0 5px}
+.modal #product-name,.modal #product-price {width:100%;min-height:44px;font-size:16px}
+.modal [aria-invalid=true] {border-color:#b42239}
+.modal #product-error {color:#a32236;font-size:13px;margin:8px 0;min-height:20px}
+.product-summary {padding:12px;background:#f0f6ff;font-size:13px;overflow-wrap:anywhere;border-radius:11px;margin:15px 0}
+.product-summary strong {color:#183d6b}
+.product-summary button {font-size:12px;min-height:36px;margin-top:8px;white-space:normal;padding:7px;line-height:1.35}
+#inspector .product-summary p {font-size:12px;line-height:1.45;margin:5px 0 0}
+@media(min-width:851px) and (max-width:1060px) {
+ #library .sl-product {font-size:11px}
+ #library .sl-product canvas {width:30px;height:30px}
+ #library .extra-heading h3 {font-size:12px}
+ #extra-count {font-size:11px;padding:3px 6px}
+ .extra-import {font-size:11px;gap:4px}
+ #library .arrange {font-size:11px}
+ .extra-row button:first-child {font-size:11px}
+ .extra-row .icon {width:26px}
+}
+@media(max-width:850px) {
+ #library .sl-products {grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #library .sl-product {flex-direction:column;justify-content:flex-start;padding:6px 2px;gap:3px}
+ #library .sl-product span {text-align:center;line-height:1.25}
+ #library .sl-product b {margin:auto 0 0;padding-right:0}
+ #library:has(.extra-heading) h3 {font-size:14px}
+ #library .extra-heading {margin-top:12px}
+ #library .extra-catalog .grid {grid-template-columns:repeat(4,minmax(0,1fr))}
+ #library .sl-pitch p,#library .extra-help {font-size:13px}
+ .extra-row button:first-child {font-size:14px}
+ .extra-row .icon {width:42px;height:42px}
+ .extra-import {font-size:14px;min-height:44px}
+ #library .extra-catalog .plus {width:18px;height:18px}
+}
+@media(max-width:375px) {
+ #library .extra-catalog .grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+ #library .sl-product {font-size:11px}
+ .extra-preview canvas {width:54px;height:54px}
+}
