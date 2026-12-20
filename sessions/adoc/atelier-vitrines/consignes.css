@@ -1,0 +1,86 @@
+.modal:has(> .nv-brief) {
+  width: min(660px, 94vw);
+  max-height: 92dvh;
+  padding: 0 clamp(15px, 3vw, 26px) 20px;
+  overscroll-behavior: contain;
+  scroll-padding-top: 85px;
+}
+.modal:has(> .nv-brief) > .mast {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: white;
+  margin: 0;
+  padding: 15px 0 12px;
+  gap: 12px;
+}
+.modal:has(> .nv-brief) > .mast .icon { flex: none; }
+.nv-brief .nv-order {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #eff6ff, #f3f6fb);
+}
+.nv-brief .nv-order p { margin: 5px 0 0; }
+.nv-brief .nv-order .nv-format {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: #1552a5;
+}
+.nv-brief .nv-order ol { padding-left: 21px; margin: 10px 0 0; }
+.nv-brief .nv-order li { margin: 7px 0 0; padding-left: 3px; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.nv-brief .nv-order li::marker { font-weight: 700; color: #1552a5; }
+.nv-brief p.nv-start { margin: 14px 2px; }
+.nv-brief .nv-steps { border-top: 1px solid var(--line); }
+.nv-brief details { border-bottom: 1px solid var(--line); }
+.nv-brief summary {
+  display: grid;
+  grid-template-columns: 102px 1fr 16px;
+  align-items: center;
+  gap: 8px;
+  min-height: 45px;
+  padding: 10px 4px;
+  line-height: 1.4;
+  font-size: 13.5px;
+  cursor: pointer;
+  list-style: none;
+}
+.nv-brief summary::-webkit-details-marker { display: none; }
+.nv-brief summary span {
+  color: #1552a5;
+  font-weight: 700;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.nv-brief summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid var(--blue);
+  border-width: 0 1.8px 1.8px 0;
+  transform: translateY(-2px) rotate(45deg);
+  justify-self: center;
+}
+.nv-brief details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.nv-brief details[open] summary strong, .nv-brief summary:hover strong { color: #154eaa; }
+.nv-brief details > div { padding: 0 18px 13px 114px; }
+.nv-brief details p { margin: 0; }
+.nv-brief details p + p { margin-top: 8px; }
+.nv-brief > button { margin-top: 17px; width: 100%; min-height: 44px; }
+@media (max-width: 520px) {
+  .modal:has(> .nv-brief) > .mast h2 { font-size: 18px; }
+  .nv-brief .nv-order { padding: 12px; }
+  .nv-brief summary { grid-template-columns: 1fr 16px; gap: 3px 8px; }
+  .nv-brief summary::after { grid-area: 1 / 2 / 3 / 3; }
+  .nv-brief summary strong { grid-column: 1; }
+  .nv-brief details > div { padding: 0 4px 14px; }
+}
+.nv-brief .nv-quick{list-style:none;padding:0;counter-reset:action;display:grid;gap:14px;margin:22px 0}
+.nv-brief .nv-quick li{counter-increment:action;display:grid;grid-template-columns:30px 1fr;align-items:center;gap:12px;font-size:15px;line-height:1.45;font-weight:600;margin:0}
+.nv-brief .nv-quick li::before{content:counter(action);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e8f2ff;color:#1158bc}
+.nv-brief .nv-more>summary{grid-template-columns:1fr 16px;font-weight:650;color:#1357bd;border-top:1px solid var(--line)}
+.nv-brief .nv-more>summary::after{grid-area:1/2}
+.nv-brief .nv-more>.nv-steps{padding:0}
+.nv-brief .nv-more[open] details:not([open]) summary::after{transform:translateY(-2px) rotate(45deg)}
+.nv-brief .nv-more[open] details:not([open]) strong{color:inherit}
+.nv-brief .nv-more[open] details[open] p{font-size:14px;line-height:1.55}

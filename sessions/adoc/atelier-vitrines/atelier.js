@@ -433,6 +433,7 @@ function newScene(n=0){
    add(kind,x,Math.round(top-.36*sz),sz,sz)
  });
  line(['MAISON MINUIT','MAISON MINUIT','MAISON MINUIT','ATELIER AMBRE','RIVE GAUCHE','SONORA','ÉDITION N° 7'][n],600,68,952,60,37,'Inter',gold,9);
+ if(year===2&&n<3)return {bg,objs};
  line(['La magie d’offrir','Un mot de chacun','Un Noël tout doux','L’art du détail','Essentiels du jour','Montez le son','Les petits rituels'][n],600,247,662,104,75,'Fraunces',bg.ink,0);
  line(n<3?'CADEAUX À MOINS DE 15 €':'LA SÉLECTION DU MOMENT',600,329,640,45,22,'Inter',bg.ink,4);
  return {bg,objs}
@@ -507,7 +508,7 @@ function sprite(kind,col,accent){
  if(sprites.size>=32)sprites.delete(sprites.keys().next().value);sprites.set(key,b);return b
 }
 function drawText(c,o){
- let txt=o.words.split('\n').slice(0,6);let size=Math.min(o.size,o.h/(txt.length*1.12));let family=o.font;
+ let txt=o.headline?splitHeadline(c,o):o.words.split('\n').slice(0,6);let size=Math.min(o.size,o.h/(txt.length*1.12));let family=o.font;
  c.textBaseline='middle';c.textAlign='left';c.fillStyle=o.color;
  c.font=((o.bold||family==='Fraunces')?'700':'400')+' '+size+'px "'+family+'",Arial,sans-serif';
  if(o.shape==='badge'){rr(c,-o.w/2,-o.h/2,o.w,o.h,Math.min(o.h/2,24),o.accent);c.fillStyle=o.color}
@@ -564,10 +565,233 @@ const esc=s=>String(s??'').replace(/[<>"'&]/g,k=>({'<':'&lt;','>':'&gt;','"':'&q
 const button=(act,icon,label,cls='btn outline',v='')=>'<button class="'+cls+'" data-act="'+act+'" data-value="'+esc(v)+'">'+(icon?ico(icon):'')+esc(label)+'</button>';
 const ib=(act,icon,label,cls='',v='',disabled=false)=>'<button data-act="'+act+'" title="'+esc(label)+'" aria-label="'+esc(label)+'" class="icon '+cls+'" data-value="'+esc(v)+'" '+(disabled?'disabled':'')+'>'+ico(icon,17)+'</button>';
 $$('[data-icon]').forEach(n=>{n.innerHTML=ico(n.dataset.icon,n.dataset.icon==='ChevronDown'?14:18);if(n.tagName==='BUTTON')n.setAttribute('aria-label',n.getAttribute('aria-label')||n.title)});
-$$('.top button').forEach((el,i)=>{el.title=el.getAttribute('aria-label')||['Fichier','Défi de Noël et aide','Saisir les votes','Présenter'][i];el.setAttribute('aria-label',el.title)});
+$$('.top button').forEach((el,i)=>{el.title=el.getAttribute('aria-label')||['Fichier','Consignes','Saisir les votes','Présenter'][i];el.setAttribute('aria-label',el.title)});
 const SCHEMA='ncr-studio-1',KEY='ncr.vitrine.studio.1.adoc.' + year;
 const newProject=()=>({format:SCHEMA,A:newScene(0),B:newScene(1),beforeA:null,beforeB:null,votes:{a1:'',b1:'',a2:'',b2:'',note:''}});
 let doc=newProject(),current='A',tab='products',sel=null,snap=true,loaded=false;
+/* Le mode slogan réutilise les deux scènes, les votes et la sauvegarde du studio. */
+let waiting=year===1;
+const guided=()=>year===1 && doc.mode==='slogans';
+const field=id=>$('#slogan-'+id.toLowerCase());
+const slogan=id=>doc[id].objs[1].words;
+const terms=text=>text.normalize('NFC').match(/[\p{L}\p{N}]+(?:['’‑-][\p{L}\p{N}]+)*/gu)||[];
+const canonical=text=>terms(text).join(' ').toLocaleLowerCase('fr').replace(/[’]/g,"'");
+function sloganScene(id,src,ink,words=''){
+ const bg=backdrop(7);
+ bg.glazing=false;
+ return {bg,objs:[
+  newObj('photo',600,450,W,H,{photo:src,locked:true,label:false,name:'Vitrine élue'}),
+  newObj('text',600,262,752,124,{locked:true,label:false,name:'Slogan '+id,words,
+    size:56,font:'Fraunces',shape:'ombre',color:ink,headline:true})
+ ]};
+}
+function restoreSlogans(project){
+ const source=project.A.objs[0]?.photo;
+ if(!source || project.beforeA || project.beforeB)throw Error('Projet incomplet');
+ const ink=project.A.objs[1]?.color;
+ for(const id of ['A','B']){
+  const items=project[id].objs;
+  if(items.length!==2 || items[0].kind!=='photo' || items[0].photo!==source ||
+     items[1].kind!=='text')throw Error('Structure du projet incorrecte');
+  project[id]=sloganScene(id,source,ink,items[1].words.replace(/[\r\n]/g,' '));
+ }
+ project.mode='slogans';
+}
+// Même typographie pour les deux propositions. Chercher la coupure la plus équilibrée.
+function splitHeadline(ctx,o){
+ const text=o.words.trim().replace(/\s+/gu,' ');
+ ctx.font='700 '+o.size+'px Fraunces,Arial,sans-serif';
+ if(ctx.measureText(text).width<=o.w)return [text];
+ const parts=text.split(' ');let best=[text],width=Infinity;
+ for(let i=1;i<parts.length;i++){
+  const pair=[parts.slice(0,i).join(' '),parts.slice(i).join(' ')];
+  if(/^[?!:;,]/.test(pair[1]))continue;
+  const w=Math.max(...pair.map(line=>ctx.measureText(line).width));
+  if(w<width){best=pair;width=w}
+ }
+ return best;
+}
+function chooseSide(id){
+ if(!guided())return;
+ current=id;sel=null;groupKey=null;
+ updateTools();paintSoon();
+}
+function updateSlFields(){
+ let warning='';
+ for(const id of ['A','B']){
+  const input=field(id),text=slogan(id),n=terms(text).length;
+  if(input.value!==text)input.value=text;
+  input.closest('label').classList.toggle('sl-selected',current===id);
+  const invalid=n>7 || (!!text.trim()&&!n);
+  input.setAttribute('aria-invalid',String(invalid));
+  $('#count-'+id).textContent=n+' / 7 mots';
+  if(invalid)warning=n>7?'Slogan '+id+' trop long. Gardez sept mots maximum.':'Ajoutez un mot au slogan '+id+'.';
+ }
+ if(!warning&&canonical(slogan('A'))&&canonical(slogan('A'))===canonical(slogan('B')))
+  warning='Essayez une idée différente pour le second slogan.';
+ if($('#sl-advice').textContent!==warning)$('#sl-advice').textContent=warning;
+ $('#hint').textContent='Slogan '+current+' sélectionné pour l’export';
+ paper.setAttribute('aria-label','Slogan '+current+' sur la vitrine élue. '+(slogan(current)||'À compléter'));
+}
+function validSlogans(mode){
+ if(waiting)return false;
+ if(!guided())return true;
+ const both=mode==='blind'||mode==='AB';
+ for(const id of both?['A','B']:[mode]){
+  const n=terms(slogan(id)).length;
+  if(!n||n>7){
+   field(id).focus();
+   toast(n?'Raccourcissez le slogan '+id+' à sept mots maximum.':'Saisissez le slogan '+id+'.');
+   return false;
+  }
+ }
+ if(both&&canonical(slogan('A'))===canonical(slogan('B'))){
+  field('B').focus();toast('Choisissez deux slogans différents.');return false;
+ }
+ return true;
+}
+function workshopView(){
+ if(year!==1)return;
+ const active=guided();
+ document.body.classList.toggle('slogan-mode',active);
+ document.body.classList.toggle('slogan-start',waiting);
+ if(active||waiting)document.body.classList.remove('props');
+ $('#workspace').hidden=waiting;
+ $('#slogan-welcome').hidden=!waiting;
+ $('#slogan-panel').hidden=!active;
+ for(const id of ['A','B'])$('#tabs [data-act="'+id+'"]').textContent=(active?'Slogan ':'Vitrine ')+id;
+ $('#tabs').setAttribute('aria-label',active?'Choisir le slogan à afficher et exporter':'Choisir la vitrine');
+ paper.tabIndex=active?-1:0;
+ if(!active)paper.setAttribute('aria-label','Vitrine en cours. Sélectionnez un objet ou utilisez la liste des calques.');
+ const status=$('#slogan-status');
+ status.textContent='';
+ $(waiting?'#slogan-drop':active?'#slogan-panel':'#slogan-drop').append(status);
+ if(!waiting)resizeBox();
+}
+function startStudio(){
+ if(waiting){waiting=false;refresh();return}
+ ask('Ouvrir l’atelier libre ?','Un nouveau projet remplacera les deux slogans. Enregistrez le projet dans Fichier pour conserver une copie.',()=>{
+  record();doc=newProject();current='A';sel=null;refresh(true)
+ },'Ouvrir');
+}
+function importStatus(message){
+ if(waiting||guided())$('#slogan-status').textContent=message;
+ else toast(message);
+}
+async function decodeVitrine(file){
+ if(file.size>24*1024*1024)throw Error('Le PNG dépasse 24 Mo. Demandez l’export individuel de la vitrine.');
+ const head=new DataView(await file.slice(0,24).arrayBuffer());
+ if(head.byteLength!==24||head.getUint32(0)!==0x89504e47||head.getUint32(4)!==0x0d0a1a0a||
+    head.getUint32(8)!==13||head.getUint32(12)!==0x49484452)
+   throw Error('Choisissez un fichier PNG exporté depuis l’atelier.');
+ const w=head.getUint32(16),h=head.getUint32(20);
+ if(w===3200&&h===1300)throw Error('Ce PNG contient deux vitrines. Demandez l’image individuelle de la vitrine élue.');
+ if(!w||!h||Math.abs(3*w-4*h)>3)throw Error('Format attendu : une seule vitrine PNG au format 4/3. Utilisez « Exporter ma vitrine ».');
+ if(w*h>24000000)throw Error('Image trop grande. Utilisez le PNG original de l’atelier.');
+ const url=URL.createObjectURL(file);
+ try{
+  const im=new Image();im.src=url;await im.decode();
+  if(im.naturalWidth!==w||im.naturalHeight!==h)throw Error();
+  const cv=document.createElement('canvas'),ctx=cv.getContext('2d');
+  const ratio=Math.min(1,2400/w,1800/h);
+  cv.width=Math.round(w*ratio);cv.height=Math.round(h*ratio);
+  ctx.drawImage(im,0,0,cv.width,cv.height);
+  const area=ctx.getImageData(cv.width*.2,cv.height*.24,Math.max(1,cv.width*.6),Math.max(1,cv.height*.10)).data;
+  let lum=0;
+  for(let i=0;i<area.length;i+=4)lum+=area[i]*.2126+area[i+1]*.7152+area[i+2]*.0722;
+  const ink=lum*4/area.length>145?'#102336':'#fff5d8';
+  // Garder les dimensions de l’export simple 2400 × 1800 et partager une seule image entre A et B.
+  let src=cv.toDataURL('image/webp',.96);
+  if(!src.startsWith('data:image/webp')||src.length>1950000)src=cv.toDataURL('image/jpeg',.94);
+  if(src.length>1950000)src=cv.toDataURL('image/jpeg',.82);
+  if(src.length>1950000){
+   cv.width=Math.min(w,1600);cv.height=Math.min(h,1200);ctx.drawImage(im,0,0,cv.width,cv.height);
+   src=cv.toDataURL('image/jpeg',.86);
+  }
+  await bitmap(src);
+  return {src,ink};
+ }catch{throw Error('Impossible de lire ce PNG. Demandez un nouvel export de la vitrine.')}
+ finally{URL.revokeObjectURL(url)}
+}
+let importSerial=0;
+async function loadVitrine(files){
+ if(!files.length)return;
+ const serial=++importSerial,prior=doc;
+ if(files.length!==1)return importStatus('Déposez un seul PNG, celui de la vitrine élue.');
+ importStatus('Ouverture du PNG…');
+ try{
+  const {src,ink}=await decodeVitrine(files[0]);
+  if(serial!==importSerial||doc!==prior)return;
+  importStatus('');
+  function applyImage(){
+   if(serial!==importSerial||doc!==prior)return;
+   const keep=guided();
+   if(!waiting)record();
+   doc={format:SCHEMA,mode:'slogans',beforeA:null,beforeB:null,votes:newProject().votes,
+    A:sloganScene('A',src,ink,keep?slogan('A'):''),
+    B:sloganScene('B',src,ink,keep?slogan('B'):'')};
+   waiting=false;current='A';sel=null;refresh(true);
+   field('A').focus({preventScroll:true});
+  }
+  if(waiting)applyImage();
+  else ask('Changer de vitrine ?',guided()?'Vos deux slogans restent en place. Les votes et les notes seront effacés pour le nouveau test.':'Le PNG remplacera le projet affiché. Pour conserver le projet, annulez et enregistrez-le dans Fichier.',applyImage,'Remplacer');
+ }catch(err){if(serial===importSerial&&doc===prior)importStatus(err.message)}
+}
+if(year===1){
+ const file=$('#slogan-file'),drop=$('#slogan-drop');
+ file.onchange=()=>{loadVitrine(Array.from(file.files));file.value=''};
+ document.addEventListener('dragover',e=>{
+  if((waiting||guided())&&Array.from(e.dataTransfer.types).includes('Files')){
+   e.preventDefault();drop.classList.add('sl-over');
+  }
+ });
+ document.addEventListener('dragleave',e=>{if(!e.relatedTarget)drop.classList.remove('sl-over')});
+ document.addEventListener('drop',e=>{
+  drop.classList.remove('sl-over');
+  if((waiting||guided())&&e.dataTransfer.files.length){
+   e.preventDefault();if(loaded&&!$('dialog[open]'))loadVitrine(Array.from(e.dataTransfer.files));
+  }
+ });
+ for(const id of ['A','B']){
+  const input=field(id);
+  input.addEventListener('focus',()=>chooseSide(id));
+  input.addEventListener('keydown',event=>{
+   if(event.key==='Enter'&&!event.isComposing){
+    event.preventDefault();
+    if(id==='A')field('B').focus();else $('#slogan-compare').focus();
+   }
+  });
+  input.addEventListener('input',()=>{
+   if(!guided())return;
+   const value=input.value.replace(/[\n\r]+/g,' ');
+   if(current!==id)chooseSide(id);
+   record('slogan-'+id);doc[id].objs[1].words=value;
+   persist();updateTools();paintSoon();
+  });
+ }
+}
+function sloganVotes(){
+ const v=doc.votes;
+ const box=(label,key)=>'<label class="label">'+label+'<input type="number" step="1" min="0" max="999" inputmode="numeric" data-vote="'+key+'" value="'+esc(v[key])+'"></label>';
+ const d=modal('Le vote des quatre camarades','<p>Combien ont choisi A ? Combien ont choisi B ?</p>'+
+  duo(box('Slogan A','a1'),box('Slogan B','b1'))+'<p class="result" aria-live="polite"></p>'+
+  '<label class="label">Mots retenus et observations<textarea data-vote="note" rows="3" maxlength="220">'+esc(v.note)+'</textarea></label>'+
+  '<div class="end">'+button('resetvotes','RotateCcw','Effacer les votes','textbtn danger')+button('close','Check','Terminé','btn primary')+'</div>');
+ function results(){
+  const a=Number(v.a1),b=Number(v.b1);
+  d.querySelector('.result').textContent=v.a1===''||v.b1===''?'Inscrivez les deux résultats, même si l’un vaut zéro.':
+   a+b!==4?'Total : '+(a+b)+' voix. Vérifiez le nombre de testeurs.':
+   a===b?'Égalité. Départagez les slogans à l’aide des mots retenus.':
+   'Le slogan '+(a>b?'A':'B')+' arrive en tête avec '+Math.max(a,b)+' voix sur 4.';
+ }
+ d.querySelectorAll('[data-vote]').forEach(n=>n.oninput=()=>{
+  const key=n.dataset.vote;
+  if(key!=='note'&&n.value!=='')n.value=String(clip(Math.trunc(Number(n.value)),0,999));
+  if(n.value!==v[key]){record('vote'+key);v[key]=n.value;persist();results();updateTools()}
+ });
+ results();
+}
+
 const past=[],future=[],mobile=matchMedia('(max-width:850px)');
 const active=()=>current,scene=()=>doc[current],getScene=id=>doc[id==='before'?'before'+current:id],focusObj=()=>scene().objs.find(o=>o.id===sel);
 const objName=o=>o.kind==='text'?o.words||'Texte':o.name||catalog[o.kind][0];
@@ -584,9 +808,10 @@ function record(key){
 }
 function moveHistory(from,to){if(!from.length)return;to.push(snapshot());const s=from.pop();doc=unpack(s.json);sel=s.sel;current=s.current;groupKey=null;refresh(true)}
 function save(){
- clearTimeout(saveTM);saveTM=0;if(!loaded)return;
+ clearTimeout(saveTM);saveTM=0;if(!loaded||waiting)return;
  try{localStorage.setItem(KEY,pack(doc));$('#saved').innerHTML=ico('CheckCheck',16)+'Enregistré ici';$('#saved').classList.remove('warn')}
- catch{$('#saved').innerHTML=ico('AlertTriangle',16)+'Sauvegarde manuelle';$('#saved').classList.add('warn');$('#saved').title='Utilisez Fichier → Enregistrer le projet pour ne rien perdre.'}
+ catch{$('#saved').innerHTML=ico('AlertTriangle',16)+'Sauvegarde manuelle';
+ if(!$('#saved').classList.contains('warn'))toast('Sauvegarde locale indisponible. Gardez une copie via Fichier.');$('#saved').classList.add('warn');$('#saved').title='Utilisez Fichier → Enregistrer le projet pour ne rien perdre.'}
 }
 function persist(){clearTimeout(saveTM);saveTM=setTimeout(save,400)}
 window.addEventListener('pagehide',()=>{if(saveTM)save()});
@@ -604,12 +829,19 @@ function updateTools(){
  for(const id of ['A','B']){let b=$('[data-act="'+id+'"]');b.classList.toggle('on',id===current);b.setAttribute('aria-pressed',String(id===current))}
  $('[data-act="undo"]').disabled=!past.length;$('[data-act="redo"]').disabled=!future.length;
  let sn=$('[data-act="snap"]');sn.classList.toggle('active',snap);sn.setAttribute('aria-pressed',String(snap));
- let o=focusObj();$('#hint').textContent=o?(o.locked?'Élément verrouillé':objName(o)+' · '+Math.round(o.w)+' × '+Math.round(o.h)):'Cliquez sur un élément pour le personnaliser';
+ if(guided()){updateSlFields();return}
+ let o=focusObj();$('#hint').textContent=o?(o.locked?'Élément verrouillé':objName(o)+' · '+Math.round(o.w)+' × '+Math.round(o.h)):year===2?'Gardez la zone du slogan libre':'Cliquez sur un élément pour le personnaliser';
 }
 function paintSoon(){
  if(!paintHandle)paintHandle=requestAnimationFrame(()=>{paintHandle=0;paint(paper,scene());overlay();updateTools()})
 }
-function refresh(change=false){if(change)persist();renderRail();renderLib();renderInspector();updateTools();paintSoon()}
+function refresh(change=false){
+ workshopView();
+ if(waiting)return;
+ if(change)persist();
+ if(!guided()){renderRail();renderLib();renderInspector()}
+ updateTools();paintSoon()
+}
 function setTab(id){if(id!=='prop')tab=id;document.body.classList.toggle('props',id==='prop');renderRail();if(id==='prop')renderInspector();else renderLib();lib.scrollTop=ins.scrollTop=0}
 function selectObj(id,props=true){
  sel=id;groupKey=null;if(props&&mobile.matches)document.body.classList.add('props');
@@ -668,6 +900,7 @@ function snapTo(o,key,value,enabled){
  guide(key,show);return clip(value+diff,0,max)
 }
 box.addEventListener('pointerdown',e=>{
+ if(guided())return;
  if(e.button!==0||drag||!loaded)return;
  const handle=e.target.dataset.handle,p=point(e),o=handle?focusObj():hit(p);
  if(!o){selectObj(null);return}
@@ -694,10 +927,10 @@ function finishDrag(e){
  if(moved){renderInspector();persist();paintSoon()}
 }
 for(let event of ['pointerup','pointercancel','lostpointercapture'])box.addEventListener(event,finishDrag);
-paper.addEventListener('dblclick',()=>{const f=ins.querySelector('[data-prop="words"],[data-prop="name"]');if(f){f.focus();f.select()}});
+paper.addEventListener('dblclick',()=>{if(guided())return;const f=ins.querySelector('[data-prop="words"],[data-prop="name"]');if(f){f.focus();f.select()}});
 function goHistory(reverse){if(!drag)reverse?moveHistory(future,past):moveHistory(past,future)}
 window.addEventListener('keydown',e=>{
- if($('dialog[open]')||drag||e.target.matches('input,textarea,select,[contenteditable]'))return;
+ if(waiting||$('dialog[open]')||drag||e.target.matches('input,textarea,select,[contenteditable]'))return;
  const o=focusObj(),ctrl=e.metaKey||e.ctrlKey,k=e.key.toLowerCase();
  if(ctrl&&(k==='z'||k==='y')){e.preventDefault();goHistory(e.shiftKey||k==='y');return}
  if(ctrl&&k==='s'){e.preventDefault();downloadProject();return}
@@ -740,6 +973,20 @@ function renderLib(){
   content='<p>Utilisez vos propres photos, produits détourés et logos.</p><button class="photozone" data-act="upload" data-value="product">'+ico('ImagePlus')+'Ajouter une photo</button>'+button('upload','Wallpaper','Image de fond','btn outline full','background')+button('upload','Stamp','Logo ou illustration','btn outline full','logo')+'<p class="mt tiny">PNG, JPEG ou WebP, 10 Mo maximum. Les images restent sur votre appareil. La transparence des PNG est conservée.</p>'
  }else if(tab==='layers'){
   content='<p>Du premier plan au fond. Les calques verrouillés restent accessibles ici.</p>'+listLayers(false)
+ }
+ if(tab==='products'&&year===1)content=button('importpng','ImagePlus','Importer la vitrine PNG','btn primary full sl-import')+content;
+ if(tab==='products'&&year===2){
+  const selection=['mug','sock','box'].map(kind=>{
+   const item=scene().objs.find(o=>o.kind===kind&&!o.hidden);
+   const name=catalog[kind][0];
+   return '<button class="sl-product" data-act="'+(item?'pick':'insert')+'" data-value="'+(item?item.id:kind)+
+    '"><canvas aria-hidden="true" width="160" height="160" data-object="'+kind+'"></canvas><span>'+
+    name+'<small>'+(item?'Sélectionner':'Ajouter')+'</small></span><b>'+money(catalog[kind][3])+'</b></button>';
+  }).join('');
+  content='<div class="sl-pitch"><strong>'+ (current==='A'?'A · Faire sourire':'B · Rassurer')+
+   '</strong><p>Déplacez les trois cadeaux. Gardez les prix visibles. Laissez le cadre libre pour le slogan des élèves de 1re année.</p>'+
+   button('brief','BookOpen','Consignes · 2 h','sl-link')+'</div><div class="sl-products">'+selection+
+   '</div><details class="sl-advanced"><summary>Tous les produits</summary>'+content+'</details>';
  }
  lib.innerHTML='<h2>'+title+'</h2>'+content;
  after();lib.querySelectorAll('[data-object]').forEach(el=>drawThumb(el,el.dataset.object));
@@ -817,7 +1064,7 @@ function setPalette(n){
 lib.addEventListener('dragstart',e=>{let asset=e.target.closest('.asset');if(asset){e.dataTransfer.setData('text/plain','atelier:'+asset.dataset.value);e.dataTransfer.effectAllowed='copy'}});
 paper.addEventListener('dragover',e=>e.preventDefault());
 paper.addEventListener('drop',e=>{
- e.preventDefault();let p=point(e);if(e.dataTransfer.files.length){receiveImage(e.dataTransfer.files[0],'product',p);return}
+ e.preventDefault();if(guided())return;let p=point(e);if(e.dataTransfer.files.length){receiveImage(e.dataTransfer.files[0],'product',p);return}
  let t=e.dataTransfer.getData('text/plain');if(!t.startsWith('atelier:')||!Object.hasOwn(catalog,t.slice(8)))return;
  let prev=sel;spawn(t.slice(8));let o=focusObj();if(o&&prev!==sel){o.x=Math.round(p.x);o.y=Math.round(p.y);renderInspector();paintSoon()}
 });
@@ -878,12 +1125,14 @@ function parseProject(text){
  if(!v||v.format!==SCHEMA)throw Error('Format inconnu');
  let out={format:SCHEMA,votes:{}};for(let k of ['A','B','beforeA','beforeB'])out[k]=k.startsWith('before')&&!v[k]?null:parseScene(v[k]);
  for(let k of ['a1','b1','a2','b2'])out.votes[k]=/^\d{1,3}$/.test(String(v.votes?.[k]))?String(v.votes[k]):'';
- out.votes.note=shortText(v.votes?.note,220);return out
+ out.votes.note=shortText(v.votes?.note,220);
+ if(year===1 && v.mode==='slogans')restoreSlogans(out);
+ return out
 }
 function allImages(v){let srcs=new Set();for(let key of ['A','B','beforeA','beforeB'])if(v[key])for(let o of [v[key].bg,...v[key].objs])if(o.photo)srcs.add(o.photo);return Array.from(srcs)}
 function bitmap(src){
  if(pics.has(src))return Promise.resolve(pics.get(src));
- return new Promise((ok,no)=>{const a=new Image();a.onload=()=>{if(a.width*a.height>3600000||!a.height||!a.width)return no(Error('Taille incorrecte'));pics.set(src,a);ok(a)};a.onerror=()=>no(Error('Image illisible'));a.src=src})
+ return new Promise((ok,no)=>{const a=new Image();a.onload=()=>{if(a.width*a.height>4320000||!a.height||!a.width)return no(Error('Taille incorrecte'));pics.set(src,a);ok(a)};a.onerror=()=>no(Error('Image illisible'));a.src=src})
 }
 async function prepare(v){let list=allImages(v);if(list.length>36)throw Error('Trop d’images');for(const src of list)await bitmap(src)}
 function download(blob,name){
@@ -894,6 +1143,7 @@ function downloadProject(){
  download(new Blob([pack(doc)],{type:'application/json'}),'NCR-Vitrines-projet.json')
 }
 function png(mode){
+ if(!validSlogans(mode))return;
  let c=document.createElement('canvas');c.width=2400;c.height=1800;
  if(mode==='AB'){
   c.width=3200;c.height=1300;let cx=c.getContext('2d');cx.fillStyle='#0c2433';cx.fillRect(0,0,c.width,c.height);
@@ -934,6 +1184,7 @@ async function importText(text,how){
  try{
   let incoming=parseProject(text);await prepare(incoming);
   if(how==='one'){
+   if(guided()||waiting)return toast('Ouvrez le projet entier ou passez par l’atelier libre.');
    const target=current,other=current==='A'?'B':'A';
    const d=modal('Importer dans la vitrine '+current,'<p>Choisissez la création à placer dans '+target+'. La vitrine '+other+', les originaux et les votes seront conservés.</p><div class="duo pickGrid"><button data-side="A"><canvas width="440" height="330"></canvas>Prendre A</button><button data-side="B"><canvas width="440" height="330"></canvas>Prendre B</button></div><div class="end">'+button('close','','Annuler')+'</div>');
    d.querySelectorAll('[data-side]').forEach(btn=>{
@@ -944,12 +1195,14 @@ async function importText(text,how){
      }
    });return
   }
-  ask('Ouvrir ce projet ?','Les deux vitrines et les votes du fichier remplaceront le projet affiché. Vous pourrez annuler cette action.',()=>{record();doc=incoming;current='A';sel=null;refresh(true);toast('Projet ouvert.')},'Ouvrir')
+  ask('Ouvrir ce projet ?','Les vitrines et les votes du fichier seront ouverts dans cet atelier.',()=>{if(!waiting)record();waiting=false;doc=incoming;current='A';sel=null;refresh(true);toast('Projet ouvert.')},'Ouvrir')
  }catch{toast('Projet non reconnu. Sélectionnez un fichier JSON exporté par cet atelier.')}
 };
 function codeTransfer(){
  const d=modal('Transférer sans fichier','<p>Si les téléchargements sont indisponibles, copiez le contenu du projet et collez-le dans le même menu sur un autre appareil. Vos images et vos notes sont incluses.</p><label class="label">Projet au format texte<textarea rows="5" spellcheck="false" aria-label="Projet au format texte"></textarea></label><div class="stack">'+button('markcode','Copy','Sélectionner le texte à copier')+button('emptycode','Eraser','Effacer le texte pour coller un projet')+button('readcode','FolderOpen','Ouvrir le texte collé')+button('singlecode','CopyPlus','Importer une vitrine du texte dans '+current)+'</div><p>Utilisez Ctrl + C ou ⌘ + C après la sélection. Effacer la zone de texte ne supprime pas votre travail.</p>');
- const ta=d.querySelector('textarea');ta.value=pack(doc);
+ const ta=d.querySelector('textarea');ta.value=waiting?'':pack(doc);
+ if(guided()||waiting)d.querySelector('[data-act="singlecode"]').hidden=true;
+ if(waiting)d.querySelector('[data-act="markcode"]').hidden=true;
  d.querySelectorAll('[data-act]').forEach(n=>{
    const a=n.dataset.act;if(a==='close')return;
    n.onclick=e=>{e.stopPropagation();if(a==='emptycode')ta.value='';
@@ -960,7 +1213,7 @@ function codeTransfer(){
 }
 async function init(){
  try{
-  const existing=localStorage.getItem(KEY);if(existing){const data=parseProject(existing);await prepare(data);doc=data}
+  const existing=localStorage.getItem(KEY);if(existing){const data=parseProject(existing);await prepare(data);doc=data;waiting=false}
  }catch{toast('Lecture locale indisponible. Utilisez le menu Fichier pour conserver le projet.')}
  loaded=true;resizeBox();refresh();try{localStorage.getItem(KEY);$('#saved').innerHTML=ico('CheckCheck',16)+'Sauvegarde locale'}catch{save()}
  try{await Promise.all([document.fonts.load('700 36px Fraunces'),document.fonts.load('700 16px Inter'),document.fonts.load('400 14px Inter')])}catch{}
@@ -968,12 +1221,18 @@ async function init(){
 }
 
 function present(which='AB'){
+  const singleTest=which==='sample';
+  if(singleTest)which=current;
+  if(!validSlogans(which))return;
+  const seconds=singleTest?5:10;
+  const blind=which==='blind'||singleTest;
   const dialog=document.createElement('dialog');
   const before=which==='before'&&getScene('before');
   const duo=!!before||which==='AB'||which==='blind';
   const id=which==='before'?active():which;
   const items=before?[['before','Avant'],[id,'Après']]:duo?[['A','Vitrine A'],['B','Vitrine B']]:[[id,'Vitrine '+id]];
-  const title=duo&&!before?'Quelle vitrine vous donne envie d’entrer ?':before?'Vitrine '+id+' · Avant et après':'Vitrine '+id;
+  if(guided())items.forEach(item=>item[1]='Slogan '+item[0]);
+  const title=singleTest?'Que retenez-vous de cette vitrine ?':guided()?(duo?'Quel slogan vous donne le plus envie d’entrer ?':'Slogan '+id):duo&&!before?'Quelle vitrine vous donne envie d’entrer ?':before?'Vitrine '+id+' · Avant et après':'Vitrine '+id;
   dialog.className='ncrshow';
   dialog.setAttribute('aria-label',title);
   dialog.innerHTML=`
@@ -999,18 +1258,18 @@ function present(which='AB'){
     hidden=hide;
     gallery.style.visibility=hide?'hidden':'visible';
     curtain.style.display=hide?'grid':'none';
-    curtain.innerHTML=!hide?'':!seen?'<b>Prêts ?</b>Vous aurez dix secondes pour choisir.':duo&&!before?'<b>À vous de voter</b>Un doigt pour A, deux doigts pour B.':before?'<b>Avant ou après ?</b>Quel détail a changé votre avis ?':'<b>De mémoire…</b>Quel produit avez-vous remarqué en premier ?';
+    curtain.innerHTML=!hide?'':!seen?(singleTest?'<b>Prêts ?</b>Observez cette vitrine pendant cinq secondes.':'<b>Prêts ?</b>Vous aurez dix secondes pour choisir.'):duo&&!before?'<b>À vous de voter</b>Un doigt pour A, deux doigts pour B.':before?'<b>Avant ou après ?</b>Quel détail a changé votre avis ?':'<b>De mémoire…</b>Qu’avez-vous vu en premier ? Quel prix avez-vous retenu ?';
     flip.innerHTML=hide?ico('Eye')+'Révéler':ico('EyeOff')+'Masquer';
-    timerText.textContent=seen?'Revoir 10 s':'Voir 10 s';
+    timerText.textContent=(seen?'Revoir ':'Voir ')+seconds+' s';
     if(!hide)seen=true;
   }
   dialog.querySelectorAll('canvas').forEach((el,k)=>paint(el,getScene(items[k][0])));
-  show(which==='blind');
+  show(blind);
   flip.onclick=()=>show(!hidden);
   clock.onclick=()=>{
     show(false);
-    const end=Date.now()+10000;
-    timerText.textContent='10 s';
+    const end=Date.now()+seconds*1000;
+    timerText.textContent=seconds+' s';
     interval=setInterval(()=>{
       const left=Math.ceil((end-Date.now())/1000);
       if(left<=0)show(true);
@@ -1028,7 +1287,7 @@ function present(which='AB'){
   dialog.addEventListener('close',()=>{clearInterval(interval);dialog.remove()},{once:true});
   document.body.append(dialog);
   dialog.showModal();
-  (which==='blind'?clock:flip).focus({preventScroll:true});
+  (blind?clock:flip).focus({preventScroll:true});
 }
 
 function modal(title,content){
@@ -1043,22 +1302,33 @@ function ask(title,note,cb,label='Confirmer'){
  d.querySelector('[data-yes]').onclick=()=>{d.close();cb()}
 }
 function fileMenu(){
- modal('Projet et export','<div class="stack">'+button('save','Save','Enregistrer le projet A + B')+button('load','FolderOpen','Ouvrir un projet JSON')+button('merge','CopyPlus','Importer une vitrine dans '+current)+button('export','ImageDown','Exporter la vitrine '+current+' en PNG')+button('pair','Columns2','Exporter les deux vitrines en PNG')+button('transfer','Copy','Transférer sans fichier')+'</div><p>Le fichier JSON conserve les deux vitrines modifiables, leurs images, les votes et les versions de départ. Pour réunir deux travaux, importez le premier dans A et le second dans B. Le PNG est une image à présenter.</p>'+section('Gestion des vitrines','<div class="stack">'+button('copy','Copy','Copier '+current+' vers '+(current==='A'?'B':'A'))+button('clear','Eraser','Vider la vitrine '+current,'btn outline danger')+button('reset','RotateCcw','Nouveau projet de Noël','btn outline danger')+'</div>')+'<p>Les données restent dans ce navigateur. Enregistrez le projet avant de changer d’appareil ou de passer le relais.</p>')
+ const pngAction=year===1?button('importpng','ImagePlus',guided()?'Changer le PNG':'Importer la vitrine PNG'):'';
+ if(waiting||guided()){
+  const projectActions=waiting?'':button('save','Save','Enregistrer le projet A + B')+
+   button('export','ImageDown','Exporter ma vitrine · '+current)+button('pair','Columns2','Exporter le comparatif A + B');
+  modal('Projet et export','<div class="stack">'+pngAction+projectActions+
+   button('load','FolderOpen','Ouvrir un projet JSON')+button('transfer','Copy','Transférer sans fichier')+
+   button('free','Store','Ouvrir l’atelier libre')+'</div><p>Le PNG individuel sert au défi. Le fichier JSON permet de retrouver les deux propositions et les votes sur un autre poste.</p>');
+  return;
+ }
+ modal('Projet et export','<div class="stack">'+pngAction+button('save','Save','Enregistrer le projet A + B')+button('load','FolderOpen','Ouvrir un projet JSON')+button('merge','CopyPlus','Importer une vitrine dans '+current)+button('export','ImageDown','Exporter la vitrine '+current+' en PNG')+button('pair','Columns2','Exporter les deux vitrines en PNG')+button('transfer','Copy','Transférer sans fichier')+'</div><p>Le fichier JSON conserve les deux vitrines modifiables, leurs images, les votes et les versions de départ. Pour réunir deux travaux, importez le premier dans A et le second dans B. Le PNG est une image à présenter.</p>'+section('Gestion des vitrines','<div class="stack">'+button('copy','Copy','Copier '+current+' vers '+(current==='A'?'B':'A'))+button('clear','Eraser','Vider la vitrine '+current,'btn outline danger')+button('reset','RotateCcw','Nouveau projet de Noël','btn outline danger')+'</div>')+'<p>Les données restent dans ce navigateur. Enregistrez le projet avant de changer d’appareil ou de passer le relais.</p>')
 }
 function briefing(){
- modal('Le défi des deux promotions','<p><strong>Un cadeau pour un collègue qu’on connaît à peine.</strong> Le budget est de 15 €. Le client choisira un seul article.</p><ol><li><b>2A · Création.</b> Gardez les trois cadeaux dans chaque vitrine. A doit faire sourire et B rassurer. Modifiez la place des produits, l’accroche et le décor. Faites votre pronostic.</li><li><b>1A · Test.</b> Choisissez « Présenter » puis « Test à l’aveugle ». Montrez les vitrines dix secondes. Comptez les doigts levés et saisissez les deux scores dans « Votes ».</li><li><b>1A · Retouche.</b> Figez les originaux dans « Votes ». Changez un seul détail de la vitrine la moins choisie. En cas d’égalité, reprenez B.</li><li><b>Retour aux 2A.</b> Rejouez le test avec le même groupe, notez le second vote et comparez la création retouchée à son original.</li></ol><p>Un vote mesure ici l’envie d’entrer. Pour parler d’achat, demandez quel produit les élèves paieraient vraiment.</p>'+section('Prise en main','<p>Cliquez sur un objet et glissez-le. Un coin modifie sa taille, le point rond le fait tourner. Utilisez les calques si deux objets se recouvrent. Cliquez sur le fond pour régler l’ambiance.</p><p>Flèches pour déplacer, Maj pour accélérer, Alt pour déplacer librement, Suppr pour retirer. Ctrl ou ⌘ avec Z annule et D duplique.</p>')+button('close','Check','Commencer','btn primary full'))
+ modal(year===1?'Le défi des slogans':'Le défi des vitrines',window.NCRConsignesVitrines(year))
 }
 function showMenu(){
  const has=getScene('before');
- modal('Présenter à la classe','<p>Seules les créations seront affichées, sans les outils ni les résultats.</p><div class="stack mt">'+button('show','EyeOff','Test à l’aveugle · 10 secondes','btn outline','blind')+button('show','Columns2','Comparer A et B','btn outline','AB')+button('show','Maximize2','Vitrine '+current+' seule','btn outline',current)+(has?button('show','History','Avant et après · vitrine '+current,'btn outline','before'):'')+'</div><p>En mode présentation, appuyez sur Espace pour masquer ou révéler les vitrines et sur Échap pour revenir.</p>')
+ const sample=year===2?button('show','Timer','Tester la vitrine '+current+' pendant 5 s','btn primary','sample'):'';
+ modal('Présenter à la classe','<p>Seules les créations seront affichées, sans les outils ni les résultats.</p><div class="stack mt">'+sample+button('show','EyeOff','Tester les deux vitrines · 10 s','btn outline','blind')+button('show','Columns2','Comparer A et B','btn outline','AB')+button('show','Maximize2','Vitrine '+current+' seule','btn outline',current)+(has?button('show','History','Avant et après · vitrine '+current,'btn outline','before'):'')+'</div><p>En mode présentation, appuyez sur Espace pour masquer ou révéler les vitrines et sur Échap pour revenir.</p>')
 }
 function voteDialog(){
+ if(guided())return sloganVotes();
  const v=doc.votes,has=!!getScene('before');
  const inp=(label,k)=>'<label class="label">'+label+'<input type="number" min="0" max="999" step="1" inputmode="numeric" value="'+esc(v[k])+'" data-vote="'+k+'"></label>';
  const d=modal('Les votes de la classe','<p>Comptez les mains et reportez les voix. Un doigt pour A, deux pour B. Une voix par élève.</p><h3>1 · Premier passage</h3>'+duo(inp('Vitrine A','a1'),inp('Vitrine B','b1'))+button('freeze',has?'History':'Camera',has?'Remplacer les originaux':'Figer les deux vitrines','btn outline full')+
-  (has?'<p>Originaux conservés. Vous pouvez modifier vos vitrines sans perdre le point de départ.</p>':'<p>Figez les originaux avant la retouche des 1A.</p>')+
+  (has?'<p>Originaux conservés. Vous pouvez modifier vos vitrines sans perdre le point de départ.</p>':'<p>Figez une copie avant de modifier vos vitrines.</p>')+
   '<h3>2 · Après une modification</h3>'+duo(inp('Vitrine A','a2'),inp('Vitrine B','b2'))+
-  '<p class="result" aria-live="polite"></p><label class="label">Message aux 2A<textarea maxlength="220" placeholder="On a changé… Les votes ont…" data-vote="note">'+esc(v.note)+'</textarea></label>'+
+  '<p class="result" aria-live="polite"></p><label class="label">Observations<textarea maxlength="220" placeholder="On a changé… Les votes ont…" data-vote="note">'+esc(v.note)+'</textarea></label>'+
   (has?button('show','History','Voir avant / après · '+current,'btn outline full','before'):'')+'<div class="end">'+button('resetvotes','RotateCcw','Effacer les votes','textbtn danger')+button('close','Check','Terminé','btn primary')+'</div>');
  function results(){
  const filled=k=>v[k]!=='';let t='';
@@ -1089,8 +1359,14 @@ document.addEventListener('click',e=>{
  if(dialog)dialog.close();
  switch(act){
  case 'close':break;
+ case 'importpng':$('#slogan-file').click();break;
+ case 'free':startStudio();break;
+ case 'guide':{
+  const area=$('#slogan-guide');area.hidden=!area.hidden;
+  b.setAttribute('aria-pressed',String(!area.hidden));break
+ }
  case 'tab':setTab(b.dataset.id);break;
- case 'A':case 'B':current=act;sel=null;groupKey=null;ins.scrollTop=0;refresh();break;
+ case 'A':case 'B':if(guided()){chooseSide(act);field(act).focus({preventScroll:true});break}current=act;sel=null;groupKey=null;ins.scrollTop=0;refresh();break;
  case 'unpick':selectObj(null);break;
  case 'pick':selectObj(v);break;
  case 'undo':case 'redo':goHistory(act==='redo');break;

@@ -3,18 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Atelier de création de vitrines • BTS MCO ADOC • Créer, tester et comparer deux propositions de merchandising.">
+<meta name="description" content="Atelier de création de vitrines • BTS MCO ADOC • Élire une vitrine et tester deux slogans sur le visuel choisi.">
 <meta name="color-scheme" content="light">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src data:; img-src 'self' data: blob:; manifest-src 'self'; connect-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Atelier Vitrines · NCR Solutions</title>
 <meta name="theme-color" content="#2997ff">
 <link rel="icon" href="../../../../icons/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="manifest" href="../../../../manifest.webmanifest">
-<link rel="stylesheet" href="../../atelier-vitrines/atelier.css?v=1.26.0">
-<link rel="stylesheet" href="../../atelier-vitrines/catalogue.css?v=1.26.0">
+<link rel="stylesheet" href="../../atelier-vitrines/atelier.css?v=1.27.0">
+<link rel="stylesheet" href="../../atelier-vitrines/catalogue.css?v=1.27.0">
+<link rel="stylesheet" href="../../atelier-vitrines/consignes.css?v=1.27.0">
+<link rel="stylesheet" href="../../atelier-vitrines/slogans.css?v=1.27.0">
+<script defer src="../../atelier-vitrines/consignes.js?v=1.27.1"></script>
 <script defer src="../../../../assets/access.js?v=1.6.0"></script>
-<script defer src="../../atelier-vitrines/atelier.js?v=1.26.0"></script>
-<script defer src="../../atelier-vitrines/catalogue.js?v=1.26.0"></script>
+<script defer src="../../atelier-vitrines/atelier.js?v=1.27.1"></script>
+<script defer src="../../atelier-vitrines/catalogue.js?v=1.27.0"></script>
 </head>
 <body class="locked" data-year="1">
 <section class="class-gate" aria-labelledby="gate-title">
@@ -34,16 +37,38 @@
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7 7-7-7 7-7"/></svg>
   <span>Catalogue</span>
 </a>
-<div class="brand"><div class="mark" data-icon="Store"></div><div><h1>Atelier Vitrines</h1><div>NCR SOLUTIONS <span>·</span> ADOC</div></div></div>
+<div class="brand"><div class="mark" data-icon="Store"></div><div><h1>Atelier Vitrines</h1><div>NCR SOLUTIONS <span>·</span> ADOC 1A</div></div></div>
 <div class="hsep"></div>
 <button data-act="file" class="btn bare" aria-haspopup="dialog"><i data-icon="FolderOpen"></i> <span>Fichier</span> <i data-icon="ChevronDown"></i></button>
 <span id="saved" role="status"></span>
 <div class="grow"></div>
-<button class="btn bare" data-act="brief"><i data-icon="BookOpen"></i><span>Défi de Noël</span></button>
+<button class="btn bare" data-act="brief"><i data-icon="BookOpen"></i><span>Consignes</span></button>
 <button class="btn outline" data-act="vote"><i data-icon="Vote"></i><span>Votes</span></button>
 <button class="btn primary" data-act="present"><i data-icon="Play"></i>Présenter</button>
 </header>
-<div id="workspace">
+<input type="file" id="slogan-file" hidden accept="image/png,.png">
+<main id="slogan-welcome" hidden>
+  <div class="sw-inner">
+    <figure>
+      <img src="../../atelier-vitrines/apercu.webp" alt="Exemple de vitrine Maison Minuit, avec une place libre sous l’enseigne pour votre slogan" width="1000" height="750">
+      <figcaption>Exemple de vitrine · Maison Minuit</figcaption>
+    </figure>
+    <section>
+      <div class="sl-kicker">ADOC · 1re année <span>2 h</span></div>
+      <h2>Trouvez le slogan</h2>
+      <p>Les élèves de 2e année ont créé les vitrines. Votez pour votre préférée, puis ouvrez le PNG que le formateur vous remet.</p>
+      <button class="sl-link" data-act="brief"><i data-icon="BookOpen"></i>Consignes du défi</button>
+      <div id="slogan-drop">
+        <button class="btn primary" data-act="importpng"><i data-icon="ImagePlus"></i>Importer la vitrine PNG</button>
+        <p>Ou glissez le fichier ici</p>
+        <div id="slogan-status" role="status" aria-live="polite"></div>
+      </div>
+      <p class="sl-note">Vous gardez leur vitrine et vous ajoutez votre slogan. Le texte se place automatiquement.</p>
+
+    </section>
+  </div>
+</main>
+<div id="workspace" hidden>
 <nav id="rail" aria-label="Outils de création"></nav>
 <aside id="library" aria-label="Bibliothèque"></aside>
 <main id="stage">
@@ -64,9 +89,35 @@
 <div class="footbar">
 <button class="small" data-act="snap" title="Alignement automatique des objets"><i data-icon="Magnet"></i><span>Alignement</span></button>
 <div id="hint">Sélectionnez un élément pour le modifier</div>
-<button class="small" data-act="export"><i data-icon="Download"></i>PNG</button>
+<button class="small" data-act="export"><i data-icon="Download"></i>Exporter ma vitrine</button>
 </div>
 </main>
+<aside id="slogan-panel" hidden aria-labelledby="sl-title">
+  <div class="sl-kicker">ADOC · 1re année <span>Maison Minuit</span></div>
+  <h2 id="sl-title">Écrivez deux slogans</h2>
+  <p><strong>7 mots maximum</strong> par slogan. Votre texte apparaît sur la vitrine des élèves de 2e année.</p>
+  <div id="sl-fields">
+    <label class="sl-field">
+      <span>Slogan A <small id="count-A"></small></span>
+      <textarea rows="2" id="slogan-a" maxlength="140" autocomplete="off" placeholder="Votre première idée" aria-describedby="count-A"></textarea>
+    </label>
+    <label class="sl-field">
+      <span>Slogan B <small id="count-B"></small></span>
+      <textarea rows="2" id="slogan-b" maxlength="140" autocomplete="off" placeholder="Un autre angle" aria-describedby="count-B"></textarea>
+    </label>
+  </div>
+  <div id="sl-advice" role="status"></div>
+  <div class="sl-actions">
+    <button class="btn outline" id="slogan-compare" data-act="compare"><i data-icon="Columns2"></i>Comparer</button>
+    <button class="btn primary" id="slogan-test" data-act="show" data-value="blind"><i data-icon="Timer"></i>Tester 10 s</button>
+  </div>
+  <p class="sl-note">Montrez les deux versions à quatre camarades. Notez leur choix dans <strong>Votes</strong>.</p>
+  <p class="sl-final"><strong>Pour terminer</strong><br>Choisissez A ou B, puis cliquez sur <strong>Exporter ma vitrine</strong>.</p>
+  <div class="sl-protect">
+    <strong><i data-icon="Lock"></i>Image protégée</strong>
+    <button class="sl-link" id="slogan-replace" data-act="importpng">Changer le PNG</button>
+  </div>
+</aside>
 <aside id="inspector" aria-label="Propriétés"></aside>
 </div>
 <div id="toasts" aria-live="polite"></div>
