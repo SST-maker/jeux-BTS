@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="460" viewBox="0 0 960 460" role="img" aria-labelledby="titre description">
+  <title id="titre">Le client qui paie vendredi</title>
+  <desc id="description">Le vendredi est coché sur l’éphéméride. Des piles de pièces en euros font face aux cadeaux de Noël au pied du sapin.</desc>
+  <defs>
+    <linearGradient id="neige" x2=".7" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#deedfc"/>
+    </linearGradient>
+    <linearGradient id="givre" x2="1" y2=".6">
+      <stop stop-color="#90b5d4"/><stop offset=".46" stop-color="#e4f6ff"/><stop offset="1" stop-color="#4682b4"/>
+    </linearGradient>
+    <linearGradient id="azur" x2=".5" y2="1">
+      <stop stop-color="#85cfff"/><stop offset=".57" stop-color="#2997ff"/><stop offset="1" stop-color="#2074c6"/>
+    </linearGradient>
+    <linearGradient id="papier" x2=".65" y2="1">
+      <stop stop-color="#f8fcff"/><stop offset=".8" stop-color="#fff"/><stop offset="1" stop-color="#c6dff3"/>
+    </linearGradient>
+    <linearGradient id="pin">
+      <stop stop-color="#75c1e9"/><stop offset=".36" stop-color="#2983ba"/><stop offset="1" stop-color="#123956"/>
+    </linearGradient>
+    <linearGradient id="or" x2=".4" y2="1">
+      <stop stop-color="#fffae1"/><stop offset=".5" stop-color="#ffdf91"/><stop offset="1" stop-color="#dea340"/>
+    </linearGradient>
+    <linearGradient id="tranche">
+      <stop stop-color="#be7931"/><stop offset=".18" stop-color="#f6c462"/><stop offset=".37" stop-color="#ffeba5"/><stop offset=".61" stop-color="#efbb5b"/><stop offset="1" stop-color="#aa6926"/>
+    </linearGradient>
+    <filter id="ombre" x="-35%" y="-85%" width="170%" height="270%"><feGaussianBlur stdDeviation="13"/></filter>
+    <filter id="contact" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="4"/></filter>
+    <path id="etoile" d="M0-12 3-3 10 0 3 3 0 12-3 3-10 0-3-3Z"/>
+    <g id="branche">
+      <path d="M0-104Q-20-45-84-5Q-77 9-44 10C-35 22-12 22 0 18Q38 26 45 10Q75 11 84-5Q23-40 0-104Z" fill="url(#pin)"/>
+      <path d="M-84-5Q-67 3-43 2Q-22 14 0 11Q29 15 45 2Q72 3 84-5Q75 11 45 10Q38 26 0 18C-12 22-35 22-44 10Q-77 9-84-5Z" fill="url(#neige)"/>
+      <path d="M-53-27Q-7-2 57-25" stroke="#f9d88b" stroke-width="2.4" fill="none"/>
+      <g fill="#ffdf90"><circle cx="-43" cy="-22" r="5"/><circle cx="-8" cy="-15" r="6"/><circle cx="34" cy="-19" r="5"/></g>
+    </g>
+    <g id="cadeau">
+      <path fill="#1965a2" d="M-52-6 7 15V75L-52 54Z"/>
+      <path fill="url(#azur)" d="M7 15 53-5V55L7 75Z"/>
+      <path d="M-52 10 7 31 53 11" stroke="#164f84" opacity=".55" fill="none" stroke-width="4"/>
+      <path fill="#237dca" d="M-55-8 7 14V30L-55 8Z"/>
+      <path fill="#5bb9ff" d="M7 14 56-7V9L7 30Z"/>
+      <path fill="#a2dbff" d="M-55-8-6-29 56-7 7 14Z"/>
+      <path fill="url(#or)" d="M24 67V6L-37-16-23-22 38 0V61Z"/>
+      <path fill="#ffdc87" d="M-31 61V1L18-20 32-15-17 6V66Z"/>
+      <path d="M0-9C-42-67-49-9 0-9 46-80 42 0 0-9Z" stroke="#df9c38" stroke-width="9" stroke-linejoin="round" fill="none"/>
+      <path d="M0-11C-42-69-49-11 0-11 46-82 42-2 0-11Z" stroke="#ffe595" stroke-width="6" stroke-linejoin="round" fill="none"/>
+    </g>
+    <g id="anneau">
+      <ellipse cx="0" cy="21" rx="8" ry="7" fill="#184772"/>
+      <path d="M-2 19C-13-32 19-33 10-1" stroke="#274660" stroke-width="10" stroke-linecap="round" fill="none"/>
+      <path d="M-2 19C-13-32 19-33 10-1" stroke="url(#givre)" stroke-width="7" stroke-linecap="round" fill="none"/>
+    </g>
+    <g id="piece">
+      <path d="M-49 0V11a49 19 0 0 0 98 0V0Z" fill="url(#tranche)" stroke="#b77b35" stroke-width=".8"/>
+      <ellipse rx="49" ry="19" fill="url(#or)" stroke="#ffeda4" stroke-width="2"/>
+      <ellipse rx="40" ry="14" fill="#f3c66c" stroke="#ce943e" stroke-width="1.5"/>
+      <path d="M-38 4C-32 17 30 18 39 3" fill="none" stroke="#fff1ba" stroke-width="2"/>
+    </g>
+    <g id="pile">
+      <use href="#piece"/><use href="#piece" y="-13"/><use href="#piece" y="-26"/><use href="#piece" y="-39"/>
+    </g>
+    <path id="euro" d="M18-25C-19-40-30 38 18 25M-24-6H9M-24 6H5" fill="none" stroke-width="8" stroke-linecap="round"/>
+  </defs>
+
+  <ellipse cx="477" cy="350" rx="330" ry="53" fill="#2d6a9c" opacity=".21" filter="url(#ombre)"/>
+  <path d="M66 248 480 407 894 248V263L480 423 66 263Z" fill="#b9d6ef"/>
+  <path d="M480 407 894 248V263L480 423Z" fill="#79a2c6"/>
+  <path d="M66 248 480 89 894 248 480 407Z" fill="url(#neige)" stroke="#b6d2eb" stroke-width="1.5"/>
+  <path d="M92 248 480 99 868 248 480 397Z" stroke="#fff" stroke-width="2" fill="none"/>
+
+  <g transform="translate(233 247)">
+    <ellipse rx="84" ry="23" opacity=".28" fill="#25476f" filter="url(#contact)"/>
+    <path d="M-14-55V0q14 10 28 0v-55" fill="#294968"/>
+    <use href="#branche" y="-39"/>
+    <use href="#branche" transform="translate(0 -89) scale(.83)"/>
+    <use href="#branche" transform="translate(0 -132) scale(.65)"/>
+    <path d="M0-221 7-204 25-203 11-190 15-172 0-181-15-172-11-190-25-203-7-204Z" fill="url(#or)" stroke="#f5c769"/>
+  </g>
+
+  <g transform="translate(-18 2)">
+  <path d="M268 259 537 354 735 274 498 196Z" fill="#2f6296" opacity=".25" filter="url(#ombre)"/>
+  <path d="M290 257 564 353 708 292 435 199Z" fill="#183f65"/>
+  <path d="M292 246 565 342 710 284V295L565 356 292 260Z" fill="#254d72"/>
+  <path d="M376 44 650 139 710 284 565 342 292 246Z" fill="#173955"/>
+  <path d="M650 139 710 284 565 342Z" fill="#0b243c"/>
+  <path d="M650 139 710 284 701 288 640 141Z" fill="url(#givre)"/>
+  <path d="M642 166 698 281 578 330Z" fill="#355979"/>
+  <g transform="matrix(1 .35 -.36 .94 375 44)">
+    <rect width="275" height="217" rx="7" fill="#16395b"/>
+    <rect x="4" y="-6" width="265" height="213" rx="6" fill="#98b9d4"/>
+    <rect x="4" y="-9" width="265" height="212" rx="6" fill="#dfedfa"/>
+    <rect x="4" y="-11" width="265" height="210" rx="6" fill="#afcfe8"/>
+    <rect x="4" y="-14" width="265" height="209" rx="6" fill="url(#papier)"/>
+    <path d="M4 41V-7Q4-14 11-14H262Q269-14 269-7V41Z" fill="url(#azur)"/>
+    <path d="M4 40H269" stroke="#2276bc" stroke-width="3"/>
+    <g transform="translate(0 -13)">
+      <use href="#anneau" x="30"/><use href="#anneau" x="65"/><use href="#anneau" x="101"/><use href="#anneau" x="137"/><use href="#anneau" x="173"/><use href="#anneau" x="209"/><use href="#anneau" x="244"/>
+    </g>
+    <path d="M46 69 70 126 94 69M155 69H116V126H155M116 97H149M179 126V69L220 126V69" stroke="#173c60" stroke-width="15" stroke-linejoin="round" stroke-linecap="square" fill="none"/>
+    <g transform="translate(-7 0)">
+    <g fill="#bddbf3">
+      <rect x="36" y="152" width="32" height="19" rx="5"/><rect x="78" y="152" width="32" height="19" rx="5"/>
+      <rect x="120" y="152" width="32" height="19" rx="5"/><rect x="162" y="152" width="32" height="19" rx="5"/>
+    </g>
+    <circle cx="220" cy="161" r="20" fill="#1993ea"/>
+    <path d="M211 162 218 168 230 154" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </g>
+  </g>
+  </g>
+  <g transform="translate(207 203)">
+    <ellipse cx="43" cy="78" rx="79" ry="18" fill="#335b84" opacity=".22" filter="url(#contact)"/>
+    <use href="#cadeau"/>
+    <use href="#cadeau" transform="translate(79 49) scale(.77)"/>
+  </g>
+  <g transform="translate(748 248)">
+    <ellipse cx="-58" cy="23" rx="113" ry="31" fill="#335b84" opacity=".22" filter="url(#contact)"/>
+    <use href="#pile"/><use href="#pile" y="-52"/><use href="#piece" y="-104"/>
+    <use href="#euro" transform="translate(0 -104) scale(.93 .35)" stroke="#c28a37"/>
+    <use href="#pile" x="-78" y="37"/><use href="#piece" x="-78" y="-15"/>
+    <use href="#euro" transform="translate(-78 -15) scale(.93 .35)" stroke="#c28a37"/>
+  </g>
+  <g transform="translate(581 297) rotate(14) scale(.91)">
+    <ellipse cx="12" cy="55" rx="43" ry="10" fill="#224774" opacity=".28" filter="url(#contact)"/>
+    <ellipse cx="12" cy="-4" rx="47" ry="58" fill="url(#tranche)" stroke="#c88f3d"/>
+    <ellipse rx="47" ry="58" fill="url(#or)" stroke="#ffecb4" stroke-width="2"/>
+    <ellipse rx="39" ry="49" fill="#f3be5b" stroke="#d59637" stroke-width="2"/>
+    <use href="#euro" transform="translate(1 2) scale(1.05 1.2)" stroke="#c18226"/>
+    <use href="#euro" transform="translate(0 -1) scale(1.05 1.2)" stroke="#fff2b0"/>
+  </g>
+  <g fill="#ffd675">
+    <use href="#etoile" x="709" y="107"/><use href="#etoile" x="795" y="89"/>
+    <use href="#etoile" x="158" y="127"/><use href="#etoile" x="298" y="84"/>
+  </g>
+</svg>
