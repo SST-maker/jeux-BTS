@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#2997ff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; frame-src 'self'; img-src 'self' data:; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Duel de stocks · NCR Missions</title>
+  <link rel="icon" href="../../../../icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="manifest" href="../../../../manifest.webmanifest">
+  <link rel="stylesheet" href="../../../shared/session.css?v=1.12.0">
+  <style>
+    body{height:100vh;height:100dvh;display:flex;flex-direction:column}
+    .session-header{flex:none}
+    .brand:hover small{text-decoration:underline}
+    .session-tools{color:var(--muted);font-size:.92rem;font-weight:650;text-align:right}
+    #main{flex:1;min-height:0;width:100%;margin:0;padding:0}
+    #duel{display:block;width:100%;height:100%;border:0}
+    #notice{max-width:42rem;margin:2rem auto;padding:1rem}
+    @media(max-width:640px){
+      .session-bar{padding:.35rem .75rem}
+      .brand{gap:.4rem}
+      .brand small{display:block;color:var(--action);font-size:.86rem;font-weight:650}
+      .brand b,.session-tools span{display:none}
+      .session-tools{font-size:.82rem}
+    }
+  </style>
+  <script defer src="../../../../assets/access.js?v=1.6.0"></script>
+  <script defer src="./duel.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Aller au jeu</a>
+  <header class="session-header">
+    <div class="session-bar">
+      <a class="brand" href="../../../../index.html">
+        <img src="../../../../assets/ncr-logo.png" alt="NCR Solutions">
+        <span><b>Missions NCR</b><small>Retour aux séances</small></span>
+      </a>
+      <div class="session-tools"><span>GO · 1re année ·</span> Duel de stocks</div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <p id="notice" role="status">Pour jouer, ouvre la 1re année dans le <a href="../../../../index.html">catalogue</a>, puis choisis « Duel de stocks » en Gestion opérationnelle.</p>
+    <noscript>Active JavaScript pour ouvrir cette séance.</noscript>
+  </main>
+</body>
+</html>
